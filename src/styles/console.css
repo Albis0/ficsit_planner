@@ -480,6 +480,10 @@
   flex-direction: column;
   gap: var(--in) !important;
 }
+/* a column of buttons: each keeps its row height (the phone rule that shares a line between them would flatten them to 0) */
+.panel-body.targets .add-row > .add-button {
+  flex: none !important;
+}
 .panel-body.targets .item-card:not(.inventory-row) {
   height: calc(var(--row) * 2 + var(--in));
   display: grid !important;
@@ -530,6 +534,12 @@
 }
 .panel-body.targets .rate-field {
   height: 36px !important;
+}
+/* the number takes the field's height, not the 44 px a phone gives a bare field */
+.panel-body.targets .rate-field .rate-input {
+  height: 100% !important;
+  min-height: 0 !important;
+  padding-block: 0 !important;
 }
 
 /* The totals: the same 12 edges as the panel, four tiles of one height. */
@@ -4177,6 +4187,10 @@ button.floor-button[aria-haspopup] {
     display: none !important;
   }
 }
+/* the tiles sit straight in the totals grid at every width: the phone's old sideways strip would put them all in one cell */
+.app .summary:not(.power-summary) > .readouts {
+  display: contents;
+}
 /* a tile grows with its rows (many raw inputs); a banner under the tiles takes the whole width.
    The box's max-height would squeeze auto rows to the tiles' 72 px minimum, so rows take their content. */
 .app .summary {
@@ -4187,4 +4201,62 @@ button.floor-button[aria-haspopup] {
 }
 .app .summary > :not(.readouts) {
   grid-column: 1 / -1;
+}
+/* Phone: a raw-input row has the whole tile. The label sits above its items; up to five items stand one under another
+   (picture, name, amount, unit fit across), more go two to a line without names. */
+@media (max-width: 600px) {
+  .app .summary .flow-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    align-items: stretch;
+  }
+  .app .summary .flow-label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .app .summary .flow-label small {
+    display: inline;
+  }
+  .app .summary .raw-inputs {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 6px !important;
+  }
+  .app .summary .raw-inputs[data-mode='compact'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .app .summary .raw-inputs .raw-cell,
+  .app .summary .raw-inputs .raw-cell.row-start {
+    border-left: 0;
+    padding: 0;
+  }
+  .app .summary .raw-inputs[data-mode='full'] .raw-cell {
+    justify-content: flex-start;
+  }
+  .app .summary .raw-inputs[data-mode='full'] .raw-text {
+    flex-direction: row;
+    align-items: center;
+    flex: 1;
+    gap: 10px;
+  }
+  .app .summary .raw-inputs[data-mode='full'] .raw-name {
+    flex: 1;
+  }
+}
+
+/* the totals' fold tab: a lit arrow on a casing plate (the old metal colours left the arrow dark on dark) */
+.app .summary-handle {
+  border: 0;
+  background: #2a2b30;
+  box-shadow: var(--g-bevel);
+  color: var(--dim);
+}
+.app .summary-handle:hover {
+  color: var(--ficsit);
+}
+/* the inventory names (Somersloops) are long: they keep their word whole and shrink a little before they would break */
+.panel-body.targets .inventory-row .item-card-name {
+  overflow-wrap: normal;
+  word-break: normal;
+  font-size: clamp(14px, 4vw, 17px);
 }

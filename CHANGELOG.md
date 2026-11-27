@@ -2,6 +2,14 @@
 
 All notable changes to FICSIT Planner. Dates are when the version was finished.
 
+## 0.14.9 — 2026-11-27
+
+### Fixed
+
+- Phone: the totals had slid into one half-width tile with Machines and Raw input out of sight; Power and Machines now stand side by side and Raw input takes the width under them. In Raw input the label sits above its items, up to five one under another (picture, name, amount, unit), more two to a line, so an amount no longer runs over "/min".
+- Phone, Targets panel: Item, Pool and Factory under Comes in lay on top of each other; each has its own row again. The number box is as tall as its − and + buttons, and Somersloops is no longer broken in the middle of the word.
+- The tab that folds the totals drew its arrow dark on dark; it is lit now and turns orange under the pointer.
+
 ## 0.14.8 — 2026-11-27
 
 ### Added

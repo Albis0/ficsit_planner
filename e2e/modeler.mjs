@@ -3366,6 +3366,39 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
   await page.locator('.tool-button[aria-label="Numbers"]').tap();
   await wait(700);
   ok('no hover tips on a phone', !(await page.locator('.tip').count()));
+  // The Targets panel on a phone: the add buttons keep their row height, the number matches its stepper, the totals
+  // tiles stand side by side on the screen.
+  await page
+    .locator('button', { hasText: /^Targets/ })
+    .filter({ visible: true })
+    .first()
+    .tap();
+  await wait(500);
+  const addHeights = await page
+    .locator('.panel-body.targets .add-row > .add-button')
+    .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
+  ok('phone panel: add buttons keep their height', addHeights.length > 0 && addHeights.every((h) => h >= 40), addHeights.join(', '));
+  const field = await page.locator('.panel-body.targets .rate-field').first().boundingBox();
+  const num = await page.locator('.panel-body.targets .rate-field .rate-input').first().boundingBox();
+  ok(
+    'phone panel: the number is no taller than its field',
+    !!field && !!num && num.height <= field.height + 1,
+    JSON.stringify({ field, num }),
+  );
+  await page
+    .locator('button', { hasText: /^Factory$/ })
+    .filter({ visible: true })
+    .last()
+    .tap();
+  await wait(500);
+  const tiles = await page
+    .locator('.summary .readout.power, .summary .readout.counts')
+    .evaluateAll((els) => els.map((e) => e.getBoundingClientRect()));
+  ok(
+    'phone totals: Power and the counts side by side, inside the screen',
+    tiles.length === 2 && Math.abs(tiles[0].top - tiles[1].top) < 2 && tiles[1].right <= 412 && tiles[0].left >= 0,
+    JSON.stringify(tiles),
+  );
   await ctx.close();
 }
 

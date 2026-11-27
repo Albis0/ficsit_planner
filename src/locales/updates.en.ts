@@ -11,6 +11,17 @@ export type UpdateNote = [UpdateKind, string];
 /** `ask` puts a question with a rating and a note under the version in Settings › Updates. */
 export const UPDATES: { version: string; date: string; title?: string; notes: UpdateNote[]; ask?: string }[] = [
   {
+    version: '0.14.9',
+    date: '2026-11-27',
+    notes: [
+      [
+        'fixed',
+        'Phone: the totals sit as tiles, Power and Machines side by side and Raw input under them, where they had been squeezed into half the width. A raw input’s amount no longer runs over its unit, and the panel’s add buttons (Item, Pool, Factory) no longer sit on top of each other.',
+      ],
+      ['fixed', 'The tab that folds the totals shows its arrow again, and the number box in the panel is as tall as its − and + buttons.'],
+    ],
+  },
+  {
     version: '0.14.8',
     date: '2026-11-27',
     title: 'New look',
