@@ -177,6 +177,7 @@ export function cleanPlan(saved: unknown, fallback: Plan): Plan {
     ...(pooled.length ? { pooled } : {}),
     ...(Object.keys(weights).length ? { weights } : {}),
     ...(p.have === true ? { have: true as const } : {}),
+    ...(typeof p.icon === 'string' && p.icon ? { icon: p.icon.slice(0, 120) } : {}),
   };
 }
 

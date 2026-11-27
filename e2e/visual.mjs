@@ -120,9 +120,8 @@ const SCREENS = [
   {
     name: 'new-factory-menu',
     state: factory([['Desc_Motor_C', 10]]),
-    act: async (page, phone) => {
-      // A phone has no + beside the tab: it adds from the list under the tab.
-      await page.click(phone ? '.plan-current' : '.plan-add');
+    act: async (page) => {
+      await page.click('.tab-add');
       await page.waitForTimeout(500);
     },
   },
@@ -177,8 +176,8 @@ const SCREENS = [
       activePower: 'pp',
     }),
     act: async (page) => {
-      await page.click('.plan-current');
-      await page.locator('.plan-row.all .plan-row-name').click();
+      await page.click('.tab-add');
+      await page.locator('.tab-add-row', { hasText: 'All factories' }).click();
       await page.waitForFunction(() => document.querySelectorAll('.ov-note').length === 0, null, { timeout: 30000 });
       await page.waitForTimeout(800);
     },
@@ -193,8 +192,8 @@ const SCREENS = [
       unlocked: ['Recipe_Alternate_AdheredIronPlate_C', 'Recipe_Alternate_AlcladCasing_C'],
     }),
     act: async (page) => {
-      await page.click('.plan-current');
-      await page.locator('.plan-row.all .plan-row-name').click();
+      await page.click('.tab-add');
+      await page.locator('.tab-add-row', { hasText: 'All factories' }).click();
       await page.getByRole('radio', { name: 'Unlocked recipes' }).click();
       await page.waitForTimeout(800);
     },

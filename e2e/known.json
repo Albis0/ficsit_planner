@@ -30,5 +30,15 @@
     "kind": "label-on-card",
     "where": "\"textScale\":1.5",
     "why": "WebKit only, at the smallest cards with the largest text: WebKit's wider text makes one belt label reach a card edge. The label is still readable."
+  },
+  {
+    "kind": "text-shortened",
+    "what": "map-item-name",
+    "why": "The map's resource rows sit two to a line (approved 2026-11-27); a long creature name ends in an ellipsis and the full name is in the row's tooltip."
+  },
+  {
+    "kind": "text-shortened",
+    "what": "raw-name",
+    "why": "In a narrow totals strip a raw input's name ends in an ellipsis; the full name is in the cell's tooltip and its picture is beside it."
   }
 ]

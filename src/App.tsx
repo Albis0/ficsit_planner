@@ -14,9 +14,8 @@ import { MobileMenu, MobileNav } from './components/MobileChrome';
 import { MovedNotice } from './components/MovedNotice';
 import { SaveFailedNotice } from './components/SaveFailedNotice';
 import { PollCard } from './components/PollCard';
-import { ModeSwitch } from './components/ModeSwitch';
 import { OverviewPage } from './components/Overview';
-import { PlanTabs } from './components/PlanTabs';
+import { TabBar } from './components/TabBar';
 import { PlantInspector, PowerQuickStart, PowerSummary } from './components/PowerFloor';
 import { PowerPanel } from './components/PowerPanel';
 import { InstallButton, ClosedTab, Notice, PwaStatus } from './components/PwaStatus';
@@ -346,6 +345,8 @@ export default function App() {
   // The Codex reads like a book: its index beside the page, on the left.
   const panel = phone ? 'top' : bookMode ? 'left' : powerMode && s.settings.panel === 'top' ? 'left' : s.settings.panel;
 
+  // A Manual floor's panel on top has a free third column: Power and the counts go up there and the strip goes.
+  const totalsUp = manual && panel === 'top' && !phone && !s.deckClosed && s.tab === 'targets';
   const style: Record<string, string> = settingsStyle(s.settings);
   if (s.deckHeight) {
     style['--deck-h'] = `${s.deckHeight}px`;
@@ -360,6 +361,7 @@ export default function App() {
       data-pane={s.pane}
       data-panel={panel}
       data-empty={empty || overviewOn || undefined}
+      data-overview={overviewOn || undefined}
       data-deck={s.deckClosed && !bookMode ? 'closed' : undefined}
       data-summary={s.settings.summary}
       data-belt-motion={s.settings.beltMotion ? undefined : 'off'}
@@ -373,8 +375,7 @@ export default function App() {
             <span className="brand-word">FICSIT</span> <span className="brand-sub">Planner</span>
           </h1>
         </div>
-        <ModeSwitch />
-        {bookMode ? <span className="topbar-fill" /> : <PlanTabs />}
+        <TabBar />
         <div className="topbar-controls">
           <InstallButton />
           <SaveButton />
@@ -449,7 +450,7 @@ export default function App() {
           (powerMode ? (
             <PowerPanel result={result} draws={draws} load={load} chainDraw={chainDraw} probe={probe} />
           ) : manual ? (
-            <FloorPanel host={host} calc={hand.calc} result={result} />
+            <FloorPanel host={host} calc={hand.calc} result={result} totals={totalsUp ? extraction : undefined} />
           ) : (
             <TargetsPanel result={result} />
           ))}
@@ -473,6 +474,7 @@ export default function App() {
         {!bookMode &&
           !overviewOn &&
           shown &&
+          !totalsUp &&
           (powerMode ? (
             <PowerSummary result={result} load={load} chainDraw={chainDraw} />
           ) : (
@@ -480,7 +482,7 @@ export default function App() {
           ))}
         {!bookMode && !overviewOn && (
           <div className="floor-view">
-            {shown && !powerMode && <SummaryHandle />}
+            {shown && !powerMode && !totalsUp && <SummaryHandle />}
             {error && (
               <div className="floor-message error">
                 <div className="failure">
@@ -561,7 +563,12 @@ export default function App() {
             {busy && <Busy solverLoad={solverLoad} />}
             {shown && (
               <div className="floor-bar">
-                <ViewMenu powerMode={powerMode} />
+                {/* On the floor the view switch sits with the floor's own controls; the list and transport views keep it here. */}
+                {(s.view === 'table' || (s.view === 'transport' && !powerMode)) && (
+                  <div className="floor-group">
+                    <ViewMenu powerMode={powerMode} />
+                  </div>
+                )}
                 {!s.inspect && powerMode && (
                   <span className="floor-hint-slot">
                     <span className="floor-hint">{t('inspectPowerHint')}</span>

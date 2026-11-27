@@ -2,6 +2,26 @@
 
 All notable changes to FICSIT Planner. Dates are when the version was finished.
 
+## 0.14.8 — 2026-11-27
+
+### Added
+
+- New factory opens a screen: its name, Auto or Manual, and its picture, picked from items, buildings and vehicles, foundation patterns, or a picture of your own (kept on this device, made small).
+- Right-click a tab: Rename (F2), Change icon, Duplicate, Copy factory, Close tab and Delete. A closed tab stays in the + menu, marked as not open, and comes back from there. Double-click a tab to rename it.
+
+### Changed
+
+- Top bar: the Factory, Power, Map and Codex buttons and the factory list became one row of tabs, each with its picture: your factories and power plants, plus Codex, Map and All factories when open. The + opens Codex, Map, All factories, every factory and power plant, and New factory or New power plant. Alt+1 to 9 picks a tab; the × shows on the open tab when more than one is open.
+- Tier: the Tier button on the top bar opens the tier window; the tier picker left the Recipes tab.
+- The whole app has the look of a machine console: panels as cases with bevelled edges, numbers on dark sunken screens, picked tabs as lit plates.
+- Totals as tiles on the panel's columns: Power, Machines and Extractors (with shards and sloops when used), then Raw input and Surplus as two rows of one tile. Up to five items show picture, name and amount; more show picture and amount, six to a line. On a Manual floor the raw row reads Mined, and with the Manual panel open, power and counts sit in its third column instead of a strip of their own.
+- Floor: view, undo and redo, direction (and open ends on a Manual floor) and Fit to screen on one plate at the bottom left, a size smaller.
+- Machine panel: Machines and Clock speed side by side, the slider under them, a note when the clock is held, power shards below.
+- Recipes: every recipe says Default or Alternate and its head is coloured by kind; a recipe turned off is grey.
+- Codex: the home page is a search with groups of tiles; a recipe is drawn as inputs, the machine with its seconds and power, and outputs.
+- An empty Auto factory shows Build by hand in orange with a line on what it does.
+- Phone: tabs as pictures, the + menu, the floor plate, Codex and totals laid out for a narrow screen.
+
 ## 0.14.7 — 2026-11-15
 
 ### Added

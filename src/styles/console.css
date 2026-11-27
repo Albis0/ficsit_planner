@@ -1,0 +1,4190 @@
+/*
+  The console look (2026-11 UI rework), drawn as a layer over the older styles: graphite casings with the game's
+  bevel, sunk glass screens, header plates with a grey hazard end, pictures in slots. Loaded last.
+  Rules: docs/tasarim-ilkeleri.md 3f.
+*/
+
+/* ==== layer base ==== */
+/* Mockup only: the new top bar (tabs, +), the + menu and the New factory window. Layout here, look in a-/b-/c-*.css. */
+.topbar-fill {
+  display: none !important;
+}
+.tab-bar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  align-self: stretch;
+  gap: 4px;
+  margin-left: 10px;
+  position: relative;
+}
+.tab-plate {
+  position: relative;
+  flex: none;
+  height: 46px;
+  min-width: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  font: 600 18px var(--font-display);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.tab-plate img {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+.tab-plate svg,
+.tab-add-row svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tab-plate .tab-label,
+.tab-plate .tab-close {
+  display: none;
+}
+.tab-plate.on {
+  padding: 0 10px 0 16px;
+  color: var(--paper);
+}
+.tab-plate.on .tab-label {
+  display: inline;
+}
+.tab-plate.on .tab-close {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--faint);
+  font: 400 22px / 1 var(--font-body);
+}
+.tab-add {
+  flex: none;
+  align-self: center;
+  width: 40px;
+  height: 40px;
+  margin-left: 6px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  font: 300 30px / 1 var(--font-body);
+}
+
+/* The + menu: what can be opened as a tab. */
+.tab-add-menu {
+  position: absolute;
+  z-index: 80;
+  top: 58px;
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+}
+.tab-add-head {
+  padding: 12px 10px 6px;
+  font: 600 14px var(--font-body);
+  color: var(--faint);
+}
+.tab-add-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font: 600 17px var(--font-body);
+  text-align: left;
+}
+.tab-add-row img {
+  width: 30px;
+  height: 30px;
+}
+.tab-add-row .tab-add-open {
+  margin-left: auto;
+  font: 400 13px var(--font-body);
+  color: var(--faint);
+}
+.tab-add-row.new {
+  color: var(--dim);
+  font-weight: 400;
+}
+.tab-add-row.new b {
+  width: 30px;
+  text-align: center;
+  font: 300 26px / 1 var(--font-body);
+  color: var(--ficsit);
+}
+.tab-add-sep {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--line);
+} /* New factory: name, the icon the player picks, Auto or Manual. */
+
+.sheet-input {
+  height: 44px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 17px var(--font-body);
+  color: var(--paper);
+}
+.sheet-input.search {
+  color: var(--faint);
+}
+.sheet-icons {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+}
+.sheet-icons > button,
+.sheet-icons > label {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.sheet-icons img {
+  width: 34px;
+  height: 34px;
+}
+.sheet-seg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+}
+.sheet-seg button {
+  flex: 1;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font: 600 17px var(--font-body);
+}
+.sheet-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+.sheet-actions button {
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  font: 600 17px var(--font-body);
+}
+
+/* ==== layer a ==== */
+/*
+  A. New console. The machine window idea stays (a casing with screens set into it), but the casing turns from
+  light grey metal to dark graphite, the screens get one crisp edge instead of a painted sheen, corners are one
+  radius (10), and orange is a lit edge on what is picked.
+*/
+:root {
+  --bg: #111214;
+  --panel: #1a1b1e;
+  --panel-2: #212226;
+  --raised: #2a2c30;
+  --line: #2c2e33;
+  --line-2: #3a3d43;
+  --floor: #17181b;
+  --metal: linear-gradient(180deg, #232428, #1e1f23);
+  --metal-edge: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --glass: #131417;
+  --glass-edge: inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --button-top: #2c2e33;
+  --button-bottom: #26282c;
+  --button-edge: #0d0e10;
+  --slot-top: #2a2c31;
+  --slot-bottom: #222428;
+  --radius: 8px;
+  --radius-lg: 10px;
+}
+
+/* Top bar: the casing's top; tabs open into the panel below. */
+.topbar {
+  background: var(--bg) !important;
+  border-bottom: 0 !important;
+  min-height: 58px;
+}
+.tab-plate {
+  border-radius: 10px 10px 0 0;
+  color: var(--faint);
+}
+.tab-plate:not(.on)::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 14px;
+  bottom: 14px;
+  width: 1px;
+  background: var(--line-2);
+}
+.tab-plate.on {
+  background: #1f2024;
+  box-shadow: inset 0 2px 0 var(--ficsit);
+}
+.tab-plate.on.power {
+  box-shadow: inset 0 2px 0 var(--power);
+}
+.tab-add {
+  border-radius: 10px;
+}
+.tab-add.open,
+.tab-add:hover {
+  background: var(--raised);
+  color: var(--paper);
+}
+.chrome-button,
+.tier-button {
+  background: var(--panel-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+/* Panel: dark casing, screens with one edge. */
+.side {
+  background: #1f2024 !important;
+  box-shadow: none !important;
+  border-color: var(--line) !important;
+}
+.side .tabs {
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+.side .tabs button,
+.side .deck-toggle {
+  color: var(--faint) !important;
+  text-shadow: none !important;
+}
+.side .tab-badge {
+  color: var(--faint) !important;
+}
+.side .tabs button[aria-selected='true'] {
+  background: none !important;
+  color: var(--paper) !important;
+  box-shadow: inset 0 -2px 0 var(--ficsit) !important;
+}
+.app[data-panel='top'] .panel-body.targets > .stack {
+  border-radius: 10px !important;
+}
+.item-card,
+.add-button,
+.rate-field,
+.segmented,
+.ghost-button,
+.primary-button {
+  border-radius: 8px !important;
+}
+.item-card {
+  background: #1b1c20 !important;
+  border: 1px solid var(--line) !important;
+}
+.add-button {
+  background: #1b1c20 !important;
+  border: 1px dashed var(--line-2) !important;
+  box-shadow: none !important;
+}
+.rate-field {
+  background: #0e0f11 !important;
+  border: 1px solid var(--line) !important;
+}
+.segmented {
+  background: #0e0f11 !important;
+  border: 1px solid var(--line) !important;
+}
+.segmented button[aria-checked='true'],
+.segmented button[aria-pressed='true'],
+.segmented button.on {
+  border-radius: 6px !important;
+}
+
+/* Totals: small screens on the casing. */
+.summary {
+  background: #1f2024 !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+.summary .readout {
+  border-radius: 10px !important;
+}
+
+/* Floor buttons share the casing. */
+.floor-bar button,
+.floor-bar .segmented {
+  border-radius: 8px !important;
+}
+
+/* Menu and window: one raised casing. */
+.tab-add-menu {
+  background: #1f2024;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.55);
+}
+.tab-add-row {
+  border-radius: 8px;
+}
+.tab-add-row[aria-current],
+.tab-add-row:hover {
+  background: var(--raised);
+}
+.sheet-input,
+.sheet-seg {
+  background: #0e0f11;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.sheet-icons > button,
+.sheet-icons > label {
+  border-radius: 8px;
+  background: #16171a;
+  border: 1px solid transparent;
+}
+.sheet-icons > .on {
+  border-color: var(--ficsit);
+  background: #2a1f16;
+}
+.sheet-seg button {
+  border-radius: 6px;
+}
+.sheet-seg button.on {
+  background: var(--ficsit);
+  color: var(--ficsit-ink);
+}
+.sheet-actions button {
+  border-radius: 8px;
+}
+.sheet-actions .ghost {
+  background: var(--raised);
+  color: var(--paper);
+}
+.sheet-actions .primary {
+  background: var(--ficsit);
+  color: var(--ficsit-ink);
+}
+
+/* ==== layer d ==== */
+/*
+  D = A (new console) + B's plate tabs + one grid. Every gap is 12 (8 inside a column); every row is 44 tall;
+  the totals sit on a 12-column grid whose 4-column spans are exactly the three panel columns above:
+  Power under Products, Machines + Extractors under Already on hand, Raw input under Your inventory.
+*/
+:root {
+  --g: 12px;
+  --row: 44px;
+  --in: 8px;
+  --cut: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+
+/* Tabs: B's plates in A's colours. */
+.tab-bar {
+  gap: 3px;
+  align-items: flex-end;
+}
+.tab-plate {
+  height: 46px;
+  border-radius: 0 !important;
+  background: #1a1b1e;
+  clip-path: var(--cut);
+  box-shadow: none !important;
+}
+.tab-plate:not(.on)::after {
+  content: none !important;
+}
+.tab-plate.on {
+  background: #1f2024;
+  box-shadow: inset 3px 0 0 var(--ficsit) !important;
+}
+.tab-plate.on.power {
+  box-shadow: inset 3px 0 0 var(--power) !important;
+}
+.tab-add {
+  align-self: flex-end;
+  height: 46px;
+  width: 46px;
+  margin-left: 3px;
+  border-radius: 0 !important;
+  background: #1a1b1e;
+  clip-path: var(--cut);
+}
+
+/* The panel: three equal columns, 12 apart and 12 from the edges. */
+.app[data-panel='top'] .panel-body.targets {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--g) !important;
+  padding: var(--g) !important;
+  align-items: start;
+}
+.app[data-panel='top'] .panel-body.targets > .stack:not(.mining) {
+  display: flex !important;
+  flex-direction: column;
+  gap: var(--in) !important;
+  padding: 16px !important;
+  align-self: stretch;
+  margin: 0 !important;
+}
+.panel-body.targets .fold-body {
+  display: flex !important;
+  flex-direction: column;
+  gap: var(--in) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.panel-body.targets .fold-top {
+  margin: 0 !important;
+}
+/* One title row: 36 tall in every column, so the three titles share a line. */
+.panel-body.targets .section-title,
+.panel-body.targets .fold-top {
+  height: 36px;
+  min-height: 36px;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.panel-body.targets .fold-top .section-title {
+  flex: 1;
+}
+.panel-body.targets .section-title .segmented {
+  height: 36px;
+  margin-left: auto;
+}
+/* Rows: 44, or two rows and the gap (96) for a product with its amount. */
+.panel-body.targets .add-button {
+  height: var(--row) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+}
+.panel-body.targets .add-row {
+  display: flex !important;
+  flex-direction: column;
+  gap: var(--in) !important;
+}
+.panel-body.targets .item-card:not(.inventory-row) {
+  height: calc(var(--row) * 2 + var(--in));
+  display: grid !important;
+  grid-template-columns: 36px minmax(0, 1fr) auto 28px;
+  grid-template-rows: 36px 36px;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 8px;
+  padding: 8px 8px 8px 10px !important;
+  margin: 0 !important;
+}
+.panel-body.targets .item-card:not(.inventory-row) .item-card-main {
+  display: contents !important;
+}
+.panel-body.targets .item-card:not(.inventory-row) .slot {
+  grid-area: 1 / 1;
+  width: 36px;
+  height: 36px;
+}
+.panel-body.targets .item-card:not(.inventory-row) .item-card-name {
+  grid-area: 1 / 2 / 2 / 4;
+}
+.panel-body.targets .item-card:not(.inventory-row) .icon-button {
+  grid-area: 1 / 4;
+}
+.panel-body.targets .item-card:not(.inventory-row) .item-card-extra {
+  grid-area: 2 / 1 / 3 / 3;
+  display: flex !important;
+  margin: 0 !important;
+}
+.panel-body.targets .item-card:not(.inventory-row) .item-card-extra .line-toggle {
+  flex: 1;
+  height: 36px;
+}
+.panel-body.targets .item-card:not(.inventory-row) .item-card-rate {
+  grid-area: 2 / 3 / 3 / 5;
+  margin: 0 !important;
+}
+.panel-body.targets .inventory-row {
+  height: var(--row);
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 4px 4px 4px 4px !important;
+}
+.panel-body.targets .inventory-row .slot {
+  width: 36px;
+  height: 36px;
+}
+.panel-body.targets .rate-field {
+  height: 36px !important;
+}
+
+/* The totals: the same 12 edges as the panel, four tiles of one height. */
+.summary {
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--g) !important;
+  padding: var(--g) !important;
+}
+.summary .readout {
+  height: 72px;
+  margin: 0 !important;
+  min-width: 0 !important;
+  padding: 12px 16px !important;
+  justify-content: center;
+}
+.summary .readout.power,
+.summary .readout.wide,
+.summary .readout.fill {
+  grid-column: span 4;
+}
+.summary .readout:not(.power):not(.wide):not(.fill) {
+  grid-column: span 2;
+}
+.summary .readout.wide {
+  flex-direction: column;
+  align-items: flex-start;
+} /* Guide lines, drawn only in the proof picture. */
+
+/* New factory: a screen that rolls down from the top bar, on the same grid, with a weighted bar at its foot. */
+.new-sheet {
+  position: fixed;
+  z-index: 85;
+  left: 0;
+  right: 0;
+  top: 58px;
+  padding: 20px var(--g) 0;
+  background: #1f2024;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 24px 48px rgb(0 0 0 / 0.55);
+}
+.new-sheet-shade {
+  position: fixed;
+  inset: 58px 0 0;
+  z-index: 84;
+  background: rgb(0 0 0 / 0.5);
+}
+.new-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--g);
+  align-items: end;
+}
+.new-sheet h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font: 600 24px var(--font-display);
+  color: var(--paper);
+}
+.sheet-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sheet-field > span {
+  font: 600 14px var(--font-body);
+  color: var(--dim);
+}
+.new-sheet .sheet-input,
+.new-sheet .sheet-seg {
+  height: var(--row);
+  background: #0e0f11;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.new-sheet .sheet-seg {
+  padding: 3px;
+}
+.new-sheet .sheet-seg button {
+  height: 36px;
+  border-radius: 6px;
+}
+.new-sheet .sheet-seg button.on {
+  background: var(--ficsit);
+  color: var(--ficsit-ink);
+}
+.new-sheet .sheet-actions {
+  margin: 0;
+  justify-content: flex-end;
+}
+.new-sheet .sheet-actions button {
+  height: var(--row);
+  border-radius: 8px;
+  min-width: 120px;
+}
+.new-sheet .sheet-actions .ghost {
+  background: var(--raised);
+  color: var(--paper);
+}
+.new-sheet .sheet-actions .primary {
+  background: var(--ficsit);
+  color: var(--ficsit-ink);
+}
+.new-sheet .sheet-icons {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 6px;
+  margin-top: 4px;
+}
+.new-sheet .sheet-icons > button,
+.sheet-icons > label {
+  height: 52px;
+  aspect-ratio: auto;
+  border-radius: 8px;
+  background: #16171a;
+  border: 1px solid transparent;
+}
+.new-sheet .sheet-icons > .on {
+  border-color: var(--ficsit);
+  background: #2a1f16;
+}
+.new-sheet .icons-head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--g);
+  align-items: end;
+  margin-top: 4px;
+}
+/* The bar the screen hangs from at its foot, with a pull in the middle. */
+.sheet-rod {
+  height: 10px;
+  margin: 20px calc(-1 * var(--g)) 0;
+  background: linear-gradient(180deg, #2c2e33, #1a1b1e);
+  border-top: 1px solid #3a3d43;
+  border-bottom: 3px solid var(--ficsit);
+  position: relative;
+}
+.sheet-rod::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -15px;
+  width: 64px;
+  height: 12px;
+  transform: translateX(-50%);
+  background: var(--ficsit);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 8px 100%);
+}
+
+/* Raw input: label on top, the three amounts in one row that fills the tile. */
+.summary .readout.wide {
+  padding: 8px 16px !important;
+  gap: 6px !important;
+}
+.summary .raw-inputs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  width: 100%;
+}
+.summary .raw-chip {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 36px;
+}
+.summary .raw-chip .rate-field {
+  flex: 1;
+  min-width: 0;
+}
+.summary .raw-chip .rate-input {
+  width: 100% !important;
+  min-width: 0;
+}
+.summary .readout-value {
+  font-size: 26px !important;
+}
+/* Inventory rows keep their picture inside the 44 row. */
+.panel-body.targets .inventory-row .slot img,
+.panel-body.targets .item-card .slot img {
+  width: 30px !important;
+  height: 30px !important;
+}
+.panel-body.targets .inventory-row {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+}
+.panel-body.targets .inventory-row .slot {
+  flex: none;
+}
+.panel-body.targets .inventory-row .rate-field {
+  margin-left: auto;
+}
+.new-sheet .sheet-actions {
+  align-self: end;
+}
+
+.panel-body.targets .inventory-row .slot,
+.panel-body.targets .item-card .slot {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+
+/* Second pass (2026-11-20): tiles as wide as what they hold.
+   Power 3 + Machines 1 = the first panel column; Extractors starts the second; Raw input takes the rest. */
+.summary .readout.power {
+  grid-column: span 3 !important;
+}
+.summary .readout:not(.power):not(.wide):not(.fill) {
+  grid-column: span 1 !important;
+  padding: 12px 14px !important;
+}
+.summary .readout.wide,
+.summary .readout.fill {
+  grid-column: span 7 !important;
+}
+.summary .raw-chip {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 0 8px !important;
+}
+.summary .raw-chip .raw-name {
+  flex: 1;
+  min-width: 0;
+  font: 600 15px var(--font-body);
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.summary .raw-chip .rate-field {
+  flex: none !important;
+  width: 104px;
+} /* Icon groups in the New factory screen. */
+
+.new-sheet .sheet-icons > button,
+.sheet-icons > label {
+  height: 48px !important;
+}
+.new-sheet .sheet-icons img {
+  width: 32px;
+  height: 32px;
+}
+
+/* Third pass: icon groups side by side as tabs; raw inputs read like the other tiles. */
+.sheet-cats {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.sheet-cats button {
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font: 600 16px var(--font-body);
+  clip-path: var(--cut);
+}
+.sheet-cats button.on {
+  background: #16171a;
+  color: var(--paper);
+  box-shadow: inset 3px 0 0 var(--ficsit);
+}
+.new-sheet .sheet-icons .pat img {
+  width: 30px;
+  height: 30px;
+  opacity: 0.9;
+}
+.new-sheet .sheet-icons.own .upload {
+  border: 1px dashed var(--line-2);
+  background: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  color: var(--dim);
+}
+.new-sheet .sheet-icons.own .upload b {
+  font: 300 22px / 1 var(--font-body);
+  color: var(--ficsit);
+}
+.new-sheet .sheet-icons.own .upload em {
+  font: 400 11px var(--font-body);
+  font-style: normal;
+}
+.sheet-note {
+  grid-column: 1 / -1;
+  font: 400 14px var(--font-body);
+  color: var(--faint);
+}
+.sheet-actions-row {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.summary .raw-inputs {
+  gap: 0 !important;
+  align-items: center;
+}
+.summary .raw-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+}
+.summary .raw-cell:first-child {
+  padding-left: 0;
+}
+.summary .raw-cell + .raw-cell {
+  border-left: 1px solid var(--line-2);
+}
+.summary .raw-cell img {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.summary .raw-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+.summary .raw-cell .raw-name {
+  font: 600 13px var(--font-body);
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.summary .raw-amount {
+  font: 400 13px var(--font-body);
+  color: var(--faint);
+  white-space: nowrap;
+}
+.summary .raw-amount b {
+  font: 600 24px var(--font-body);
+  color: var(--paper);
+  border-bottom: 1px dashed var(--line-2);
+}
+/* Each raw input is labelled by its own name, like Power or Machines, so the tile needs no heading of its own. */
+.summary .readout.wide > .readout-label {
+  display: none !important;
+}
+.summary .readout.wide {
+  justify-content: center !important;
+}
+
+/* Fourth pass. Raw inputs by count: ≤5 full cells, 6–8 without names (the name is the picture's tooltip),
+   9–16 in two rows; the whole strip grows with them so every tile keeps one height. */
+.summary .raw-inputs {
+  display: grid !important;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  row-gap: 8px !important;
+}
+.summary .raw-inputs[data-mode='compact'] .raw-name,
+.summary .raw-inputs[data-mode='two'] .raw-name {
+  display: none;
+}
+.summary .raw-inputs[data-mode='compact'] .raw-cell,
+.summary .raw-inputs[data-mode='two'] .raw-cell {
+  gap: 8px;
+  padding: 0 10px;
+}
+.summary .raw-inputs[data-mode='compact'] .raw-cell img,
+.summary .raw-inputs[data-mode='two'] .raw-cell img {
+  width: 28px;
+  height: 28px;
+}
+.summary .raw-inputs[data-mode='compact'] .raw-amount b,
+.summary .raw-inputs[data-mode='two'] .raw-amount b {
+  font-size: 20px;
+}
+.summary .raw-inputs[data-mode='two'] .raw-cell {
+  height: 30px;
+}
+.summary .raw-inputs .raw-cell {
+  border-left: 1px solid var(--line-2);
+}
+.summary .raw-inputs .raw-cell.row-start {
+  border-left: 0;
+  padding-left: 0;
+}
+.summary .readout {
+  height: auto !important;
+  min-height: 72px;
+}
+
+/* Icon groups: the side panel's own tabs (Targets 1, Recipes 149), not the top bar's plates. */
+.sheet-cats button {
+  clip-path: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 4px !important;
+  margin-right: 20px;
+  height: 40px;
+  color: var(--faint);
+}
+.sheet-cats button.on {
+  color: var(--paper);
+  box-shadow: inset 0 -2px 0 var(--ficsit) !important;
+}
+.sheet-cats button i {
+  margin-left: 6px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--faint);
+}
+
+/* Fifth pass: Raw input and Surplus as rows of one tile. */
+.summary .readout.wide {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 10px 16px !important;
+}
+.flow-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.flow-row + .flow-row {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.flow-label {
+  font: 600 13px var(--font-body);
+  color: var(--dim);
+}
+.summary .raw-inputs[data-mode='compact'] .raw-cell {
+  height: 32px;
+}
+.summary .raw-amount:not(.edit) b {
+  border-bottom: 0;
+}
+/* Many items: the unit is said once, under the row's label. */
+.flow-label small {
+  display: block;
+  font: 400 12px var(--font-body);
+  color: var(--faint);
+}
+.summary .raw-inputs[data-mode='compact'] .raw-amount b {
+  font-size: 19px;
+}
+
+/* Sixth pass (2026-11-26). Power 2 + Machines/Extractors 2 = the first panel column; Raw input and Surplus take 8.
+   With 8 columns the items get ~770 px: 5 full items (~150) or 6 short ones (~128) to a line. */
+.summary .readout.power {
+  grid-column: span 2 !important;
+}
+.summary .readout.power .readout-sub {
+  white-space: normal;
+  line-height: 1.25;
+}
+.summary .readout.counts.counts.counts {
+  grid-column: span 2 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 4px !important;
+}
+.count-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.count-label {
+  font: 600 13px var(--font-body);
+  color: var(--dim);
+}
+.count-line b {
+  font: 600 24px var(--font-body);
+  color: var(--paper);
+  line-height: 1.1;
+}
+.summary .readout.wide,
+.summary .readout.fill {
+  grid-column: span 8 !important;
+}
+
+/* ==== layer e ==== */
+/* E: the rest of the app on the same console. Same graphite casing (#1f2024), screens (#111214), radius 8–10,
+   gaps 12 between parts and 8 inside one, rows 44, controls 36. Orange only on what is picked. */
+/* ---- Inner tabs, the side panel's way: text, count, orange underline (never the plates of the top bar) ---- */
+.utabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.07);
+  margin: 0 0 12px;
+}
+.utabs button {
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--faint);
+  font: 600 15px var(--font-body);
+  box-shadow: none;
+}
+.utabs button.on {
+  color: var(--paper);
+  box-shadow: inset 0 -2px 0 var(--ficsit);
+}
+
+/* ---- Floor bar: view menu, undo/redo, direction and Fit are one family of 40 px graphite controls ---- */
+.floor-button,
+.tool-button,
+.floor-bar button,
+.floor-bar .segmented {
+  height: 40px;
+  min-height: 40px;
+  border-radius: 8px !important;
+  background: #1f2024 !important;
+  border: 1px solid rgb(255 255 255 / 0.1) !important;
+  color: var(--paper) !important;
+  box-shadow: none !important;
+  font: 600 15px var(--font-body);
+}
+.floor-button:first-child,
+button.floor-button[aria-haspopup] {
+  background: #1f2024 !important;
+  color: var(--paper) !important;
+}
+
+/* ---- Inspector: a docked console; every block a screen with a plain label ---- */
+.inspector {
+  background: #1f2024 !important;
+  border: 1px solid rgb(255 255 255 / 0.09) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.4) !important;
+}
+.inspector-head {
+  background: #1a1b1e !important;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08) !important;
+  border-radius: 10px 10px 0 0;
+}
+.inspector > section,
+.inspector-row,
+.inspector-stats {
+  background: #111214 !important;
+  border: 1px solid rgb(255 255 255 / 0.06) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.inspector-label {
+  color: var(--dim) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font: 600 14px var(--font-body) !important;
+}
+
+/* ---- Recipes: the four filters are tabs, not a pill ---- */
+.recipe-filters,
+.panel-body .segmented[aria-label='Recipes'] {
+  background: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgb(255 255 255 / 0.07) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  gap: 4px;
+}
+.panel-body .segmented[aria-label='Recipes'] button {
+  background: none !important;
+  border-radius: 0 !important;
+  color: var(--faint) !important;
+  height: 40px;
+  box-shadow: none !important;
+}
+.panel-body .segmented[aria-label='Recipes'] button[aria-checked='true'] {
+  color: var(--paper) !important;
+  box-shadow: inset 0 -2px 0 var(--ficsit) !important;
+}
+
+/* ---- Power: totals on the 12-column grid: Covers 3, Makes 3, Needs 6 ---- */
+.summary.power-summary .readouts {
+  display: grid !important;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+}
+.summary.power-summary .readouts .readout.balance {
+  grid-column: span 3 !important;
+}
+.summary.power-summary .readouts .readout.power {
+  grid-column: span 3 !important;
+}
+.summary.power-summary .readouts .readout.fill {
+  grid-column: span 6 !important;
+}
+.summary.power-summary .readout-sub {
+  white-space: normal;
+  line-height: 1.25;
+}
+.app[data-mode='power'] .side {
+  background: #1a1b1e !important;
+}
+
+/* ---- All: totals like the Factory strip, tables sit on screens ---- */
+.app[data-overview] .overview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+.app[data-overview] .ov-title {
+  font: 700 13px var(--font-body);
+  letter-spacing: 0.04em;
+  color: var(--dim);
+  margin: 4px 0 -4px;
+}
+.app[data-overview] .ov-table {
+  background: #111214;
+  border: 1px solid rgb(255 255 255 / 0.07);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.app[data-overview] .ov-table th {
+  color: var(--dim);
+  font: 600 13px var(--font-body);
+  letter-spacing: 0;
+}
+.app[data-overview] .ov-tabs {
+  background: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgb(255 255 255 / 0.07) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  align-self: flex-start;
+  width: 100%;
+}
+.app[data-overview] .ov-tabs button {
+  background: none !important;
+  color: var(--faint) !important;
+  border-radius: 0 !important;
+  height: 40px;
+  box-shadow: none !important;
+}
+.app[data-overview] .ov-tabs button[aria-checked='true'] {
+  color: var(--paper) !important;
+  box-shadow: inset 0 -2px 0 var(--ficsit) !important;
+}
+
+/* ---- Codex: a home of tiles with the game's pictures, three groups on the same 12-column grid ---- */
+.app[data-mode='codex'] .codex-page {
+  max-width: none;
+  padding: 24px 28px;
+}
+.app[data-mode='codex'] .codex-title {
+  font: 700 32px var(--font-display);
+  margin: 0 0 4px;
+}
+.cx-groups {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+}
+.cx-group {
+  grid-column: span 4;
+  background: #1f2024;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cx-group.wide {
+  grid-column: span 12;
+}
+.cx-group h3 {
+  margin: 0;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  font: 700 15px var(--font-body);
+  color: var(--paper);
+}
+.cx-tile {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: #111214;
+  border: 1px solid rgb(255 255 255 / 0.06);
+  color: var(--paper);
+  text-decoration: none;
+  font: 600 16px var(--font-body);
+}
+.cx-tile img {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.cx-tile span {
+  flex: 1;
+}
+.cx-tile b {
+  color: var(--dim);
+  font: 600 15px var(--font-body);
+}
+.cx-tile:hover {
+  box-shadow: inset 0 0 0 2px var(--ficsit);
+}
+.cx-search {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: #111214;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  color: var(--faint);
+  font: 500 16px var(--font-body);
+  max-width: 560px;
+}
+
+/* ---- Map and Settings: the same casing, nothing new ---- */
+.app[data-mode='map'] .side,
+.app[data-mode='codex'] .codex-nav {
+  background: #1a1b1e;
+}
+.settings-dialog {
+  border-radius: 10px !important;
+  background: #1f2024 !important;
+  border: 1px solid rgb(255 255 255 / 0.1) !important;
+}
+.settings-main {
+  background: #111214 !important;
+  border-radius: 8px;
+}
+.settings-nav .on,
+.settings-nav [aria-current='page'],
+.settings-nav [aria-selected='true'] {
+  box-shadow: inset 3px 0 0 var(--ficsit) !important;
+  background: rgb(255 255 255 / 0.05) !important;
+}
+.summary.power-summary .readouts {
+  grid-column: 1 / -1;
+}
+.app[data-mode='codex'] .codex-title {
+  margin: 0 0 16px !important;
+}
+.app[data-mode='codex'] .cx-search {
+  margin-bottom: 12px;
+}
+.app[data-mode='codex'] .codex-page {
+  display: block !important;
+}
+.inspector-title,
+.inspector-title *,
+.inspector-head * {
+  color: var(--paper) !important;
+  text-shadow: none !important;
+}
+.inspector-machine {
+  color: var(--dim) !important;
+}
+.inspector-stats table,
+.inspector-stats > * {
+  background: transparent !important;
+}
+.app[data-overview] .overview {
+  padding: 0 !important;
+}
+.app[data-overview] .overview > * {
+  margin-left: 12px !important;
+  margin-right: 12px !important;
+}
+.app[data-overview] .overview > .ov-tabs {
+  margin-top: 12px !important;
+  width: auto;
+}
+.app[data-overview] .summary {
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+/* Tier row: graphite squares, orange only on the picked one */
+.tier-steps button {
+  background: #1f2024 !important;
+  border: 1px solid rgb(255 255 255 / 0.1) !important;
+  color: var(--paper) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.tier-steps button[aria-checked='true'] {
+  background: var(--ficsit) !important;
+  color: var(--ficsit-ink) !important;
+  border-color: var(--ficsit) !important;
+}
+.settings-head {
+  background: #1a1b1e !important;
+}
+
+/* ---- Phone (375): tabs are icons only, summary on 2 columns, groups stacked ---- */
+@media (max-width: 600px) {
+  .tab-plate {
+    min-width: 44px !important;
+    padding: 0 6px !important;
+    flex: 1 1 0;
+  }
+  .tab-plate .tab-label,
+  .tab-plate .tab-close,
+  .tab-plate.on .tab-label,
+  .tab-plate.on .tab-close {
+    display: none !important;
+  }
+  .tab-plate:nth-child(n + 6):not(.tab-add) {
+    display: none;
+  }
+  .tab-plate.on {
+    box-shadow: inset 0 -3px 0 var(--ficsit) !important;
+    background: rgb(255 255 255 / 0.06) !important;
+  }
+  .tab-add {
+    margin-left: 0;
+    flex: none;
+  }
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .summary .readout.power,
+  .summary .readout.counts.counts.counts {
+    grid-column: span 1 !important;
+  }
+  .summary .readout.wide,
+  .summary .readout.fill {
+    grid-column: span 2 !important;
+  }
+  .summary.power-summary .readouts .readout.balance,
+  .summary.power-summary .readouts .readout.power {
+    grid-column: span 6 !important;
+  }
+  .summary.power-summary .readouts .readout.fill {
+    grid-column: span 12 !important;
+  }
+  .cx-group,
+  .cx-group.wide {
+    grid-column: span 12;
+  }
+  .app[data-mode='codex'] .codex-page {
+    padding: 16px 12px;
+  }
+}
+
+/* ==== layer f ==== */
+/* F: Map. The side panel becomes a console of tiles; the map sits in its own framed screen. */
+.app[data-mode='map'] main,
+.app[data-mode='map'] .stage,
+.app[data-mode='map'] .floor {
+  background: #1a1b1e !important;
+}
+.app[data-mode='map'] .world-map {
+  inset: 12px !important;
+  border-radius: 10px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow:
+    0 0 0 4px #111214,
+    0 12px 32px rgb(0 0 0 / 0.45);
+}
+.app[data-mode='map'] .world-map .leaflet-control-zoom {
+  border: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 12px !important;
+}
+.app[data-mode='map'] .world-map .leaflet-control-zoom a {
+  width: 40px !important;
+  height: 40px !important;
+  line-height: 38px !important;
+  background: #1f2024 !important;
+  color: var(--paper) !important;
+  border: 1px solid rgb(255 255 255 / 0.12) !important;
+  border-radius: 8px !important;
+}
+.app[data-mode='map'] .map-nav {
+  gap: 12px;
+  padding: 12px;
+  background: #1f2024;
+}
+.app[data-mode='map'] .map-nav-title {
+  height: 36px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+.app[data-mode='map'] .map-nav .stack {
+  background: #111214;
+  border: 1px solid rgb(255 255 255 / 0.07);
+  border-radius: 10px;
+  padding: 12px;
+  gap: 8px;
+}
+.app[data-mode='map'] .section-title {
+  font: 700 14px var(--font-body) !important;
+  color: var(--dim) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+.app[data-mode='map'] .section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/* purity: three squares that say what they filter */
+.app[data-mode='map'] .map-purities {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.app[data-mode='map'] .map-purity {
+  height: 40px;
+  border-radius: 8px !important;
+  background: #1f2024 !important;
+  border: 1px solid rgb(255 255 255 / 0.1) !important;
+  box-shadow: none !important;
+  justify-content: center;
+}
+.app[data-mode='map'] .map-purity[aria-pressed='true'] {
+  box-shadow: inset 0 -3px 0 var(--ficsit) !important;
+}
+/* ores: two tiles a row. The bar shows the share of impure / normal / pure nodes. */
+.app[data-mode='map'] .map-items {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.app[data-mode='map'] .map-item {
+  height: 96px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #1f2024;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  position: relative;
+}
+.app[data-mode='map'] .map-item .icon {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  opacity: 0.9;
+}
+.app[data-mode='map'] .map-item-name {
+  font: 700 15px var(--font-body);
+  padding-right: 36px;
+  flex: none;
+}
+.app[data-mode='map'] .map-item:hover {
+  box-shadow: inset 0 0 0 2px var(--ficsit);
+}
+.app[data-mode='map'] .map-item[aria-pressed='true'] {
+  box-shadow: inset 0 -3px 0 var(--ficsit);
+}
+.app[data-mode='map'] .map-counts {
+  gap: 8px;
+  justify-content: space-between;
+  font: 700 14px / 1 var(--font-body);
+}
+.app[data-mode='map'] .text-button {
+  height: 28px;
+}
+
+/* F: Codex home. No second list beside the page: one wide page of picture tiles, each with a bar for its size. */
+/* on a wide screen the first page has the search and every category, so no index runs beside it; a phone keeps its Index pane */
+@media (min-width: 901px) {
+  .app[data-mode='codex'] .side,
+  .app[data-mode='codex'] .codex-nav,
+  .app[data-mode='codex'] .splitter {
+    display: none !important;
+  }
+}
+.app[data-mode='codex'] .codex-page {
+  padding: 12px !important;
+  max-width: none !important;
+}
+.app[data-mode='codex'] .codex-title {
+  display: none;
+}
+.cx-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+.cx-head h2 {
+  font: 700 28px var(--font-display);
+  margin: 0;
+  flex: none;
+}
+.cx-head .cx-search {
+  flex: 1;
+  max-width: none;
+  margin: 0;
+}
+.cx-group {
+  padding: 12px;
+  gap: 8px;
+  background: #1f2024;
+}
+.cx-group h3 {
+  height: 36px;
+  padding: 0 4px;
+  font: 700 15px var(--font-body);
+  color: var(--dim);
+}
+.cx-tile {
+  height: 72px;
+  position: relative;
+  padding: 0 14px;
+  gap: 14px;
+  overflow: hidden;
+  font: 700 17px var(--font-body);
+}
+.cx-tile img {
+  width: 48px;
+  height: 48px;
+}
+.cx-tile b {
+  font: 700 18px var(--font-body);
+  color: var(--paper);
+}
+.cx-tile::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: var(--share, 0%);
+  background: var(--ficsit);
+  opacity: 0.85;
+}
+.cx-group.wide .cx-tile {
+  display: inline-flex;
+  width: calc((100% - 16px) / 3);
+}
+.app[data-mode='codex'] .floor {
+  grid-column: 1 / -1 !important;
+}
+.app[data-mode='codex'] .codex-page {
+  width: auto !important;
+}
+.app[data-mode='codex'] .cx-group.wide .cx-tile {
+  width: calc((100% - 16px) / 3);
+}
+
+/* F: Settings. Every setting is its own card (label left, control right); the rail has big rows. */
+.settings-dialog {
+  width: min(1040px, 94vw) !important;
+}
+.settings-controls {
+  display: flex !important;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px !important;
+}
+.settings-controls > .setting {
+  background: #1f2024 !important;
+  border: 1px solid rgb(255 255 255 / 0.08) !important;
+  border-radius: 10px !important;
+  padding: 14px 16px !important;
+  min-height: 72px;
+  margin: 0 !important;
+  box-shadow: none !important;
+  align-items: center;
+}
+.settings-controls > .setting .setting-text strong,
+.settings-controls > .setting .setting-text > :first-child {
+  font: 700 16px var(--font-body);
+}
+.settings-heading {
+  font: 700 22px var(--font-display) !important;
+}
+.settings-head {
+  padding: 14px 16px !important;
+  background: none !important;
+  border: 0 !important;
+}
+.settings-nav {
+  gap: 4px;
+  padding: 12px 8px !important;
+  background: #1a1b1e !important;
+}
+.settings-nav .nav-title {
+  height: 32px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 12px 4px;
+  color: var(--faint) !important;
+  font: 700 13px var(--font-body) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.settings-nav button {
+  height: 44px !important;
+  border-radius: 8px !important;
+  padding: 0 12px !important;
+}
+.settings-main {
+  background: #111214 !important;
+}
+.settings-foot {
+  background: #1a1b1e !important;
+  border-top: 1px solid rgb(255 255 255 / 0.08) !important;
+}
+.setting .segmented {
+  background: #111214 !important;
+  border-radius: 8px !important;
+  padding: 3px !important;
+}
+.setting .segmented button {
+  height: 34px;
+  border-radius: 6px !important;
+}
+.panel-sides {
+  gap: 12px !important;
+}
+.panel-sides > * {
+  background: #111214 !important;
+  border: 1px solid rgb(255 255 255 / 0.1) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+/* F: Inspector. Facts become a grid of stat tiles; Machines and Clock speed are plain screens. */
+.inspector-head {
+  padding: 14px !important;
+  gap: 12px;
+}
+.inspector-head img.icon {
+  width: 44px;
+  height: 44px;
+}
+.inspector-title .inspector-recipe {
+  font: 700 20px var(--font-display) !important;
+}
+.inspector {
+  display: flex !important;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 12px 12px !important;
+}
+.inspector-head {
+  margin: 0 -12px !important;
+}
+.inspector .stepper b {
+  font: 700 30px var(--font-display);
+  min-width: 56px;
+  text-align: center;
+}
+.inspector .stepper button {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px !important;
+  background: #1f2024 !important;
+  border: 1px solid rgb(255 255 255 / 0.12) !important;
+  box-shadow: none !important;
+}
+.inspector-stats {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+}
+.inspector-stats > div {
+  background: #111214 !important;
+  border: 1px solid rgb(255 255 255 / 0.07);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.inspector-stats > div:first-child,
+.inspector-stats .inspector-balancer {
+  grid-column: 1 / -1;
+}
+.inspector-stats dt {
+  color: var(--dim) !important;
+  font: 600 13px var(--font-body) !important;
+}
+.inspector-stats dd {
+  margin: 0;
+  font: 700 20px var(--font-body);
+}
+.inspector-actions {
+  margin-top: 4px;
+} /* F: Power. A load bar says how much of what the plants make is used. Tabs under the generators are the side panel's kind. */
+
+.app[data-mode='power'] .power-panel .segmented,
+.app[data-mode='power'] .panel-body .segmented {
+  background: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgb(255 255 255 / 0.07) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  gap: 4px;
+}
+.app[data-mode='power'] .panel-body .segmented button {
+  background: none !important;
+  border-radius: 0 !important;
+  color: var(--faint) !important;
+  height: 40px;
+  box-shadow: none !important;
+}
+.app[data-mode='power'] .panel-body .segmented button[aria-checked='true'] {
+  color: var(--paper) !important;
+  box-shadow: inset 0 -2px 0 var(--ficsit) !important;
+} /* F: All. Each factory's share of the power is drawn under its number. */
+
+.inspector-stats,
+.inspector-stats * {
+  text-align: left !important;
+}
+.inspector-stats dd {
+  font-size: 16px;
+  line-height: 1.3;
+}
+.inspector-stats .power,
+.inspector-stats dd.power {
+  font-size: 22px;
+  color: var(--ficsit-hot, #f1b92e);
+}
+
+/* ==== layer g ==== */
+/* G: character back, stripes out. No coloured strip on one side of a box: a picked thing is lit as a whole.
+   Casing gets the game's bevel, screens get the machine console's glass band (118deg) and sit recessed. */
+:root {
+  --g-bevel: inset 0 1px 0 rgb(255 255 255 / 0.07), inset 0 -2px 0 rgb(0 0 0 / 0.35);
+  --g-glass: linear-gradient(118deg, #111214 0 34%, #17181b 34% 48%, #111214 48%);
+  --g-sunk: inset 0 2px 6px rgb(0 0 0 / 0.55), 0 1px 0 rgb(255 255 255 / 0.06);
+  --g-plate: linear-gradient(118deg, #2a2b30 0 30%, #303137 30% 42%, #2a2b30 42%);
+  --g-hazard: repeating-linear-gradient(-45deg, #3a3b41 0 6px, #26272b 6px 12px);
+}
+
+/* ---- every partial stripe goes ---- */
+.tab-plate.on,
+.tab-plate.on.power {
+  box-shadow: none !important;
+}
+.tab-plate.on {
+  background: var(--ficsit) !important;
+}
+.tab-plate.on.power {
+  background: var(--power) !important;
+}
+.tab-plate.on .tab-label,
+.tab-plate.on .tab-close {
+  color: var(--ficsit-ink, #111) !important;
+  text-shadow: none !important;
+}
+.sheet-cats button.on {
+  box-shadow: var(--g-bevel) !important;
+  background: var(--g-plate) !important;
+  border-radius: 8px 8px 0 0;
+}
+.sheet-rod {
+  border-bottom: 0 !important;
+}
+.summary .readout,
+.summary .readout.balance {
+  border-left: 0 !important;
+}
+.settings-nav .on,
+.settings-nav [aria-current='page'],
+.settings-nav [aria-selected='true'] {
+  box-shadow: var(--g-bevel) !important;
+  background: #2a2b30 !important;
+}
+.settings-nav [aria-current='page'] svg:first-child,
+.settings-nav .on svg:first-child {
+  color: var(--ficsit);
+}
+
+/* ---- tabs inside the app: the picked one is a lit plate standing on the line, like the machine console's open tab ---- */
+.side .tabs button[aria-selected='true'],
+.utabs button.on,
+.panel-body .segmented[aria-label='Recipes'] button[aria-checked='true'],
+.app[data-overview] .ov-tabs button[aria-checked='true'] {
+  box-shadow: var(--g-bevel) !important;
+  background: var(--g-plate) !important;
+  color: var(--paper) !important;
+  border-radius: 8px 8px 0 0 !important;
+}
+
+/* ---- casing and screens ---- */
+.summary .readout {
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+  border: 0 !important;
+}
+.app[data-panel='top'] .panel-body > .stack,
+.inspector > .inspector-row {
+  box-shadow: var(--g-bevel) !important;
+}
+
+/* ---- Map: ores as compact two-column rows, the ore in a sunk slot; purity filters lit as a whole ---- */
+.app[data-mode='map'] .map-items {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+.app[data-mode='map'] .map-item {
+  height: 44px !important;
+  display: grid !important;
+  grid-template-columns: 36px minmax(0, 1fr);
+  grid-template-rows: 18px 16px;
+  align-content: center;
+  column-gap: 8px !important;
+  row-gap: 2px !important;
+  padding: 0 8px 0 4px !important;
+  background: #1f2024 !important;
+  box-shadow: var(--g-bevel) !important;
+  border: 0 !important;
+}
+.app[data-mode='map'] .map-item .icon {
+  position: static !important;
+  grid-row: 1 / 3;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--g-glass);
+  box-shadow: var(--g-sunk);
+}
+.app[data-mode='map'] .map-item-name {
+  font: 700 14px / 18px var(--font-body) !important;
+  padding: 0 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app[data-mode='map'] .map-counts {
+  gap: 8px !important;
+  justify-content: flex-start !important;
+  font: 700 12px / 16px var(--font-body) !important;
+}
+.app[data-mode='map'] .map-counts span {
+  background: none !important;
+  padding: 0 !important;
+  min-width: 0 !important;
+}
+.app[data-mode='map'] .map-item:hover {
+  background: #26272c !important;
+}
+.app[data-mode='map'] .map-purity[aria-pressed='true'] {
+  box-shadow: var(--g-bevel) !important;
+  background: var(--g-plate) !important;
+}
+.app[data-mode='map'] .map-purity[aria-pressed='false'] {
+  color: var(--faint) !important;
+}
+.app[data-mode='map'] .map-nav .stack {
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+  border: 0 !important;
+}
+
+/* ---- header plate: sheen and a grey hazard end, used for every group title ---- */
+.cx-group h3,
+.app[data-overview] .ov-head,
+.app[data-overview] .ov-section > .ov-title,
+.app[data-mode='power'] .section-title.step {
+  height: 44px !important;
+  display: flex;
+  align-items: center;
+  padding: 0 12px !important;
+  background: var(--g-plate) !important;
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.5);
+  position: relative;
+  color: var(--paper) !important;
+  font: 700 17px var(--font-display) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.cx-group h3::after,
+.app[data-overview] .ov-head::after,
+.app[data-overview] .ov-section > .ov-title::after,
+.app[data-mode='power'] .section-title.step::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 72px;
+  background: var(--g-hazard);
+  clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* ---- Codex: groups are casings; tiles are screens with the picture in a slot ---- */
+.cx-group {
+  box-shadow: var(--g-bevel);
+  border: 0 !important;
+  padding: 0 0 12px !important;
+  overflow: hidden;
+}
+.cx-group h3 {
+  margin: 0 0 4px !important;
+}
+.cx-group .cx-tile {
+  margin: 0 12px;
+}
+.cx-tile {
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+  border: 0 !important;
+}
+.cx-tile::after {
+  content: none !important;
+}
+.cx-tile img {
+  width: 52px !important;
+  height: 52px !important;
+  padding: 4px;
+  border-radius: 6px;
+  background: #1f2024;
+  box-shadow: var(--g-bevel);
+}
+.cx-tile b {
+  font: 700 15px var(--font-body) !important;
+  color: var(--dim) !important;
+  background: #1f2024;
+  box-shadow: var(--g-bevel);
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+.cx-tile:hover {
+  box-shadow:
+    var(--g-sunk),
+    inset 0 0 0 1px var(--ficsit) !important;
+}
+.cx-group.wide .cx-tile {
+  display: inline-flex;
+  margin: 0 0 0 12px;
+  width: calc((100% - 48px) / 3);
+}
+.cx-head .cx-search {
+  background: var(--g-glass);
+  box-shadow: var(--g-sunk);
+  border: 0;
+}
+
+/* ---- All: one 12-column grid for the totals and every table; a column starts where a total starts ---- */
+.app[data-overview] .overview {
+  padding: 12px !important;
+  gap: 12px !important;
+}
+.app[data-overview] .overview > * {
+  margin: 0 !important;
+}
+.app[data-overview] .overview .summary {
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+.app[data-overview] .overview .summary .readouts {
+  display: contents !important;
+}
+.app[data-overview] .summary .readout.power {
+  grid-column: span 3 !important;
+}
+.app[data-overview] .summary .readout.counts {
+  grid-column: span 2 !important;
+}
+.app[data-overview] .summary .readout.fill,
+.app[data-overview] .summary .readout.wide {
+  grid-column: span 7 !important;
+}
+.app[data-overview] .ov-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 !important;
+}
+.app[data-overview] .ov-section {
+  background: #1f2024;
+  box-shadow: var(--g-bevel);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0 !important;
+  padding: 0 0 6px;
+}
+.app[data-overview] .ov-head {
+  justify-content: space-between;
+}
+.app[data-overview] .ov-head .ov-title {
+  margin: 0 !important;
+  font: 700 17px var(--font-display) !important;
+  color: var(--paper) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.app[data-overview] .ov-head .text-button {
+  position: relative;
+  z-index: 1;
+  margin-right: 72px;
+}
+.app[data-overview] .ov-table {
+  display: block;
+  width: 100%;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.app[data-overview] .ov-table thead,
+.app[data-overview] .ov-table tbody {
+  display: block;
+}
+/* the rows sit 6 px in from the casing, so their grid is the casing's grid minus 6 a side */
+.app[data-overview] .ov-table tr {
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 12px;
+  align-items: center;
+}
+.app[data-overview] .ov-table th,
+.app[data-overview] .ov-table td {
+  padding: 0 6px !important;
+  border: 0 !important;
+  min-width: 0;
+}
+.app[data-overview] .ov-table thead tr {
+  height: 36px;
+}
+.app[data-overview] .ov-table tbody tr {
+  height: 52px;
+  margin: 0 0 6px;
+  border-radius: 8px;
+  background: var(--g-glass);
+  box-shadow: var(--g-sunk);
+}
+.app[data-overview] .ov-table .num {
+  text-align: right !important;
+}
+.app[data-overview] .ov-table:not(.pool):not(.plants) tr > :nth-child(1),
+.app[data-overview] .ov-table.pool tr > :nth-child(1),
+.app[data-overview] .ov-table.plants tr > :nth-child(1),
+.app[data-overview] .ov-table:not(.pool):not(.plants) tr > :nth-child(3),
+.app[data-overview] .ov-table.plants tr > :nth-child(3) {
+  grid-column: span 3;
+}
+.app[data-overview] .ov-table:not(.pool):not(.plants) tr > :nth-child(2),
+.app[data-overview] .ov-table:not(.pool):not(.plants) tr > :nth-child(4),
+.app[data-overview] .ov-table:not(.pool):not(.plants) tr > :nth-child(5),
+.app[data-overview] .ov-table.pool tr > :nth-child(2),
+.app[data-overview] .ov-table.pool tr > :nth-child(4),
+.app[data-overview] .ov-table.plants tr > :nth-child(2) {
+  grid-column: span 2;
+}
+.app[data-overview] .ov-table.pool tr > :nth-child(3) {
+  grid-column: span 5;
+}
+.app[data-overview] .ov-table.plants tr > :nth-child(4) {
+  grid-column: span 4;
+}
+
+/* ---- Power side panel: the generator is a machine card; fuels are slots; count and actions side by side; sizing is three lit buttons ---- */
+.app[data-mode='power'] .panel-body.power {
+  gap: 12px;
+  padding: 12px !important;
+}
+.app[data-mode='power'] .gens,
+.app[data-mode='power'] .size-by {
+  background: #1f2024 !important;
+  box-shadow: var(--g-bevel) !important;
+  border-radius: 10px;
+  padding: 0 12px 12px !important;
+  gap: 8px;
+  border: 0 !important;
+  overflow: hidden;
+}
+.app[data-mode='power'] .section-title.step {
+  margin: 0 -12px 4px !important;
+}
+.app[data-mode='power'] .gen-row {
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.app[data-mode='power'] .gen-row-head {
+  background: none !important;
+  color: var(--paper) !important;
+  padding: 0 !important;
+  height: 48px;
+  gap: 10px;
+}
+.app[data-mode='power'] .gen-row-head img.icon {
+  width: 48px;
+  height: 48px;
+  padding: 4px;
+  border-radius: 6px;
+  background: #1f2024;
+  box-shadow: var(--g-bevel);
+}
+.app[data-mode='power'] .gen-row-name {
+  font: 700 16px var(--font-body) !important;
+  color: var(--paper) !important;
+}
+.app[data-mode='power'] .gen-row-mw {
+  background: none !important;
+  color: var(--power, #f1b92e) !important;
+  font: 700 22px var(--font-display) !important;
+}
+.app[data-mode='power'] .gen-row-remove {
+  color: var(--dim) !important;
+}
+.app[data-mode='power'] .fuel-pills {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.app[data-mode='power'] .fuel-pill {
+  height: 72px !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px !important;
+  border-radius: 8px !important;
+  background: #1f2024 !important;
+  box-shadow: var(--g-bevel) !important;
+  border: 1px solid transparent !important;
+  color: var(--dim) !important;
+  font: 600 13px var(--font-body) !important;
+  text-align: center;
+  line-height: 1.1;
+}
+.app[data-mode='power'] .fuel-pill img.icon {
+  width: 32px;
+  height: 32px;
+}
+.app[data-mode='power'] .fuel-pill[aria-pressed='true'],
+.app[data-mode='power'] .fuel-pill[aria-checked='true'],
+.app[data-mode='power'] .fuel-pill.on {
+  border-color: var(--ficsit) !important;
+  color: var(--paper) !important;
+  background: var(--g-plate) !important;
+}
+.app[data-mode='power'] .gen-row-foot {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.app[data-mode='power'] .gen-row-info {
+  background: #1f2024;
+  box-shadow: var(--g-bevel);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.app[data-mode='power'] .gen-row-actions {
+  display: grid !important;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+}
+.app[data-mode='power'] .gen-row-actions .text-button {
+  height: auto;
+  min-height: 36px;
+  border-radius: 8px;
+  background: #1f2024 !important;
+  box-shadow: var(--g-bevel);
+  color: var(--paper) !important;
+  font: 600 14px var(--font-body);
+}
+.app[data-mode='power'] .add-plant .add-button {
+  width: 100%;
+  height: 44px;
+  border-radius: 8px !important;
+}
+.app[data-mode='power'] .panel-body .segmented.size-modes {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+.app[data-mode='power'] .panel-body .segmented.size-modes button {
+  height: 44px !important;
+  border-radius: 8px !important;
+  background: #111214 !important;
+  box-shadow: var(--g-sunk) !important;
+  color: var(--dim) !important;
+  border: 0 !important;
+}
+.app[data-mode='power'] .panel-body .segmented.size-modes button[aria-checked='true'] {
+  background: var(--ficsit) !important;
+  color: var(--ficsit-ink, #111) !important;
+  box-shadow: var(--g-bevel) !important;
+}
+.app[data-mode='power'] .size-box {
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  padding: 6px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.app[data-mode='power'] .draw-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.app[data-mode='power'] .draw-row {
+  height: 44px;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: #1f2024 !important;
+  box-shadow: var(--g-bevel) !important;
+  padding: 0 12px !important;
+}
+.app[data-mode='power'] .draw-name {
+  font: 600 15px var(--font-body) !important;
+}
+.app[data-mode='power'] .draw-mw {
+  font: 700 15px var(--font-body) !important;
+  color: var(--power, #f1b92e) !important;
+}
+.app[data-mode='power'] .power-row {
+  height: 44px;
+  padding: 0 6px 0 12px !important;
+}
+.app[data-mode='power'] .size-total {
+  background: #1f2024;
+  box-shadow: var(--g-bevel);
+  border-radius: 6px;
+  padding: 10px 12px !important;
+}
+.app[data-mode='power'] .size-total b {
+  font: 700 26px var(--font-display) !important;
+  color: var(--power, #f1b92e) !important;
+}
+/* the table's cell starts 16 in from its column, as a total's number does in its tile */
+.app[data-overview] .ov-table th,
+.app[data-overview] .ov-table td {
+  padding: 0 16px !important;
+}
+.app[data-overview] .ov-section,
+.app[data-mode='power'] .gens,
+.app[data-mode='power'] .size-by {
+  flex: none !important;
+}
+.app[data-overview] .ov-scroll {
+  overflow: auto;
+  min-height: 0;
+}
+.app[data-mode='power'] .gen-row {
+  flex: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+.app[data-overview] .ov-table tbody tr {
+  height: auto !important;
+  min-height: 52px;
+  padding: 8px 0 !important;
+}
+.app[data-overview] .ov-table .rate-chips {
+  gap: 4px 14px;
+}
+/* 12 in, the same in a total's tile and in a table cell, so their text lines up */
+.app[data-overview] .summary .readout {
+  padding: 12px !important;
+}
+.app[data-overview] .ov-table th,
+.app[data-overview] .ov-table td {
+  padding: 0 12px !important;
+}
+.app[data-overview] .ov-table .rate-chips {
+  gap: 4px 10px;
+}
+.app[data-overview] .ov-table .rate-chip {
+  gap: 4px;
+}
+.side .tabs button::after,
+.side .tabs button[aria-selected='true']::after {
+  content: none !important;
+  display: none !important;
+}
+.settings-head {
+  height: 44px !important;
+  display: flex;
+  align-items: center;
+  padding: 0 12px !important;
+  margin: 12px 12px 0;
+  border-radius: 10px 10px 0 0;
+  background: var(--g-plate) !important;
+  position: relative;
+}
+.settings-head::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 72px;
+  background: var(--g-hazard);
+  clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%);
+  border-radius: 0 10px 0 0;
+}
+.settings-heading {
+  font: 700 17px var(--font-display) !important;
+  margin: 0 !important;
+}
+.settings-controls > .setting {
+  box-shadow: var(--g-bevel) !important;
+  border: 0 !important;
+}
+.panel-sides > * {
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+  border: 1px solid transparent !important;
+}
+.settings-head {
+  margin: 0 !important;
+  justify-content: flex-start !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+.settings-heading {
+  text-align: left !important;
+  flex: 1;
+}
+.settings-head {
+  display: flex !important;
+  place-items: center start !important;
+  text-align: left !important;
+}
+.settings-head .settings-heading {
+  width: 100%;
+  text-align: left !important;
+  justify-self: start !important;
+}
+.settings-head {
+  flex-direction: row !important;
+  align-items: center !important;
+  padding: 0 16px !important;
+}
+.inspector-stats > div,
+.inspector-stats > .inspector-balancer {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+  border: 0 !important;
+}
+.inspector-stats dd {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.inspector > .inspector-row {
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+  border: 0 !important;
+}
+.inspector-head {
+  background: var(--g-plate) !important;
+  position: relative;
+}
+.inspector-head::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 72px;
+  background: var(--g-hazard);
+  clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%);
+  border-radius: 0 10px 0 0;
+  pointer-events: none;
+}
+.inspector-head .icon-button {
+  position: relative;
+  z-index: 1;
+  margin-right: 60px;
+}
+.inspector-stats .inspector-balancer dd,
+.inspector-stats .inspector-balancer dt {
+  flex-basis: auto !important;
+  text-align: left !important;
+}
+.inspector-stats .inspector-balancer dd.hint {
+  font-size: 13px !important;
+}
+/* Phone: two columns for the totals; a table row becomes the card the phone already shows */
+@media (max-width: 600px) {
+  .app[data-overview] .overview .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .app[data-overview] .summary .readout.power,
+  .app[data-overview] .summary .readout.counts {
+    grid-column: span 1 !important;
+  }
+  .app[data-overview] .summary .readout.fill,
+  .app[data-overview] .summary .readout.wide {
+    grid-column: span 2 !important;
+  }
+  .app[data-overview] .ov-table thead {
+    display: none !important;
+  }
+  .app[data-overview] .ov-table tr {
+    display: flex !important;
+    flex-direction: column;
+    gap: 6px;
+    align-items: stretch;
+  }
+  .app[data-overview] .ov-table tbody tr {
+    margin: 0 6px 6px !important;
+    padding: 10px 0 !important;
+  }
+  .app[data-overview] .ov-table th,
+  .app[data-overview] .ov-table td {
+    grid-column: auto !important;
+  }
+  .app[data-overview] .ov-table .num {
+    text-align: left !important;
+  }
+}
+
+/* ==== layer h ==== */
+/* H: the 8 extra suggestions on top of the approved G look. Each is scoped to a body class x1..x8 so one picture shows one change. */
+/* ---- 1. Add buttons: a bevelled button on the casing, the + sits in a sunk slot. No dashed outline. ---- */
+.app .add-button {
+  border: 0 !important;
+  outline: 0 !important;
+  background: #1f2024 !important;
+  box-shadow: var(--g-bevel) !important;
+  border-radius: 8px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 12px 0 6px !important;
+  gap: 12px !important;
+  justify-content: flex-start !important;
+  color: var(--paper) !important;
+}
+.app .add-button::before,
+.app .add-button::after {
+  content: none !important;
+}
+.app .add-button .add-plus {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid !important;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--g-glass);
+  box-shadow: var(--g-sunk);
+  color: var(--ficsit) !important;
+  font: 700 22px / 1 var(--font-body) !important;
+  margin: 0 !important;
+}
+.app .add-button:hover {
+  box-shadow:
+    var(--g-bevel),
+    inset 0 0 0 1px var(--ficsit) !important;
+}
+.app .add-row {
+  gap: 8px !important;
+}
+
+/* ---- 3. Raw input amounts: the number sits in a small sunk screen; pointing at it lights the whole screen ---- */
+.app .summary .raw-amount b {
+  border-bottom: 0 !important;
+  display: inline-block;
+  min-width: 52px;
+  padding: 0 8px;
+  margin-top: 2px;
+  border-radius: 6px;
+  background: #0b0c0e;
+  box-shadow:
+    var(--g-sunk),
+    inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  line-height: 32px !important;
+  font-size: 22px !important;
+  text-align: right;
+}
+.app .summary .raw-cell:hover .raw-amount b {
+  box-shadow:
+    var(--g-sunk),
+    inset 0 0 0 1px var(--ficsit);
+  color: var(--ficsit);
+}
+.app .summary .raw-amount {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+} /* ---- 4. Manual: the empty tile shows what the floor's miners bring in ---- */
+/* ---- 6. Tier: the top bar button opens one tier row; the Recipes tab loses its own ---- */
+
+/* ---- 7. Inspector: Machines and Clock speed in one block, side by side ---- */
+.app .inspector-row.inspector-both {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 12px;
+  row-gap: 8px;
+  align-items: center;
+}
+.app .inspector-both .inspector-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.app .inspector-both .inspector-wide {
+  grid-column: 1 / -1;
+}
+.app .inspector-both .clock-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.app .inspector-both .inspector-wide input[type='range'] {
+  width: 100%;
+}
+.app .inspector-both .inspector-notes {
+  margin: 0;
+}
+.app .inspector-both .stepper .slot-label {
+  display: none;
+}
+
+/* ---- 8a. Tab right-click menu: a console casing, rows are 44 px with the glyph in a slot ---- */
+.app .tab-context {
+  position: fixed;
+  z-index: 60;
+  width: 260px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #1f2024;
+  box-shadow:
+    var(--g-bevel),
+    0 16px 40px rgb(0 0 0 / 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.app .tab-context .tab-context-row {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 0 6px;
+  border-radius: 6px;
+  font: 600 15px var(--font-body);
+  color: var(--paper);
+}
+.app .tab-context .tab-context-row i {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--g-glass);
+  box-shadow: var(--g-sunk);
+  font-style: normal;
+  color: var(--dim);
+}
+.app .tab-context .tab-context-row i svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.app .tab-context .tab-context-row:hover {
+  background: var(--g-plate);
+  box-shadow: var(--g-bevel);
+}
+.app .tab-context .tab-context-row:hover i {
+  color: var(--ficsit);
+}
+.app .tab-context .tab-context-row.danger {
+  color: #ff7a6b;
+}
+.app .tab-context .tab-context-row.danger i {
+  color: #ff7a6b;
+}
+.app .tab-context .tab-context-row kbd {
+  margin-left: auto;
+  font: 600 12px var(--font-body);
+  color: var(--faint);
+}
+.app .tab-context .tab-context-sep {
+  height: 6px;
+}
+.app .tab-context-head {
+  height: 44px;
+  margin: -6px -6px 2px;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 0 8px;
+  background: var(--g-plate);
+  position: relative;
+  overflow: hidden;
+  font: 700 16px var(--font-display);
+  color: var(--paper);
+}
+.app .tab-context-head img {
+  width: 30px;
+  height: 30px;
+}
+.app .tab-context-head::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 56px;
+  background: var(--g-hazard);
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* ==== layer h5 ==== */
+/* H5 (second pass, 2026-11-27): floor bar with room, recipe cards as machine cards, Manual totals moved up. */
+/* ---- 2. Floor bar: one plate at the bottom left, three sunk screens (view | undo, redo, direction | Fit).
+   The approved size less 15%: controls 38 px, gaps and type to match. ---- */
+.app .floor-bar,
+.app .floor-controls {
+  right: auto !important;
+  left: 12px !important;
+  bottom: 12px !important;
+  gap: 10px !important;
+  padding: 7px;
+  border-radius: 9px;
+  background: var(--g-plate);
+  box-shadow:
+    var(--g-bevel),
+    0 8px 24px rgb(0 0 0 / 0.5);
+}
+/* With the floor's own controls on screen they carry the view switch; the bar keeps only the power hint. */
+.app .floor-bar:not(:has(.view-menu)) {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.app .floor-view:has(.floor-controls) .floor-bar {
+  left: auto !important;
+  right: 12px !important;
+}
+.app .floor-view:has(> .inspector.manual) .floor-controls {
+  display: flex !important;
+}
+.app .floor-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 7px;
+  background: var(--g-glass);
+  box-shadow: var(--g-sunk);
+}
+.app .floor-group button {
+  height: 38px !important;
+  min-height: 38px !important;
+  border: 0 !important;
+  background: #1f2024 !important;
+  box-shadow: var(--g-bevel) !important;
+  color: var(--paper) !important;
+  font: 600 13px var(--font-body) !important;
+}
+.app .floor-group .view-menu {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  height: auto !important;
+}
+.app .floor-group .view-menu,
+.app .floor-group .view-menu button {
+  width: auto !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  overflow: visible !important;
+  flex: none !important;
+}
+.app .floor-group .view-menu button {
+  padding: 0 14px !important;
+  gap: 7px;
+}
+.app .floor-group .view-menu button,
+.app .floor-group .view-menu button *,
+.app .floor-group .floor-button {
+  font: 600 14px var(--font-body) !important;
+}
+.app .floor-group:first-child {
+  flex: none;
+}
+.app .floor-group .tool-group {
+  display: flex;
+  gap: 5px;
+}
+.app .floor-group .tool-button {
+  width: 38px;
+}
+.app .floor-group .segmented {
+  display: flex;
+  gap: 5px;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  height: auto !important;
+}
+.app .floor-group .segmented button {
+  width: 41px;
+  font-size: 17px !important;
+}
+.app .floor-group .segmented button[aria-checked='true'] {
+  background: var(--ficsit) !important;
+  color: var(--ficsit-ink, #111) !important;
+}
+.app .floor-group .floor-button {
+  padding: 0 15px !important;
+}
+.app .floor-group button:disabled {
+  color: var(--faint) !important;
+}
+/* ---- 5. Recipe cards: machine cards like the floor's. The head plate is grey when off and lights orange when on ---- */
+/* the tick is gone from sight but still takes the keyboard; the whole card lights instead */
+.app .recipe-row input[type='checkbox'] {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none;
+}
+.app .recipe-row {
+  display: block !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #26272b !important;
+  box-shadow: var(--g-bevel) !important;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  overflow: hidden;
+}
+.app .recipe-main {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 36px auto;
+  gap: 0 !important;
+  padding: 0 !important;
+}
+.app .recipe-name {
+  grid-column: 1 / -1;
+  height: 36px;
+  display: flex !important;
+  align-items: center;
+  gap: 8px !important;
+  padding: 0 22px 0 12px !important;
+  margin: 0 !important;
+  background: var(--g-plate);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.5);
+  color: var(--paper) !important;
+  font: 700 15px var(--font-body) !important;
+  white-space: nowrap;
+}
+.app .recipe-row.on .recipe-name {
+  background: var(--ficsit) !important;
+  color: var(--ficsit-ink, #111) !important;
+}
+.app .recipe-name .kind {
+  margin-left: auto;
+}
+.app .recipe-name .kind,
+.app .recipe-name .recipe-tier {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: #1f2024 !important;
+  box-shadow: var(--g-bevel) !important;
+  font: 700 12px var(--font-body) !important;
+}
+.app .recipe-name .kind.alternate {
+  color: var(--alt) !important;
+}
+/* An alternate card that is on lights in the alternate colour; a standard one in orange; off, the head stays grey. */
+.app .recipe-row.on[data-kind='alternate'] .recipe-name {
+  background: var(--alt) !important;
+}
+.app .recipe-row {
+  cursor: pointer;
+}
+.app .recipe-row:hover:not(.on) .recipe-name {
+  box-shadow:
+    inset 0 -1px 0 rgb(0 0 0 / 0.5),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+.app .recipe-row:has(input:focus-visible) {
+  outline: 2px solid var(--ficsit);
+  outline-offset: 2px;
+}
+.app .recipe-name .recipe-tier {
+  color: var(--dim) !important;
+}
+.app .recipe-io {
+  grid-column: 1;
+  grid-row: 2;
+  padding: 10px 12px !important;
+  margin: 0 !important;
+}
+.app .recipe-io .slot {
+  background: #0b0c0e !important;
+  box-shadow: var(--g-sunk) !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+}
+.app .recipe-machine {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  margin: 0 12px 0 0 !important;
+  padding: 6px 10px !important;
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  border-radius: 6px;
+  background: #1f2024;
+  box-shadow: var(--g-bevel);
+  font: 600 13px var(--font-body) !important;
+  color: var(--dim) !important;
+}
+
+/* ---- 4B. Manual: no raw-input strip; Power and the counts move up into the panel's empty third column ---- */
+.app .panel-totals {
+  display: grid !important;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+.app .panel-totals .readout {
+  min-height: 0 !important;
+  height: auto !important;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 16px !important;
+  border: 0 !important;
+  border-radius: 10px;
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+}
+.app .panel-totals .count-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+/* ==== layer h8 ==== */
+/* H8 (second pass, 2026-11-27): Codex pages, the tier window and the empty factory, redone after the user's "slop" note.
+   No KPI tiles. Numbers sit in spec rows like the All tables; cards are machine cards like the floor's; nothing grows past its content. */
+/* ---- shared: a casing, its header plate with the grey hazard end ---- */
+.app .codex-section,
+.app .quick-case {
+  margin: 0 !important;
+  padding: 0 12px 12px !important;
+  border: 0 !important;
+  border-radius: 10px;
+  background: #1f2024;
+  box-shadow: var(--g-bevel);
+  overflow: hidden;
+}
+.app .codex-h,
+.app .quick-case .section-title {
+  height: 44px;
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -12px 12px !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  background: var(--g-plate) !important;
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.5);
+  position: relative;
+  font: 700 17px var(--font-display) !important;
+  color: var(--paper) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.app .codex-h::after,
+.app .quick-case .section-title::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 72px;
+  background: var(--g-hazard);
+  clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* ---- 8b/8c. Codex page ---- */
+.app .codex-page {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 12px !important;
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+  align-content: start;
+}
+.app .codex-crumbs {
+  display: none !important;
+}
+.app .codex-page > * {
+  grid-column: 1 / -1;
+}
+/* two short lists next to each other share a row */
+@media (min-width: 901px) {
+  .app
+    .codex-page
+    > .codex-section:is(.codex-notes, .app :has(> .codex-uses), .app :has(> .codex-amounts)):has(
+      + .codex-section:is(.codex-notes, .app :has(> .codex-uses), .app :has(> .codex-amounts))
+    ),
+  .app
+    .codex-page
+    > .codex-section:is(.codex-notes, .app :has(> .codex-uses), .app :has(> .codex-amounts))
+    + .codex-section:is(.codex-notes, .app :has(> .codex-uses), .app :has(> .codex-amounts)) {
+    grid-column: span 6;
+  }
+}
+/* the head is one casing: name plate on top, then picture slot | spec rows | Build */
+.app .codex-head {
+  display: grid !important;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  grid-template-rows: 52px auto auto;
+  column-gap: 12px;
+  row-gap: 12px;
+  align-items: start;
+  margin: 0 !important;
+  padding: 0 12px 12px !important;
+  border: 0 !important;
+  border-radius: 10px;
+  background: #1f2024;
+  box-shadow: var(--g-bevel);
+  overflow: hidden;
+}
+.app .codex-head-main {
+  display: contents !important;
+}
+.app .codex-title {
+  display: flex !important;
+  align-items: center;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  height: 52px;
+  margin: 0 -12px !important;
+  padding: 0 16px !important;
+  background: var(--g-plate);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.5);
+  position: relative;
+  font: 700 26px var(--font-display) !important;
+  color: var(--paper) !important;
+}
+.app .codex-title::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 88px;
+  background: var(--g-hazard);
+  clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%);
+}
+.app .codex-tag {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+  justify-self: end;
+  z-index: 1;
+  margin-right: 88px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 4px;
+  background: #1f2024;
+  box-shadow: var(--g-bevel);
+  font: 700 13px var(--font-body) !important;
+  color: var(--dim) !important;
+  position: static !important;
+}
+.app .codex-head-icon {
+  grid-column: 1;
+  grid-row: 2 / 4;
+  width: 120px !important;
+  height: 120px !important;
+  padding: 8px;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+  position: static !important;
+}
+.app .codex-head-icon img {
+  width: 104px !important;
+  height: 104px !important;
+}
+.app .codex-stats {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  margin: 0 !important;
+  border: 0 !important;
+}
+.app .codex-stat {
+  min-height: 40px;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: 6px;
+  background: var(--g-glass);
+  box-shadow: var(--g-sunk);
+}
+.app .codex-stat dt {
+  font: 600 14px var(--font-body) !important;
+  color: var(--dim) !important;
+  width: auto !important;
+}
+.app .codex-stat dd {
+  margin: 0 !important;
+  text-align: right;
+  font: 700 17px var(--font-body) !important;
+  color: var(--paper) !important;
+}
+.app .codex-stat dd > span {
+  font: 700 17px var(--font-body) !important;
+}
+.app .codex-stat dd small {
+  display: none;
+}
+.app .codex-actions {
+  grid-column: 3;
+  grid-row: 2;
+  margin: 0 !important;
+}
+.app .codex-actions .primary-button {
+  height: 44px;
+  padding: 0 18px !important;
+  border-radius: 8px !important;
+  box-shadow: var(--g-bevel) !important;
+  width: auto !important;
+}
+.app .codex-desc {
+  grid-column: 2 / 4;
+  grid-row: 3;
+  margin: 0 !important;
+  padding: 0 2px !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  font: 500 15px / 1.45 var(--font-body) !important;
+  color: var(--dim) !important;
+}
+.app .codex-h-count {
+  font: 700 13px var(--font-body) !important;
+  color: var(--dim) !important;
+  background: #1f2024;
+  box-shadow: var(--g-bevel);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+/* recipes: machine cards like the floor's, a grey plate head with the cut corner */
+.app .codex-recipes {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.app .codex-recipe {
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #26272b !important;
+  box-shadow: var(--g-bevel) !important;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+.app .codex-recipe::before,
+.app .codex-recipe::after {
+  content: none !important;
+}
+.app .codex-recipe-head {
+  height: 36px;
+  display: flex !important;
+  align-items: center;
+  gap: 8px !important;
+  padding: 0 20px 0 12px !important;
+  margin: 0 !important;
+  background: var(--g-plate);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.5);
+  flex-wrap: nowrap !important;
+}
+.app .codex-recipe-name {
+  font: 700 15px var(--font-body) !important;
+  color: var(--paper) !important;
+  white-space: nowrap;
+}
+.app .codex-recipe-head .codex-build {
+  margin-left: auto !important;
+  font: 600 13px var(--font-body) !important;
+  white-space: nowrap;
+}
+.app .codex-recipe-flow {
+  padding: 10px 12px !important;
+  margin: 0 !important;
+  flex-wrap: wrap;
+}
+.app .codex-recipe-foot {
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  border: 0 !important;
+  background: #1f2024;
+  box-shadow: inset 0 1px 0 rgb(0 0 0 / 0.4);
+}
+.app .codex-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: #1f2024 !important;
+  box-shadow: var(--g-bevel) !important;
+  color: var(--dim) !important;
+  font: 700 12px var(--font-body) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.app .codex-pill.alt {
+  color: #6fd3a7 !important;
+}
+.app .codex-amount {
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: #1f2024 !important;
+  box-shadow: var(--g-bevel) !important;
+}
+.app .codex-amount .slot {
+  background: #0b0c0e !important;
+  box-shadow: var(--g-sunk) !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+}
+/* line totals: spec rows, not tiles */
+.app .codex-readouts {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 12px;
+}
+.app .codex-readout {
+  min-height: 40px;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+}
+.app .codex-readout b {
+  font-size: 17px !important;
+}
+.app .codex-uses {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+}
+.app .codex-use {
+  min-height: 44px;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+}
+.app .codex-notes .codex-text {
+  border: 0 !important;
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+  border-radius: 6px;
+  padding: 10px 12px !important;
+  margin: 0 !important;
+}
+.app .codex-table-wrap {
+  border: 0 !important;
+  border-radius: 6px;
+  background: var(--g-glass);
+  box-shadow: var(--g-sunk);
+}
+.app .codex-table th,
+.app .codex-table td {
+  border: 0 !important;
+  padding: 8px 12px !important;
+}
+
+/* ---- 8d / 6b. Tier window, compact: one screen of keys, one screen of what opens, Done on the last line ---- */
+.app .tier-dialog {
+  width: min(860px, calc(100vw - 32px)) !important;
+  max-width: none !important;
+  background: #1f2024 !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  box-shadow:
+    var(--g-bevel),
+    0 20px 48px rgb(0 0 0 / 0.6) !important;
+  clip-path: none !important;
+  overflow: hidden;
+  padding: 0 !important;
+}
+.app .tier-dialog::before,
+.app .tier-dialog::after,
+.app .tier-head::before {
+  content: none !important;
+  display: none !important;
+}
+.app .tier-head {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  background: var(--g-plate) !important;
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.5);
+  position: relative;
+  clip-path: none !important;
+}
+.app .tier-head::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 72px;
+  background: var(--g-hazard);
+  clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%);
+}
+.app .tier-head .quick-title {
+  font: 700 17px var(--font-display) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.app .tier-body {
+  padding: 12px !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px !important;
+  align-items: center;
+}
+.app .tier-body > .phase-list,
+.app .tier-body > .tier-panel {
+  grid-column: 1 / -1;
+}
+/* all ten keys on one screen; a phase is only its small name over its keys */
+.app .phase-list {
+  display: flex !important;
+  gap: 16px !important;
+  margin: 0 !important;
+  padding: 8px 10px 10px !important;
+  border: 0 !important;
+  border-radius: 8px;
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+}
+.app .phase {
+  flex: var(--n, 1) 1 0;
+  min-width: 0;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.app .phase-name {
+  margin: 0 0 4px !important;
+  font: 700 11px var(--font-body) !important;
+  color: var(--dim) !important;
+  letter-spacing: 0.04em;
+}
+.app .phase-tiers {
+  display: flex !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  justify-content: stretch !important;
+}
+.app .phase-tiers::before,
+.app .phase-tiers::after,
+.app .tier-card::before,
+.app .tier-card::after {
+  content: none !important;
+  display: none !important;
+}
+.app .tier-card {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  width: auto !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: #1f2024 !important;
+  box-shadow: var(--g-bevel) !important;
+  display: grid !important;
+  place-items: center;
+}
+.app .tier-card-num {
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  color: var(--paper) !important;
+  font: 700 17px var(--font-body) !important;
+}
+.app .tier-card[aria-pressed='true'] {
+  background: var(--ficsit) !important;
+}
+.app .tier-card[aria-pressed='true'] .tier-card-num {
+  color: var(--ficsit-ink, #111) !important;
+}
+/* what the tier opens and its milestones: one screen, two halves, as tall as the chips */
+.app .tier-panel {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px !important;
+  margin: 0 !important;
+  padding: 8px 10px !important;
+  border: 0 !important;
+  border-radius: 8px;
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+}
+.app .tier-panel > section {
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+}
+.app .tier-panel-title {
+  margin: 0 0 6px !important;
+  font: 700 11px var(--font-body) !important;
+  color: var(--dim) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+}
+.app .tier-card-unlocks {
+  display: flex !important;
+  gap: 6px;
+}
+.app .tier-card-unlocks > span {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #1f2024;
+  box-shadow: var(--g-bevel);
+}
+.app .tier-card-unlocks img {
+  width: 32px !important;
+  height: 32px !important;
+}
+.app .milestone-row {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 6px !important;
+}
+.app .milestone-chip {
+  height: 40px;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: #1f2024 !important;
+  box-shadow: var(--g-bevel) !important;
+  padding: 0 10px 0 4px !important;
+  font-size: 14px !important;
+}
+.app .earlier-tiers {
+  grid-column: 1;
+  grid-row: 3;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+.app .tier-foot {
+  grid-column: 2;
+  grid-row: 3 / 5;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.app .tier-foot .primary-button {
+  height: 44px;
+  min-width: 120px;
+  border-radius: 8px !important;
+  box-shadow: var(--g-bevel) !important;
+}
+.app .data-version {
+  grid-column: 1;
+  grid-row: 4;
+  margin: 0 !important;
+  font-size: 12px !important;
+}
+
+/* ---- 8e. Empty factory: today's big pictures and spacing kept; the title is a plate, the groups are casings ---- */
+.app .quick-head {
+  height: 56px;
+  margin: 0 0 12px !important;
+  padding: 0 0 0 16px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 10px;
+  background: var(--g-plate);
+  box-shadow: var(--g-bevel);
+  position: relative;
+  overflow: hidden;
+}
+.app .quick-head::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 88px;
+  background: var(--g-hazard);
+  clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%);
+}
+.app .quick-head .quick-title {
+  font: 700 28px var(--font-display) !important;
+  margin: 0 !important;
+}
+.app .quick-head .build-by-hand {
+  position: relative;
+  z-index: 1;
+  margin-right: 96px;
+  height: 44px;
+  padding: 0 16px 0 6px !important;
+  gap: 10px;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: var(--ficsit) !important;
+  box-shadow:
+    var(--g-bevel),
+    0 4px 14px rgb(0 0 0 / 0.35) !important;
+  color: var(--ficsit-ink, #111) !important;
+  text-align: left;
+}
+.app .quick-head .build-by-hand:hover {
+  filter: brightness(1.08);
+}
+/* Build by hand is the other way to start, so it stands out: orange, with a line that says what it gives. */
+.app .quick-head .build-by-hand .glyph {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 6px;
+  background: #1f2024;
+  box-shadow: var(--g-sunk);
+  color: var(--ficsit);
+}
+.app .build-by-hand-text {
+  display: flex;
+  flex-direction: column;
+  font: 700 16px / 1.1 var(--font-body);
+}
+.app .build-by-hand-text small {
+  font: 600 12px / 1.2 var(--font-body);
+  opacity: 0.75;
+}
+.app .quick-search {
+  margin: 0 0 12px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+}
+.app .quick-case {
+  margin: 0 0 12px !important;
+}
+.app .quick-case .quick-grid {
+  margin: 0 !important;
+}
+.app .quick-item {
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+}
+.app .quick-item .slot {
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: #1f2024 !important;
+  box-shadow: var(--g-bevel) !important;
+}
+.app .quick-item:hover {
+  box-shadow:
+    var(--g-sunk),
+    inset 0 0 0 1px var(--ficsit) !important;
+}
+.app .codex-stat {
+  flex-direction: row !important;
+  text-align: left !important;
+}
+.app .codex-stat dt,
+.app .codex-stat dd {
+  flex: none !important;
+  width: auto !important;
+  text-align: inherit;
+}
+.app .codex-stat dd {
+  margin-left: auto !important;
+  text-align: right !important;
+}
+/* ---- the real tab bar and New factory screen: buttons and fields in the mockup's boxes ---- */
+.tab-pick,
+.tab-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.tab-close {
+  justify-content: center;
+}
+.tab-rename {
+  width: 160px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: #0b0c0e;
+  box-shadow: var(--g-sunk);
+  color: var(--paper);
+  font: 600 16px var(--font-body);
+}
+.tab-add-row {
+  width: 100%;
+  cursor: pointer;
+}
+.tab-add-row > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tab-add-menu {
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+}
+.tab-context {
+  position: fixed;
+}
+.tab-context-row {
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.tab-context-row:focus-visible,
+.tab-add-row:focus-visible {
+  outline: 2px solid var(--ficsit);
+  outline-offset: -2px;
+}
+.sheet-input {
+  width: 100%;
+  box-sizing: border-box;
+  outline: 0;
+}
+.sheet-input:focus {
+  box-shadow: inset 0 0 0 1px var(--ficsit);
+}
+.sheet-input::placeholder {
+  color: var(--faint);
+}
+.new-sheet .sheet-icons {
+  max-height: 228px;
+  overflow-y: auto;
+  padding: 2px;
+}
+.sheet-icons > button,
+.sheet-icons > label {
+  padding: 0;
+  cursor: pointer;
+}
+.sheet-note {
+  margin: 0;
+}
+
+/* ---- totals strip: the counts tile's Extractors line is a link; a raw input is a number in a small sunk screen ---- */
+.count-line.link {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.count-line.link:hover .count-label {
+  color: var(--paper);
+}
+.count-line small {
+  font: 600 13px var(--font-body);
+  color: var(--faint);
+}
+.count-line .over {
+  color: var(--danger, #ff7a6b);
+}
+.summary .raw-amount.edit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.summary .raw-amount .rate-field {
+  width: auto !important;
+  height: 32px !important;
+  margin-top: 2px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: #0b0c0e !important;
+  box-shadow:
+    var(--g-sunk),
+    inset 0 0 0 1px rgb(255 255 255 / 0.05) !important;
+}
+.summary .raw-amount .rate-input {
+  width: 76px !important;
+  height: 32px !important;
+  padding: 0 8px !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--paper) !important;
+  font: 600 22px var(--font-body) !important;
+  text-align: right;
+}
+/* a short cell: the amount field takes what the picture leaves, so 779.35 shows whole */
+.summary .raw-inputs[data-mode='compact'] .raw-amount.edit,
+.summary .raw-inputs[data-mode='compact'] .raw-amount .rate-field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.summary .raw-inputs[data-mode='compact'] .raw-amount .rate-input {
+  width: 100% !important;
+  padding: 0 5px !important;
+  font-size: 17px !important;
+}
+.summary .raw-inputs[data-mode='compact'] .raw-cell {
+  gap: 6px;
+  padding: 0 8px;
+}
+.summary .raw-cell:hover .rate-field,
+.summary .raw-amount .rate-field:focus-within {
+  box-shadow:
+    var(--g-sunk),
+    inset 0 0 0 1px var(--ficsit) !important;
+}
+.summary .raw-cell:hover .rate-input,
+.summary .raw-amount .rate-field:focus-within .rate-input,
+.summary .raw-amount.pinned .rate-input {
+  color: var(--ficsit) !important;
+}
+.summary .raw-amount .unpin {
+  width: 24px;
+  height: 24px;
+  min-width: 0;
+}
+.summary .raw-pin-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.flow-label .sink-points {
+  display: block;
+  margin-top: 2px;
+  font: 400 12px var(--font-body);
+  color: var(--faint);
+}
+
+/* ---- Codex recipes as a diagram: inputs | belts | the machine | belts | outputs, one grid row per item ---- */
+.codex-recipe-flow.codex-diagram {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 22px 104px 22px minmax(0, 1fr);
+  grid-template-rows: repeat(var(--rows), minmax(48px, auto));
+  grid-auto-flow: dense;
+  align-items: center;
+  row-gap: 6px;
+  padding: 12px !important;
+}
+.codex-diagram-in {
+  grid-column: 1;
+  min-width: 0;
+}
+.codex-belt.in {
+  grid-column: 2;
+}
+.codex-belt.out {
+  grid-column: 4;
+}
+.codex-diagram-out {
+  grid-column: 5;
+  min-width: 0;
+}
+.codex-diagram .codex-amount {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.codex-diagram .codex-amount-text {
+  min-width: 0;
+}
+.codex-diagram .codex-amount-text > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* a belt: a dark track with a lighter edge, and a small head where it goes into the next thing */
+.codex-belt {
+  position: relative;
+  height: 6px;
+  border-radius: 1px;
+  background: #3a3b41;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    inset 0 -1px 0 rgb(0 0 0 / 0.5);
+}
+.codex-belt::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-left: 7px solid var(--dim);
+  border-right: 0;
+  transform: translateY(-50%);
+}
+.codex-diagram-machine {
+  grid-column: 3;
+  grid-row: 1 / -1;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 8px;
+  background: #1f2024;
+  box-shadow: var(--g-bevel);
+  color: var(--paper);
+  text-align: center;
+  text-decoration: none;
+}
+.codex-diagram-machine:hover {
+  box-shadow:
+    var(--g-bevel),
+    inset 0 0 0 1px var(--ficsit);
+}
+.codex-diagram-machine .slot {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 0 !important;
+  border-radius: 6px;
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk) !important;
+}
+.codex-diagram-name {
+  max-width: 100%;
+  font: 700 12px / 1.2 var(--font-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.codex-diagram-figures {
+  font: 600 12px var(--font-body);
+  color: var(--dim);
+  white-space: nowrap;
+}
+.codex-recipe-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  font: 600 13px var(--font-body);
+  color: var(--dim);
+}
+.cx-search {
+  color: var(--paper) !important;
+  outline: 0;
+}
+.cx-search::placeholder {
+  color: var(--faint);
+}
+.cx-search:focus {
+  box-shadow:
+    var(--g-sunk),
+    inset 0 0 0 1px var(--ficsit) !important;
+}
+/* drawn as a diagram a recipe needs the room: two to a row, and a long name takes a second line */
+.app .codex-recipes {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.codex-diagram .codex-amount-text > span {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.15;
+}
+@media (max-width: 900px) {
+  .app .codex-recipes {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* ---- 3f across the app: no strip down one side of a box. A box that needs its colour gets a full thin frame;
+   the rest sit on the console like the other casings and screens. ---- */
+.update.latest {
+  border: 0 !important;
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk);
+}
+.floor-strip,
+.toast {
+  border: 1px solid var(--ficsit) !important;
+  box-shadow:
+    var(--g-bevel),
+    0 10px 28px rgb(0 0 0 / 0.5) !important;
+}
+.setting-note,
+.exports-list li {
+  border: 1px solid color-mix(in srgb, var(--supply) 45%, transparent) !important;
+  border-radius: 6px;
+}
+.setting-note.bad {
+  border-color: color-mix(in srgb, var(--alert) 55%, transparent) !important;
+}
+.report-error {
+  border: 1px solid color-mix(in srgb, var(--alert) 55%, transparent) !important;
+  border-radius: 6px;
+}
+.backup-result {
+  border: 1px solid color-mix(in srgb, var(--shard) 50%, transparent) !important;
+  border-radius: 6px;
+}
+.codex-phase {
+  border: 0 !important;
+  border-radius: 6px;
+  background: var(--g-glass) !important;
+  box-shadow: var(--g-sunk);
+}
+.mam-detail {
+  border: 1px solid #e59344 !important;
+  border-radius: 8px;
+}
+.app .recipe-row.on .recipe-name .kind,
+.app .recipe-row.on .recipe-name .recipe-tier {
+  color: var(--paper) !important;
+}
+.app .recipe-row.on .recipe-name .kind.alternate {
+  color: var(--alt) !important;
+}
+
+/* ---- phone: the tab on screen always stays on the bar; the + menu and the floor plate fit the width ---- */
+@media (max-width: 600px) {
+  .app .tab-plate.on {
+    display: inline-flex !important;
+  }
+  .app .tab-plate .tab-pick {
+    justify-content: center;
+  }
+}
+@media (max-width: 900px) {
+  .tab-add-menu {
+    position: fixed !important;
+    left: 8px !important;
+    right: 8px;
+    top: 64px !important;
+    width: auto !important;
+    max-height: calc(100vh - 140px);
+  }
+  .app .floor-controls,
+  .app .floor-bar {
+    max-width: calc(100% - 24px);
+    flex-wrap: wrap;
+  }
+  .app .floor-group button {
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+  .app .floor-group .tool-button,
+  .app .floor-group .floor-button {
+    min-width: 44px;
+  }
+  .app .floor-group .floor-button {
+    padding: 0 12px !important;
+  }
+  /* a phone runs the line top to bottom, as before; a floor built by hand keeps its own way switch */
+  .app .floor-controls .floor-group .segmented:not(.floor-dir):not(.view-menu) {
+    display: none !important;
+  }
+  .app .floor-controls .floor-group .view-menu {
+    display: flex !important;
+  }
+  .new-sheet {
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+  }
+  .new-sheet-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .tab-context {
+    max-width: calc(100vw - 16px);
+  }
+}
+
+/* ---- phone: the Codex head stacks, and a recipe's diagram runs top to bottom ---- */
+@media (max-width: 900px) {
+  .app .codex-head {
+    grid-template-columns: 88px minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+  }
+  .app .codex-head-icon {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    width: 88px !important;
+    height: 88px !important;
+  }
+  .app .codex-head-icon img {
+    width: 72px !important;
+    height: 72px !important;
+  }
+  .app .codex-tag {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    justify-self: start !important;
+    align-self: start !important;
+    margin: 0 !important;
+  }
+  .app .codex-stats {
+    grid-column: 1 / -1 !important;
+    grid-row: 3 !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .app .codex-actions {
+    grid-column: 1 / -1 !important;
+    grid-row: 4 !important;
+  }
+  .app .codex-actions .primary-button {
+    width: 100% !important;
+  }
+  .app .codex-desc {
+    grid-column: 1 / -1 !important;
+    grid-row: 5 !important;
+  }
+  .app .codex-title {
+    font-size: 22px !important;
+  }
+  .codex-recipe-flow.codex-diagram {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .codex-diagram > * {
+    grid-row: auto !important;
+  }
+  .codex-belt {
+    align-self: center;
+    width: 6px;
+    height: 14px;
+  }
+  .codex-belt::after {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: -4px;
+    border: 6px solid transparent;
+    border-top: 7px solid var(--dim);
+    border-bottom: 0;
+    transform: translateX(-50%);
+  }
+  .codex-diagram-machine {
+    flex-direction: row;
+    gap: 10px;
+    padding: 6px 10px;
+  }
+  .app .codex-recipe-head {
+    flex-wrap: wrap !important;
+    height: auto !important;
+    min-height: 36px;
+    padding: 6px 20px 6px 12px !important;
+  }
+}
+@media (max-width: 900px) {
+  .app .floor-view:has(.floor-dir) .floor-controls {
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    max-width: calc(100% - 24px) !important;
+  }
+  .app .quick-head {
+    height: auto !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px !important;
+  }
+  .app .quick-head .build-by-hand {
+    margin-right: 0 !important;
+    width: 100%;
+  }
+  .app .quick-head::after {
+    height: 56px;
+    bottom: auto !important;
+  }
+  .sheet-cats {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .sheet-cats button {
+    flex: none;
+  }
+}
+.inspector-notes .inspector-locked {
+  display: block;
+  color: var(--paper);
+}
+/* a folded panel stays folded: the panel's own grid must not bring its columns back */
+@media (min-width: 901px) {
+  .app[data-deck='closed'] .side > :not(.tabs) {
+    display: none !important;
+  }
+}
+.flow-row {
+  grid-template-columns: 92px minmax(0, 1fr);
+}
+.flow-label {
+  white-space: nowrap;
+}
+/* the sink points under Surplus wrap inside the label column instead of running under the first picture */
+.flow-label .sink-points {
+  white-space: normal;
+}
+@media (max-width: 900px) {
+  .app .codex-readouts,
+  .app .codex-uses {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .app .cx-group.wide .cx-tile {
+    display: flex !important;
+    width: auto !important;
+    margin: 0 12px !important;
+  }
+  .count-line.link {
+    min-height: 44px;
+  }
+  .app[data-panel='top'] .panel-body.targets {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .app .panel-body.targets .item-card:not(.inventory-row) {
+    height: auto !important;
+    grid-template-rows: 44px 44px !important;
+  }
+  .app .panel-body.targets .item-card:not(.inventory-row) .item-card-extra .line-toggle {
+    height: 44px !important;
+    min-width: 44px;
+  }
+  .app .panel-body.targets .inventory-row {
+    height: auto !important;
+    min-height: 52px;
+  }
+}
+@media (max-width: 600px) {
+  .tab-bar:has(.tab-plate.on:nth-child(n + 6)) .tab-plate:nth-child(5):not(.on) {
+    display: none !important;
+  }
+}
+/* a tile grows with its rows (many raw inputs); a banner under the tiles takes the whole width.
+   The box's max-height would squeeze auto rows to the tiles' 72 px minimum, so rows take their content. */
+.app .summary {
+  grid-auto-rows: max-content;
+}
+.app .summary .readout {
+  height: auto !important;
+}
+.app .summary > :not(.readouts) {
+  grid-column: 1 / -1;
+}

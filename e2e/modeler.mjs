@@ -164,19 +164,25 @@ async function emptySpot(prefer = 'right') {
     const xs = [];
     for (let x = floor.left + 60; x < floor.right - 60; x += 30) xs.push(x);
     if (prefer === 'right') xs.reverse();
-    for (const x of xs)
-      for (let y = floor.top + 120; y < floor.bottom - 110; y += 30) {
-        const el = document.elementFromPoint(x, y);
-        if (el?.classList.contains('react-flow__pane')) {
-          // Room around it too.
-          const clear = [-40, 40].every(
-            (d) =>
-              document.elementFromPoint(x + d, y)?.classList.contains('react-flow__pane') &&
-              document.elementFromPoint(x, y + d)?.classList.contains('react-flow__pane'),
-          );
-          if (clear) return { x, y };
+    // A short floor (panel and totals open on a laptop) gets a second try nearer its edges; the clear-around check
+    // still keeps the spot off the toolbar and the bottom plate.
+    for (const [top, bottom] of [
+      [120, 110],
+      [90, 90],
+    ])
+      for (const x of xs)
+        for (let y = floor.top + top; y < floor.bottom - bottom; y += 30) {
+          const el = document.elementFromPoint(x, y);
+          if (el?.classList.contains('react-flow__pane')) {
+            // Room around it too.
+            const clear = [-40, 40].every(
+              (d) =>
+                document.elementFromPoint(x + d, y)?.classList.contains('react-flow__pane') &&
+                document.elementFromPoint(x, y + d)?.classList.contains('react-flow__pane'),
+            );
+            if (clear) return { x, y };
+          }
         }
-      }
     return null;
   }, prefer);
 }
@@ -190,10 +196,35 @@ async function addHere(prefer = 'right') {
 
 /** The view menu along the bottom of the floor: Factory 0, List 1, Transport 2. */
 async function pickView(idx) {
-  await page.locator('.floor-bar .view-menu button').click();
+  await page.locator('.view-menu button').first().click();
   await wait(200);
   await page.locator('.card-menu [role=menuitem]').nth(idx).click();
 }
+
+/** The + on the top bar: the All page, or a new factory of one kind through the New factory screen. */
+async function openAll(p = page) {
+  await p.click('.tab-add');
+  await p.waitForTimeout(200);
+  await p.locator('.tab-add-row', { hasText: 'All factories' }).click();
+}
+async function newFactory(kind = 'Auto', p = page) {
+  await p.click('.tab-add');
+  await p.waitForTimeout(200);
+  await p.locator('.tab-add-row.new', { hasText: 'New factory' }).click();
+  await p.waitForTimeout(300);
+  if (kind === 'Manual') await p.locator('.sheet-seg button', { hasText: 'Manual' }).click();
+  await p.locator('.sheet-actions .primary').click();
+}
+/** The tier, set in the top bar's tier window. */
+async function setTier(n, p = page) {
+  await p.locator('.tier-button').first().click();
+  await p.waitForTimeout(300);
+  await p.locator('.tier-card', { has: p.locator('.tier-card-num', { hasText: new RegExp(`^${n}$`) }) }).click();
+  await p.locator('.tier-foot .primary-button').click();
+  await p.waitForTimeout(200);
+}
+/** The top bar tab on screen: its name. */
+const tabName = async (p = page) => (await p.locator('.tab-plate.on .tab-label').textContent()) ?? '';
 
 /** Cards drawn on top of each other. */
 const overlaps = () =>
@@ -812,7 +843,7 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
     (await card(ironSmelter.id).innerText()).includes('Full speed') && (await card(ironSmelter.id).locator('.port-spare').count()) === 1,
     (await card(ironSmelter.id).innerText()).replace(/\s+/g, ' '),
   );
-  ok('the totals count it as left over', /Surplus\s*Iron Ingot\s*45/.test(await page.locator('.floor').innerText()));
+  ok('the totals count it as left over', /Surplus[\s\S]*?Iron Ingot\s*45/.test(await page.locator('.floor').innerText()));
   await shot('a7-left-over');
   await chooseOpenOutput('Machine stops');
   await settle();
@@ -854,9 +885,9 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
 
   // ── A9: share ──
   section = 'A9';
-  await page.locator('.tab-menu-button').click();
+  await page.click('.tab-plate.on', { button: 'right' });
   await wait(300);
-  await page.locator('.tab-menu-list .copy-factory').click();
+  await page.locator('.tab-context-row', { hasText: 'Copy factory' }).click();
   await wait(500);
   const link = await page.evaluate(() => navigator.clipboard.readText().catch(() => ''));
   ok('share link made', link.includes('#share='), link.slice(0, 60));
@@ -890,9 +921,9 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
   section = 'A9b';
   {
     await open(factory([['Desc_Motor_C', 10]]));
-    await page.locator('.tab-menu-button').click();
+    await page.click('.tab-plate.on', { button: 'right' });
     await wait(300);
-    const row = page.locator('.tab-menu-list .copy-factory');
+    const row = page.locator('.tab-context-row').nth(3);
     ok('the tab menu has a Copy factory row', (await row.count()) === 1 && (await row.innerText()).includes('Copy factory'));
     await row.click();
     await wait(300);
@@ -900,7 +931,7 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     ok('the clipboard holds a link to the factory', clip.includes('#share='), clip.slice(0, 60));
     await wait(1200);
-    ok('and the menu goes away', (await page.locator('.tab-menu-list').count()) === 0);
+    ok('and the menu goes away', (await page.locator('.tab-context').count()) === 0);
   }
 
   // ── A10: the same output another way ──
@@ -1311,8 +1342,7 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
         unlocked: ['Recipe_Alternate_AdheredIronPlate_C'],
       }),
     );
-    await page.click('.plan-current');
-    await page.locator('.plan-row.all .plan-row-name').click();
+    await openAll();
     await page.getByRole('radio', { name: 'Unlocked recipes' }).click();
     await wait(600);
     const alt = await page.locator('.recipe-row input:checked').count();
@@ -1696,29 +1726,43 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
   await fit();
   await wait(800);
   const floorPower = (await page.locator('.readout.power .readout-value').first().innerText()).replace(/\s+/g, ' ');
-  await page.click('.plan-current');
+  await page.click('.tab-add');
   await wait(300);
-  ok('the All row shows with only one tab', (await page.locator('.plan-row.all').count()) === 1);
-  ok('a power plant with nothing in it is not in the factory menu', (await page.locator('.plan-row.power').count()) === 0);
-  await page.keyboard.press('Escape');
-  await page.click('.plan-add');
-  await wait(300);
-  ok('the + offers an Auto and a Manual factory', (await page.locator('.card-menu button').count()) === 2);
+  ok('the + menu offers All factories with only one tab', (await page.locator('.tab-add-row', { hasText: 'All factories' }).count()) === 1);
+  ok(
+    'a power plant with nothing in it is not in the + menu',
+    (await page.locator('.tab-add-head', { hasText: 'Power plants' }).count()) === 0,
+  );
   await page.keyboard.press('Escape');
   await wait(200);
-  ok(
-    'Escape closes it and adds nothing',
-    (await page.locator('.card-menu').count()) === 0 && (await page.locator('.plan-current').innerText()).includes('Factory 1'),
-  );
-  await page.click('.plan-add');
+  ok('Escape closes the + menu', (await page.locator('.tab-add-menu').count()) === 0);
+  await page.click('.tab-add');
+  await wait(200);
+  await page.locator('.tab-add-row.new', { hasText: 'New factory' }).click();
   await wait(300);
-  await page.locator('.card-menu button', { hasText: 'Auto factory' }).click();
+  ok('New factory opens its screen with Auto and Manual', (await page.locator('.new-sheet .sheet-seg button').count()) === 2);
+  await page.keyboard.press('Escape');
+  await wait(200);
+  ok('Escape closes it and adds nothing', (await page.locator('.new-sheet').count()) === 0 && (await tabName()).includes('Factory 1'));
+  await newFactory('Auto');
   await wait(500);
-  ok('Auto factory adds an Auto tab', (await page.locator('.plan-current .kind-tag.auto').count()) === 1);
-  await page.click('.plan-current');
+  ok('Create adds an Auto tab and shows it', (await tabName()).includes('Factory 2') && (await page.locator('.quick-pick').count()) === 1);
+  // Close tab hides it from the bar but keeps the factory: the + lists it, not marked open, and brings it back.
+  await page.click('.tab-plate.on', { button: 'right' });
+  await page.locator('.tab-context-row', { hasText: 'Close tab' }).click();
   await wait(300);
-  ok('the All row shows with two factories', (await page.locator('.plan-row.all').count()) === 1);
-  await page.locator('.plan-row.all .plan-row-name').click();
+  ok(
+    'Close tab takes it off the bar and shows the tab beside it',
+    (await page.locator('.tab-pick[title^="Factory 2"]').count()) === 0 && (await tabName()).includes('Factory 1'),
+  );
+  await page.click('.tab-add');
+  await wait(200);
+  const closedRow = page.locator('.tab-add-row', { hasText: 'Factory 2' });
+  ok('the + still lists it, not marked open', (await closedRow.count()) === 1 && (await closedRow.locator('.tab-add-open').count()) === 0);
+  await closedRow.click();
+  await wait(300);
+  ok('picking it there opens its tab again', (await tabName()).includes('Factory 2'));
+  await openAll();
   await wait(2500);
   ok(
     'the All page replaces the floor',
@@ -1732,7 +1776,7 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
   );
   const rowPower = rowsText[0].match(/([\d.,]+)\s*MW/)?.[1];
   ok('its power is what the Manual floor showed', !!rowPower && floorPower.startsWith(rowPower), `${floorPower} / ${rowPower}`);
-  ok('the page is clean of floor controls', (await page.locator('.floor-bar, .copy-factory').count()) === 0);
+  ok('the page is clean of floor controls', (await page.locator('.floor-bar, .floor-controls').count()) === 0);
   await shot('all-page');
   // The Materials window: the parts the factories need and which factory needs how much.
   await page.getByRole('button', { name: 'Materials' }).click();
@@ -1789,17 +1833,10 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
     );
     ok(
       'the floor that was open is still open',
-      (await page.locator('.plan-current').innerText()).includes('Motors (Manual)') &&
-        (await page.locator('.react-flow__node-part').count()) > 0,
+      (await tabName()).includes('Motors (Manual)') && (await page.locator('.react-flow__node-part').count()) > 0,
     );
-    await page.click('.plan-current');
-    await wait(300);
-    ok(
-      'the list tells them apart: a gear for Auto, a grid for Manual',
-      (await page.locator('.plan-row[data-group="f"] .kind-tag.auto').count()) === 1 &&
-        (await page.locator('.plan-row[data-group="f"] .kind-tag.manual').count()) === 1,
-    );
-    await page.locator('.plan-row[data-group="f"]').first().locator('.plan-row-name').click();
+    ok('both are tabs on the top bar', (await page.locator('.tab-plate:not(.power) .tab-pick[title^="Motors"]').count()) === 2);
+    await page.locator('.tab-bar .tab-plate').first().locator('.tab-pick').click();
     await settle();
     ok(
       'the Auto tab shows no switch to Manual',
@@ -1815,16 +1852,17 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
     ok('and the Manual tab beside it is exactly as it was', JSON.stringify(after[1]) === manualBefore);
 
     // A Manual factory from the + menu: an empty floor of its own, with a Manual tag in front of its name.
-    await page.click('.plan-add');
-    await wait(300);
-    await page.locator('.card-menu button', { hasText: 'Manual factory' }).click();
+    await newFactory('Manual');
     await wait(800);
     const added = await savedPlans();
     ok(
       'Manual factory from the + adds a Manual tab with an empty floor',
       added.length === 3 && added[2].floor === 'manual' && added[2].model.nodes.length === 0,
     );
-    ok('its name has the grid in front', (await page.locator('.plan-current .kind-tag.manual').count()) === 1);
+    ok(
+      'it is the tab on screen, with the Manual panel',
+      (await tabName()).includes('Factory 3') && (await page.locator('.panel-body.targets.manual').count()) === 1,
+    );
     await shot('apart-new-manual');
 
     // "Build by hand" is for a factory with nothing in it, and only there.
@@ -1864,9 +1902,7 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
   await wait(2500);
   ok('and goes red when more is taken than there is', (await page.locator('.supply-pool.short').count()) === 1, await poolNote());
   ok('the graph says the supply comes from the pool', /From the pool/i.test(await page.locator('.react-flow').innerText()));
-  await page.click('.plan-current');
-  await wait(300);
-  await page.locator('.plan-row.all .plan-row-name').click();
+  await openAll();
   await wait(2500);
   ok(
     'the All page shows the pool short',
@@ -1912,7 +1948,7 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
   );
   const ownLine = page.locator('.line-toggle', { hasText: 'Own line' });
   ok('every product has an Own line switch', (await ownLine.count()) === 2);
-  const machinesBefore = await page.locator('.readout-value').nth(1).innerText();
+  const machinesBefore = await page.locator('.readout.counts .count-line b').first().innerText();
   await ownLine.nth(1).click();
   await wait(2500);
   ok('the switch is on', (await page.locator('.line-toggle[aria-pressed="true"]', { hasText: 'Own line' }).count()) === 1);
@@ -1925,7 +1961,7 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
       .then((l) => l.join(' / ')),
   );
   ok('no cards on top of each other', (await overlaps()).length === 0, (await overlaps()).join(' '));
-  const machinesApart = await page.locator('.readout-value').nth(1).innerText();
+  const machinesApart = await page.locator('.readout.counts .count-line b').first().innerText();
   ok(
     'the totals count the machines of both lines',
     Number(machinesApart) >= Number(machinesBefore),
@@ -2034,7 +2070,7 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
     await old.screenshot({ path: path.join(OUT, `${String(++shots).padStart(2, '0')}-moved-notice.png`) });
     await old.getByRole('button', { name: 'Move my plans' }).click();
     await old.waitForURL(/ficsitplanner\.app/, { timeout: 30000 });
-    await old.waitForSelector('.plan-tab-label', { timeout: 30000 });
+    await old.waitForSelector('.topbar', { timeout: 30000 });
     await old.waitForTimeout(1500);
     // Read the plans that arrived from what the page keeps, whichever way its top bar lists them.
     const tabs = await old.evaluate(
@@ -2251,7 +2287,8 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
   await page.locator('.panel-body.recipes .segmented button:has-text("Alternate")').click();
   await page.locator('.panel-body.recipes .search').fill('Iron Alloy');
   await wait(300);
-  await page.locator('.recipe-row input').first().check();
+  // the tick is hidden: the card itself turns the recipe on
+  await page.locator('.recipe-row .recipe-name').first().click();
   await wait(300);
   await fromMiner();
   const alts = await page.locator('.chooser-list li:has(.kind.alternate) .chooser-title').allInnerTexts();
@@ -2264,8 +2301,8 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
   await page
     .locator('.recipe-row')
     .filter({ hasText: /^Iron Ingot/ })
-    .locator('input')
-    .uncheck();
+    .locator('.recipe-name')
+    .click();
   await wait(500);
   ok('a card on a recipe turned off says so', (await card('s').locator('.card-flag').innerText()).toLowerCase() === 'off in recipes');
   ok(
@@ -2282,15 +2319,15 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
   await page
     .locator('.recipe-row')
     .filter({ hasText: /^Iron Ingot/ })
-    .locator('input')
-    .check();
+    .locator('.recipe-name')
+    .click();
   await wait(400);
   ok('turned back on: the tag goes', !(await card('s').locator('.card-flag').count()));
   // The tier lowered below the Mk.2 miner.
-  await page.locator('.tier-steps button:text-is("3")').click();
+  await setTier(3);
   await wait(400);
   ok('a miner above the tier says so', (await card('m').locator('.card-flag').innerText()).toLowerCase() === 'needs tier 4');
-  await page.locator('.tier-steps button:text-is("9")').click();
+  await setTier(9);
   await wait(300);
   // Resources: a new miner comes as picked there.
   await tab('Resources');
@@ -2683,7 +2720,7 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
   ok('no menu left over', !(await page.locator('.card-menu').count()));
 
   // Tips: none where the button says it already, and none at once.
-  await page.locator('.mode-switch button', { hasText: 'Power' }).hover();
+  await page.locator('.deck-toggle').hover();
   await wait(1100);
   ok('no tip on a button that reads the same', !(await page.locator('.tip').count()));
   await page.locator('.tool-button[aria-label="Undo"]').hover();
@@ -2723,12 +2760,10 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
   await card(someMachine.id).locator('.machine-body').click();
   await wait(600);
   const ctrls = await page.locator('.floor-controls').boundingBox();
-  const fbar = await page.locator('.floor-bar').boundingBox();
-  const viewsBox = await page.locator('.floor-bar .segmented').boundingBox();
   ok(
-    'a panel open: the bottom buttons clear of each other',
-    !clash(ctrls, viewsBox) && !clash(ctrls, await page.locator('aside.inspector').boundingBox()),
-    JSON.stringify({ ctrls, fbar }),
+    'a panel open: the bottom buttons clear of the panel',
+    !!ctrls && !clash(ctrls, await page.locator('aside.inspector').boundingBox()),
+    JSON.stringify({ ctrls }),
   );
   await shot('r-panel-bottom');
   await page.setViewportSize({ width: 1366, height: 768 });
@@ -3068,7 +3103,7 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
         new Promise((res) => {
           document.querySelector('.leaflet-control-zoom-in').click();
           setTimeout(() => {
-            document.querySelector('.mode-switch button').click();
+            document.querySelector('.tab-bar .tab-pick').click();
             res();
           }, d);
         }),
@@ -3316,12 +3351,11 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
   await wait(600);
   await shot('c-motor');
   ok('on a phone, the whole floor in view', await allInView());
-  const bar = await page.locator('.floor-bar').boundingBox();
   const controls = await page.locator('.floor-controls').boundingBox();
   ok(
-    'buttons along the bottom clear of each other',
-    !clash(controls, await page.locator('.floor-bar .segmented').boundingBox()),
-    JSON.stringify({ bar, controls }),
+    'the buttons along the bottom fit the screen',
+    !!controls && controls.x >= 0 && controls.x + controls.width <= 375,
+    JSON.stringify({ controls }),
   );
   const toolbar = await page.locator('.model-toolbar').boundingBox();
   ok('the toolbar clear of the totals tab', (await onTab()).length === 0, (await onTab()).join(', '));

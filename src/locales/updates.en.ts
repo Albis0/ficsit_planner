@@ -11,6 +11,38 @@ export type UpdateNote = [UpdateKind, string];
 /** `ask` puts a question with a rating and a note under the version in Settings › Updates. */
 export const UPDATES: { version: string; date: string; title?: string; notes: UpdateNote[]; ask?: string }[] = [
   {
+    version: '0.14.8',
+    date: '2026-11-27',
+    title: 'New look',
+    notes: [
+      [
+        'changed',
+        'Top bar: factories, power plants, Codex, Map and All factories are tabs on one bar, each with its picture. The + opens Codex, Map, All factories, your factories and power plants, and New factory or New power plant. Alt+1 to 9 picks a tab.',
+      ],
+      [
+        'added',
+        'New factory opens a screen with its name, Auto or Manual, and its picture: an item, a building or vehicle, a foundation pattern, or a picture of your own.',
+      ],
+      [
+        'added',
+        'Right-click a tab for Rename, Change icon, Duplicate, Copy factory, Close tab and Delete. A closed tab comes back from the +. Double-click or F2 renames.',
+      ],
+      ['changed', 'Tier: the Tier button on the top bar opens the tier window; the tier picker left the Recipes tab.'],
+      [
+        'changed',
+        'The whole app has the look of a machine console: panels as cases, numbers on dark screens. The totals are tiles: Power, Machines and Extractors, then Raw input and Surplus in one tile. On a Manual floor raw input reads Mined, and with the Manual panel open, power and counts sit in its third column.',
+      ],
+      ['changed', 'Floor: view, undo and redo, direction and Fit to screen sit on one plate at the bottom left.'],
+      ['changed', 'Machine panel: Machines and Clock speed side by side, the slider under them, power shards below.'],
+      ['changed', 'Recipes: every recipe says Default or Alternate, its head coloured by kind; a recipe you turned off is grey.'],
+      [
+        'changed',
+        'Codex: the home page is a search and groups of tiles, and recipes are drawn as a line: inputs, the machine with its time and power, outputs.',
+      ],
+      ['changed', 'An empty factory shows Build by hand in orange with a line on what it does.'],
+    ],
+  },
+  {
     version: '0.14.7',
     date: '2026-11-15',
     title: 'Worlds',

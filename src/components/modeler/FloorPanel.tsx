@@ -9,7 +9,8 @@ import { POOL } from '../../lib/pool';
 import { useStore, useTier } from '../../store';
 import { SupplyAdd } from '../SupplyAdd';
 import { ItemPicker } from '../ItemPicker';
-import { SinkPoints } from '../Summary';
+import { SinkPoints, TotalTiles } from '../Summary';
+import type { ExtractionUse } from '../../lib/extraction';
 import { RateInput } from '../RateInput';
 import { Slot } from '../Slot';
 import { type ModelHost, revealCard } from './ModelEditor';
@@ -36,7 +37,18 @@ function arriving(model: Model, calc: CalcResult | undefined, id: string): { rat
  * the two always agree. Amounts set here are the most each output takes or each input brings; adding one puts its
  * card on the floor, ready for a belt.
  */
-export function FloorPanel({ host, calc, result }: { host: ModelHost; calc?: CalcResult; result?: SolveResult }) {
+export function FloorPanel({
+  host,
+  calc,
+  result,
+  totals,
+}: {
+  host: ModelHost;
+  calc?: CalcResult;
+  result?: SolveResult;
+  /** Given, Power and the counts sit in the panel's third column instead of in the strip over the floor. */
+  totals?: ExtractionUse[];
+}) {
   const { t, name, num } = useT();
   const set = useStore((s) => s.set);
   const tier = useTier();
@@ -152,6 +164,11 @@ export function FloorPanel({ host, calc, result }: { host: ModelHost; calc?: Cal
           onAdd={(id, rate, from) => add('in', id, from ? { lim: rate, from } : {})}
         />
       </section>
+      {totals && result && (
+        <section className="stack panel-totals">
+          <TotalTiles result={result} extraction={totals} />
+        </section>
+      )}
     </div>
   );
 }

@@ -7,8 +7,9 @@ import { CardMenu, type CardMenuItem } from './modeler/CardMenu';
 type View = 'graph' | 'table' | 'transport';
 
 /** The floor, the list or the transport view: one button that says which one is showing and opens the other two. */
-export function ViewMenu({ powerMode }: { powerMode: boolean }) {
+export function ViewMenu({ powerMode: given }: { powerMode?: boolean }) {
   const { t } = useT();
+  const powerMode = useStore((s) => given ?? s.mode === 'power');
   const view = useStore((s) => s.view);
   const set = useStore((s) => s.set);
   const [at, setAt] = useState<{ x: number; y: number }>();

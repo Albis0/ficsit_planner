@@ -34,6 +34,16 @@ describe('saved state', () => {
     expect(Object.keys(p.mods)).toEqual([realRecipe]);
   });
 
+  test('a tab keeps its picture and closed tabs stay closed; junk in either is dropped', () => {
+    const plan = { ...newPlan('Factory 1'), icon: 'pattern:Hazard' };
+    const junk = { ...newPlan('Factory 2'), icon: 42 };
+    const merged = mergeState({ plans: [plan, junk], active: plan.id, shut: [junk.id, 7, 'codex'] }, current());
+    expect(merged.plans[0].icon).toBe('pattern:Hazard');
+    expect(merged.plans[1].icon).toBeUndefined();
+    expect(merged.shut).toEqual([junk.id, 'codex']);
+    expect(mergeState({ shut: 'codex' }, current()).shut).toBeUndefined();
+  });
+
   test('a saved language this build does not ship falls back to English', () => {
     expect(mergeState({ lang: 'tr' }, current()).lang).toBe('en');
     expect(mergeState({ lang: 'en' }, current()).lang).toBe('en');

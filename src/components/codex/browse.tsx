@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
+  CATEGORIES,
   type Category,
   type CodexIndex,
   type Entry,
@@ -12,6 +13,7 @@ import {
   partSource,
   type Schematic,
   schematicIcon,
+  search,
 } from '../../lib/codex';
 import { data } from '../../lib/data';
 import { type Family, type Layer, LAYER_GROUPS, LAYER_ITEM } from '../../lib/finds';
@@ -280,36 +282,97 @@ export const CATALOGS: [string, Category[]][] = [
   ['unlocks', ['milestones', 'research', 'alternates', 'shop']],
 ];
 
+/** Every page the search finds, under a heading for each kind of page: the Codex's side panel and its first page share it. */
+export function CodexHits({ index, query }: { index: CodexIndex | undefined; query: string }) {
+  const { t } = useT();
+  const guides = useMemo(
+    () => GUIDES.map((id) => ({ page: { kind: 'guide', id } as Page, name: t(`guide_${id}`), icon: GUIDE_ICON[id] })),
+    [t],
+  );
+  const hits = useMemo(() => (index ? search(index, query, guides) : []), [index, query, guides]);
+  const groups = useMemo(() => {
+    const rank = (c: Category | 'other') => (c === 'other' ? CATEGORIES.length : CATEGORIES.indexOf(c));
+    const by = new Map<Category | 'other', typeof hits>();
+    for (const e of hits) {
+      const cat = categoryOf(e.page, index) ?? 'other';
+      by.set(cat, [...(by.get(cat) ?? []), e]);
+    }
+    // Parts and resources first, in the same order as the index; what the search ranked stays in order inside each.
+    return [...by].sort(([a], [b]) => rank(a) - rank(b));
+  }, [hits, index]);
+  return (
+    <ul className="codex-hits">
+      {groups.map(([cat, list]) => (
+        <li key={cat} className="codex-hits-group">
+          <h3 className="codex-hits-head">{cat === 'other' ? t('codex') : t(`cat_${cat}`)}</h3>
+          <ul>
+            {list.map((e) => (
+              <li key={pageKey(e.page)}>
+                <CodexLink page={e.page} className="codex-hit">
+                  {e.icon ? <Icon id={e.icon} size={32} /> : <span className="codex-hit-blank" />}
+                  <span className="codex-hit-name">{e.name}</span>
+                  <span className="codex-hit-kind">
+                    {e.page.kind === 'schematic' && index?.schematic.get(e.page.id)?.type === 'shop'
+                      ? t('pageKind_shop')
+                      : t(`pageKind_${e.page.kind}` as 'pageKind_item')}
+                  </span>
+                </CodexLink>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+      {index && hits.length === 0 && <li className="hint codex-none">{t('codexNoHits')}</li>}
+    </ul>
+  );
+}
+
+/** The Codex's first page: a search over every page, then the categories as the game's picture tiles in three groups. */
 export function Home({ index }: { index: CodexIndex }) {
   const { t } = useT();
+  const [query, setQuery] = useState('');
   const [recent] = useState(() =>
     readRecent()
       .map((k) => entryOf(k, index, t))
       .filter((e): e is Entry => !!e),
   );
+  const tile = (c: Category) => (
+    <CodexLink key={c} page={{ kind: 'cat', id: c }} className="cx-tile">
+      <Icon id={CATEGORY_ICON[c]} size={52} />
+      <span>{t(`cat_${c}`)}</span>
+      <b>{countOf(c, index)}</b>
+    </CodexLink>
+  );
   return (
     <>
-      <h2 className="codex-title">{t('codex')}</h2>
-      <div className="codex-index">
-        {CATALOGS.map(([group, cats]) => (
-          <section key={group}>
-            <h3 className="codex-index-head">{t(`codexGroup_${group}` as 'codexGroup_items')}</h3>
-            {cats.map((c) => (
-              <CodexLink key={c} page={{ kind: 'cat', id: c }} className="codex-index-row">
-                <span>{t(`cat_${c}`)}</span>
-                <span>{countOf(c, index)}</span>
-              </CodexLink>
-            ))}
-          </section>
-        ))}
-        <section>
-          <CodexLink page={{ kind: 'cat', id: 'guides' }} className="codex-index-row">
-            <span>{t('cat_guides')}</span>
-            <span>{countOf('guides', index)}</span>
-          </CodexLink>
-        </section>
+      <div className="cx-head">
+        <h2>{t('codex')}</h2>
+        <input
+          className="cx-search"
+          type="search"
+          placeholder={t('codexSearch')}
+          aria-label={t('codexSearch')}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
       </div>
-      {recent.length > 0 && (
+      {query.trim() ? (
+        <CodexHits index={index} query={query} />
+      ) : (
+        <div className="cx-groups">
+          {CATALOGS.map(([group, cats]) => (
+            <section key={group} className="cx-group">
+              <h3>{t(`codexGroup_${group}` as 'codexGroup_items')}</h3>
+              {cats.map(tile)}
+            </section>
+          ))}
+          <section className="cx-group wide">
+            <h3>{t('codexGroup_guides')}</h3>
+            {tile('guides')}
+          </section>
+        </div>
+      )}
+      {recent.length > 0 && !query.trim() && (
         <div className="codex-recent">
           <span>{t('codexRecent')}</span>
           {recent.map((e) => (

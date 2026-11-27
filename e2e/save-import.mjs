@@ -201,7 +201,7 @@ try {
   await page.keyboard.press('Escape');
 
   section = 'map';
-  await page.click('.mode-switch [role=radio] >> nth=3');
+  await page.click('.tab-pick[title="Map"]');
   await page.waitForSelector('.map-picked');
   await wait(1500);
   await shot('map');
@@ -255,13 +255,13 @@ try {
   await wait(800);
   await shot('map-900');
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.click('.mode-switch [role=radio] >> nth=0');
+  await page.click('.tab-bar .tab-plate:first-child .tab-pick');
   await wait(400);
 
   section = 'save factories';
   const openAll = async () => {
-    await page.click('.plan-current');
-    await page.click('.plan-row.all .plan-row-name');
+    await page.click('.tab-add');
+    await page.locator('.tab-add-row', { hasText: 'All factories' }).click();
     await page.waitForSelector('.save-card');
   };
   await openAll();
@@ -303,14 +303,14 @@ try {
     'Make a power plant tab opens a plant with the circuit’s generators',
     s.mode === 'power' &&
       !s.overview &&
-      (await page.locator('.plan-tab-label').textContent()) === 'Coal plant' &&
+      (await page.locator('.tab-plate.on .tab-label').textContent()) === 'Coal plant' &&
       s.power.length === 1 &&
       plant.name === 'Coal plant' &&
       JSON.stringify(plant.plants.map((p) => [p.generator, p.fuel, p.by, p.amount, p.clock])) ===
         JSON.stringify([['Build_GeneratorCoal_C', 'Desc_Coal_C', 'count', 20, 1]]),
     JSON.stringify(plant?.plants),
   );
-  await page.click('.mode-switch [role=radio] >> nth=0');
+  await page.click('.tab-bar .tab-plate:first-child .tab-pick');
   await wait(400);
 
   section = 'refresh';
@@ -433,7 +433,7 @@ try {
   await wait(400);
   s = await state();
   ok('going back shows the old tabs and tier', s.world.name === 'ela' && s.plans[0].name === 'Modular Frames' && s.tier === 6);
-  ok('the tab on screen is the old one', (await page.locator('.plan-current').textContent()).includes('Modular Frames'));
+  ok('the tab on screen is the old one', (await page.locator('.tab-plate.on .tab-label').textContent()).includes('Modular Frames'));
   ok('the list moved its mark', (await page.locator('.world-item[data-open] .world-name').textContent()) === 'ela');
   await page.getByRole('button', { name: 'Delete world: World 1' }).click();
   await shot('worlds-delete-ask');
@@ -460,7 +460,7 @@ try {
     await wait(500);
     s = await state();
     ok('Create opens the world with random nodes on', s.world.name === 'Random' && s.randomNodes === true && s.worlds.length === 1);
-    await page.click('.mode-switch [role=radio] >> nth=3');
+    await page.click('.tab-pick[title="Map"]');
     await page.waitForSelector('.map-note');
     await wait(1500);
     await shot('map-random-no-save');
@@ -614,7 +614,7 @@ try {
   ok('the phone menu names the followed game', (await page.locator('.save-sheet-text small').textContent()).startsWith('Dunarr · saved'));
   await page.keyboard.press('Escape');
   await wait(300);
-  await page.locator('.mode-switch [role=radio] >> nth=3').dispatchEvent('click');
+  await page.locator('.tab-pick[title="Map"]').dispatchEvent('click');
   await wait(1500);
   await shot('phone-map');
   ok('the phone map names factories', (await page.locator('.map-factory-label').count()) > 0);
@@ -625,10 +625,10 @@ try {
   await wait(800);
   await shot('phone-map-details');
   ok('the phone filter has the picked-up switch', await page.locator('.map-picked').isVisible());
-  await page.locator('.mode-switch [role=radio] >> nth=0').dispatchEvent('click');
+  await page.locator('.tab-bar .tab-plate:first-child .tab-pick').dispatchEvent('click');
   await wait(500);
-  await page.locator('.plan-current').dispatchEvent('click');
-  await page.locator('.plan-row.all .plan-row-name').dispatchEvent('click');
+  await page.locator('.tab-add').dispatchEvent('click');
+  await page.locator('.tab-add-row', { hasText: 'All factories' }).dispatchEvent('click');
   await page.waitForSelector('.save-card');
   await page.locator('.save-list').scrollIntoViewIfNeeded();
   await wait(400);

@@ -125,7 +125,9 @@ export function MapNav() {
     <li key={id}>
       <button type="button" className="map-item" aria-pressed={layers.has(id)} onClick={() => flip(id)}>
         <Icon id={icon} size={30} />
-        <span className="map-item-name">{label}</span>
+        <span className="map-item-name" title={label}>
+          {label}
+        </span>
         <span className="map-layer-count" style={{ ['--ring' as string]: ring }}>
           {world ? num(layerCount(world, id)) : ''}
         </span>
@@ -202,7 +204,9 @@ export function MapNav() {
                 <li key={item}>
                   <button type="button" className="map-item" aria-pressed={!hidden.has(item)} onClick={() => toggle(item)}>
                     <Icon id={item === 'Desc_Geyser_C' ? 'Build_GeneratorGeoThermal_C' : item} size={30} />
-                    <span className="map-item-name">{item === 'Desc_Geyser_C' ? t('geyser') : name(data.items[item])}</span>
+                    <span className="map-item-name" title={item === 'Desc_Geyser_C' ? t('geyser') : name(data.items[item])}>
+                      {item === 'Desc_Geyser_C' ? t('geyser') : name(data.items[item])}
+                    </span>
                     {item === 'Desc_Geyser_C' || !unknown ? (
                       <span className="map-counts" title={`${t('impure')} ${impure} · ${t('normal')} ${normal} · ${t('pure')} ${pure}`}>
                         <span className="purity-0">{impure}</span>

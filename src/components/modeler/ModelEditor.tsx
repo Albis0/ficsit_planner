@@ -50,6 +50,7 @@ import { openingViewport } from '../GraphView';
 import { AreaNode, areaNodes } from './AreaNode';
 import { type BeltData, BeltLink, LayStops, PickLink } from './BeltLink';
 import { CardMenu, type CardMenuItem } from './CardMenu';
+import { ViewMenu } from '../ViewMenu';
 import { Chooser } from './Chooser';
 import { FloorStrip } from './FloorStrip';
 import { CalcNodes, CardFlags, EditCard, FloorDir, type PartData, PartNode, RemoveCard } from './PartNode';
@@ -955,59 +956,68 @@ function Canvas({ host, calc, onArrange }: CanvasProps) {
                       </FloorStrip>
                     )}
                     <div className="floor-controls">
-                      {onArrange && model.nodes.some(isPart) && (
-                        <div className="segmented floor-dir" role="radiogroup" aria-label={t('direction')}>
-                          {(['LR', 'TB'] as const).map((d) => (
+                      <div className="floor-group">
+                        <ViewMenu />
+                      </div>
+                      {((onArrange && model.nodes.some(isPart)) || open.length > 0) && (
+                        <div className="floor-group">
+                          {onArrange && model.nodes.some(isPart) && (
+                            <div className="segmented floor-dir" role="radiogroup" aria-label={t('direction')}>
+                              {(['LR', 'TB'] as const).map((d) => (
+                                <button
+                                  key={d}
+                                  type="button"
+                                  role="radio"
+                                  aria-checked={dir === d}
+                                  title={t(d === 'LR' ? 'leftToRight' : 'topToBottom')}
+                                  // Turned the other way, the floor is laid out afresh that way; one undo turns it back.
+                                  onClick={() => {
+                                    if (d === dir) return;
+                                    const { dir: _, ...rest } = model;
+                                    onArrange(d === 'TB' ? { ...rest, dir: 'TB' } : rest);
+                                  }}
+                                >
+                                  <span aria-hidden>{d === 'LR' ? '→' : '↓'}</span>
+                                  <span className="sr-only">{t(d === 'LR' ? 'leftToRight' : 'topToBottom')}</span>
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                          {open.length > 0 && (
                             <button
-                              key={d}
                               type="button"
-                              role="radio"
-                              aria-checked={dir === d}
-                              title={t(d === 'LR' ? 'leftToRight' : 'topToBottom')}
-                              // Turned the other way, the floor is laid out afresh that way; one undo turns it back.
-                              onClick={() => {
-                                if (d === dir) return;
-                                const { dir: _, ...rest } = model;
-                                onArrange(d === 'TB' ? { ...rest, dir: 'TB' } : rest);
-                              }}
+                              className="floor-button open-ends"
+                              title={t('openEndsHint')}
+                              aria-label={t('openEnds', { n: open.length })}
+                              onClick={nextOpen}
                             >
-                              <span aria-hidden>{d === 'LR' ? '→' : '↓'}</span>
-                              <span className="sr-only">{t(d === 'LR' ? 'leftToRight' : 'topToBottom')}</span>
+                              <span className="fit-label">{t('openEnds', { n: open.length })}</span>
+                              <span className="fit-icon" aria-hidden>
+                                ⚠︎ {open.length}
+                              </span>
                             </button>
-                          ))}
+                          )}
                         </div>
                       )}
-                      {open.length > 0 && (
+                      <div className="floor-group">
                         <button
                           type="button"
-                          className="floor-button open-ends"
-                          title={t('openEndsHint')}
-                          aria-label={t('openEnds', { n: open.length })}
-                          onClick={nextOpen}
+                          className="floor-button"
+                          title={t('fit')}
+                          onClick={() =>
+                            flow.fitView({
+                              padding: { top: `${topRoom()}px`, left: '24px', right: '24px', bottom: `${BAR}px` },
+                              maxZoom: 1,
+                              duration: 250,
+                            })
+                          }
                         >
-                          <span className="fit-label">{t('openEnds', { n: open.length })}</span>
                           <span className="fit-icon" aria-hidden>
-                            ⚠︎ {open.length}
+                            ⤢
                           </span>
+                          <span className="fit-label">{t('fit')}</span>
                         </button>
-                      )}
-                      <button
-                        type="button"
-                        className="floor-button"
-                        title={t('fit')}
-                        onClick={() =>
-                          flow.fitView({
-                            padding: { top: `${topRoom()}px`, left: '24px', right: '24px', bottom: `${BAR}px` },
-                            maxZoom: 1,
-                            duration: 250,
-                          })
-                        }
-                      >
-                        <span className="fit-icon" aria-hidden>
-                          ⤢
-                        </span>
-                        <span className="fit-label">{t('fit')}</span>
-                      </button>
+                      </div>
                     </div>
                     {menu && (
                       <CardMenu

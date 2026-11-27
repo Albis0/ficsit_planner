@@ -66,6 +66,7 @@ import { EditCard } from './modeler/PartNode';
 import { useAreaDraw } from './modeler/useAreaDraw';
 import { PoolToggle } from './PoolToggle';
 import { Slot } from './Slot';
+import { ViewMenu } from './ViewMenu';
 import { SurplusMake } from './SurplusMake';
 import { SplitBadge, SplitTo } from './SplitText';
 
@@ -798,49 +799,56 @@ function FloorControls() {
   useStore((s) => (s.mode === 'power' ? activePowerPlan(s) : s.plans.find((p) => p.id === s.active)));
   return (
     <div className="floor-controls">
-      <div className="tool-group floor-undo">
+      <div className="floor-group">
+        <ViewMenu />
+      </div>
+      <div className="floor-group">
+        <div className="tool-group floor-undo">
+          <button
+            type="button"
+            className="tool-button"
+            aria-label={t('undo')}
+            title={t('undoKey')}
+            disabled={!canUndo(scope)}
+            onClick={undoPlan}
+          >
+            <Glyph name="undo" size={22} />
+          </button>
+          <button
+            type="button"
+            className="tool-button"
+            aria-label={t('redo')}
+            title={t('redoKey')}
+            disabled={!canRedo(scope)}
+            onClick={redoPlan}
+          >
+            <Glyph name="redo" size={22} />
+          </button>
+        </div>
+        <div className="segmented" role="radiogroup" aria-label={t('direction')}>
+          <button type="button" role="radio" aria-checked={dir === 'LR'} title={t('leftToRight')} onClick={() => set({ graphDir: 'LR' })}>
+            <span aria-hidden>→</span>
+            <span className="sr-only">{t('leftToRight')}</span>
+          </button>
+          <button type="button" role="radio" aria-checked={dir === 'TB'} title={t('topToBottom')} onClick={() => set({ graphDir: 'TB' })}>
+            <span aria-hidden>↓</span>
+            <span className="sr-only">{t('topToBottom')}</span>
+          </button>
+        </div>
+      </div>
+      <div className="floor-group">
         <button
           type="button"
-          className="tool-button"
-          aria-label={t('undo')}
-          title={t('undoKey')}
-          disabled={!canUndo(scope)}
-          onClick={undoPlan}
+          className="floor-button"
+          title={t('fit')}
+          onClick={() => flow.fitView({ padding: { top: '24px', left: '24px', right: '24px', bottom: `${BAR}px` }, duration: 250 })}
         >
-          <Glyph name="undo" size={22} />
-        </button>
-        <button
-          type="button"
-          className="tool-button"
-          aria-label={t('redo')}
-          title={t('redoKey')}
-          disabled={!canRedo(scope)}
-          onClick={redoPlan}
-        >
-          <Glyph name="redo" size={22} />
+          <span className="fit-icon" aria-hidden>
+            ⤢
+          </span>
+          <span className="fit-label">{t('fit')}</span>
         </button>
       </div>
-      <div className="segmented" role="radiogroup" aria-label={t('direction')}>
-        <button type="button" role="radio" aria-checked={dir === 'LR'} title={t('leftToRight')} onClick={() => set({ graphDir: 'LR' })}>
-          <span aria-hidden>→</span>
-          <span className="sr-only">{t('leftToRight')}</span>
-        </button>
-        <button type="button" role="radio" aria-checked={dir === 'TB'} title={t('topToBottom')} onClick={() => set({ graphDir: 'TB' })}>
-          <span aria-hidden>↓</span>
-          <span className="sr-only">{t('topToBottom')}</span>
-        </button>
-      </div>
-      <button
-        type="button"
-        className="floor-button"
-        title={t('fit')}
-        onClick={() => flow.fitView({ padding: { top: '24px', left: '24px', right: '24px', bottom: `${BAR}px` }, duration: 250 })}
-      >
-        <span className="fit-icon" aria-hidden>
-          ⤢
-        </span>
-        <span className="fit-label">{t('fit')}</span>
-      </button>
     </div>
   );
 }

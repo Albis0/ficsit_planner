@@ -1,5 +1,5 @@
 import { skipKey } from '../lib/unlocks';
-import { useMemo } from 'react';
+import { type CSSProperties, type ReactNode, useMemo } from 'react';
 import { data, recipeById, sinkPerMin } from '../lib/data';
 import { fold } from '../lib/fold';
 import type { ExtractionUse } from '../lib/extraction';
@@ -39,18 +39,10 @@ export function SinkPoints({ list }: { list: { item: string; rate: number }[] })
   return points > 0 ? <span className="readout-sub sink-points">{t('sinkPerMin', { n: num(points) })}</span> : null;
 }
 
-export function Summary({ result, extraction }: { result: SolveResult; extraction: ExtractionUse[] }) {
-  const { t, num, name } = useT();
-  const inventory = useStore((s) => s.inventory);
-  const closed = useStore((s) => s.summaryClosed);
-  const set = useStore((s) => s.set);
-  const fixed = usePlan().fixed;
-  // A hand-built floor works out what it takes from its own cards: there are no pins to set on it.
-  const hand = 'manual' in result;
-  const pinned = !hand && Object.keys(fixed).length > 0;
-  // With a card per destination on the floor, the totals count those cards' machines.
+/** The factory's headline numbers, shared by the totals strip and (on a Manual floor) the panel's free column. */
+function useTotals(result: SolveResult, extraction: ExtractionUse[]) {
   const tier = useTier();
-  // A hand-built floor's nodes are already the machines on the floor.
+  // With a card per destination on the floor, the totals count those cards' machines.
   const each = useStore((s) => s.settings.splitLines) === 'each';
   // biome-ignore lint/correctness/useExhaustiveDependencies: skipKey() changes when the milestones bought do
   const split = useMemo(() => splitOf(result, tier, each), [each, result, tier, skipKey()]);
@@ -58,6 +50,139 @@ export function Summary({ result, extraction }: { result: SolveResult; extractio
   const { machines: machinePower, extractors: extractionPower, count: machines } = factoryPower(result, extraction, split);
   // Shards in machines and in overclocked miners and pumps.
   const shards = result.shards + (split?.shards ?? 0) + extraction.reduce((s, u) => s + u.shards, 0);
+  return { machinePower, extractionPower, machines, extractors, shards, sloops: result.sloops };
+}
+
+/** Power, then the counts as short lines in one tile (Machines, Extractors, and shards or somersloops when used). */
+export function TotalTiles({ result, extraction }: { result: SolveResult; extraction: ExtractionUse[] }) {
+  const { t, num } = useT();
+  const inventory = useStore((s) => s.inventory);
+  const x = useTotals(result, extraction);
+  return (
+    <>
+      <div className="readout power">
+        <span className="readout-label">{t('power')}</span>
+        <span className="readout-value">
+          {num(x.machinePower + x.extractionPower)} <small>MW</small>
+        </span>
+        <span className="readout-sub">{t('powerSplit', { machines: num(x.machinePower), extractors: num(x.extractionPower) })}</span>
+      </div>
+      <div className="readout counts">
+        <span className="count-line">
+          <span className="count-label">{t('machines')}</span>
+          <b>{x.machines}</b>
+        </span>
+        <button type="button" className="count-line link" onClick={() => showInPanel('resources', '.panel-body.resources .extraction')}>
+          <span className="count-label">{t('extractors')}</span>
+          <b>{x.extractors}</b>
+        </button>
+        {x.shards > 0 && (
+          <span className="count-line">
+            <span className="count-label">{t('shards')}</span>
+            <b className={`shard ${x.shards > inventory.shards ? 'over' : ''}`}>
+              {x.shards}
+              <small> / {inventory.shards}</small>
+            </b>
+          </span>
+        )}
+        {x.sloops > 0 && (
+          <span className="count-line">
+            <span className="count-label">{t('sloops')}</span>
+            <b className={`sloop ${x.sloops > inventory.sloops ? 'over' : ''}`}>
+              {x.sloops}
+              <small> / {inventory.sloops}</small>
+            </b>
+          </span>
+        )}
+      </div>
+    </>
+  );
+}
+
+/** Up to five items show picture, name and amount; more show picture and amount, six to a line, the name on hover.
+    Six, not seven: at seven a typed amount like 779.35 no longer fits its cell. */
+function FlowRow({
+  label,
+  list,
+  edit,
+  extra,
+}: {
+  label: string;
+  list: { item: string; rate: number }[];
+  edit?: (item: string, full: boolean) => ReactNode;
+  extra?: ReactNode;
+}) {
+  const { t, name, num } = useT();
+  const full = list.length <= 5;
+  const cols = full ? list.length : Math.min(list.length, 6);
+  return (
+    <div className="flow-row">
+      <span className="flow-label">
+        {label}
+        {!full && <small>{t('perMinute')}</small>}
+        {extra}
+      </span>
+      <div className="raw-inputs" data-mode={full ? 'full' : 'compact'} style={{ '--cols': cols } as CSSProperties}>
+        {list.map((r, i) => (
+          <span key={r.item} className={`raw-cell${i % cols === 0 ? ' row-start' : ''}`} title={name(data.items[r.item])}>
+            <Icon id={r.item} size={34} />
+            <span className="raw-text">
+              {full && <span className="raw-name">{name(data.items[r.item])}</span>}
+              {edit ? (
+                edit(r.item, full)
+              ) : (
+                <span className="raw-amount">
+                  <b>{num(r.rate)}</b>
+                  {full && ` ${t('perMin')}`}
+                </span>
+              )}
+            </span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function Summary({ result, extraction }: { result: SolveResult; extraction: ExtractionUse[] }) {
+  const { t, num, name } = useT();
+  const closed = useStore((s) => s.summaryClosed);
+  const set = useStore((s) => s.set);
+  const fixed = usePlan().fixed;
+  const setFixed = useStore((s) => s.setFixed);
+  const updatePlan = useStore((s) => s.updatePlan);
+  // A hand-built floor works out what it takes from its own cards: there are no pins to set on it.
+  const hand = 'manual' in result;
+  const pinned = !hand && Object.keys(fixed).length > 0;
+  const x = useTotals(result, extraction);
+  const rows = result.raw.length > 0 || result.surplus.length > 0;
+
+  // A raw input is a number in a small screen: typing a new one pins it, and the factory is built around that amount.
+  const rawField = (item: string, full: boolean) => {
+    const it = data.items[item];
+    const r = result.raw.find((x) => x.item === item);
+    const isPinned = fixed[item] !== undefined;
+    return (
+      <span className={`raw-amount edit${isPinned ? ' pinned' : ''}`} title={`${name(it)}: ${t('pinHint')}`}>
+        <RateInput
+          value={Math.round((fixed[item] ?? r?.rate ?? 0) * 100) / 100}
+          label={`${t('rawInput')}: ${name(it)}`}
+          onChange={(v) => v > 0 && setFixed(item, v)}
+        />
+        {full && t('perMin')}
+        {isPinned && (
+          <button
+            type="button"
+            className="icon-button unpin"
+            aria-label={`${t('unpin')}: ${name(it)}`}
+            onClick={() => setFixed(item, undefined)}
+          >
+            ×
+          </button>
+        )}
+      </span>
+    );
+  };
 
   return (
     <div className={`summary ${closed ? 'closed' : ''}`}>
@@ -70,13 +195,13 @@ export function Summary({ result, extraction }: { result: SolveResult; extractio
           onClick={(e) => fold(e.currentTarget.closest<HTMLElement>('.summary'), ['height'], () => set({ summaryClosed: false }))}
         >
           <span>
-            {t('power')} <b className="power">{num(machinePower + extractionPower)}</b> MW
+            {t('power')} <b className="power">{num(x.machinePower + x.extractionPower)}</b> MW
           </span>
           <span>
-            {t('machines')} <b>{machines}</b>
+            {t('machines')} <b>{x.machines}</b>
           </span>
           <span>
-            {t('extractors')} <b>{extractors}</b>
+            {t('extractors')} <b>{x.extractors}</b>
           </span>
           <span className="summary-line-more">
             {t('showTotals')}
@@ -87,49 +212,32 @@ export function Summary({ result, extraction }: { result: SolveResult; extractio
       {!closed && (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling area has to be reachable by keyboard
         <div className="readouts" tabIndex={0}>
-          <div className="readout power">
-            <span className="readout-label">{t('power')}</span>
-            <span className="readout-value">
-              {num(machinePower + extractionPower)} <small>MW</small>
-            </span>
-            <span className="readout-sub">{t('powerSplit', { machines: num(machinePower), extractors: num(extractionPower) })}</span>
-          </div>
-          <div className="readout">
-            <span className="readout-label">{t('machines')}</span>
-            <span className="readout-value">{machines}</span>
-          </div>
-          <button type="button" className="readout link" onClick={() => showInPanel('resources', '.panel-body.resources .extraction')}>
-            <span className="readout-label">{t('extractors')}</span>
-            <span className="readout-value">{extractors}</span>
-          </button>
-          {shards > 0 && (
-            <div className="readout">
-              <span className="readout-label">{t('shards')}</span>
-              <span className={`readout-value shard ${shards > inventory.shards ? 'over' : ''}`}>
-                {shards}
-                <small> / {inventory.shards}</small>
-              </span>
-            </div>
-          )}
-          {result.sloops > 0 && (
-            <div className="readout">
-              <span className="readout-label">{t('sloops')}</span>
-              <span className={`readout-value sloop ${result.sloops > inventory.sloops ? 'over' : ''}`}>
-                {result.sloops}
-                <small> / {inventory.sloops}</small>
-              </span>
-            </div>
-          )}
-          {/* Many raw inputs take a line of their own under the other readouts, never one tall column. */}
-          <div className="readout wide" data-many={result.raw.length > 4 || undefined}>
-            <span className="readout-label">{t('rawInput')}</span>
-            {hand ? <RateChips list={result.raw} /> : <RawInputs raw={result.raw} targets={result.targets} />}
-          </div>
-          {result.surplus.length > 0 && (
-            <div className="readout fill">
-              <span className="readout-label">{t('surplus')}</span>
-              <RateChips list={result.surplus} muted named />
-              <SinkPoints list={result.surplus} />
+          <TotalTiles result={result} extraction={extraction} />
+          {/* Raw input and Surplus are rows of one tile, each with its label on the left. */}
+          {rows && (
+            <div className="readout wide">
+              {/* On a Manual floor the raw resources are what its own miners and pumps bring in: read, not typed. */}
+              {result.raw.length > 0 && (
+                <FlowRow label={hand ? t('mined') : t('rawInput')} list={result.raw} edit={hand ? undefined : rawField} />
+              )}
+              {result.surplus.length > 0 && (
+                <FlowRow label={t('surplus')} list={result.surplus} extra={<SinkPoints list={result.surplus} />} />
+              )}
+              {pinned && (
+                <span className="raw-pin-actions">
+                  <button
+                    type="button"
+                    className="text-button"
+                    title={t('makeDefaultHint')}
+                    onClick={() => updatePlan(keepScaled(result.targets))}
+                  >
+                    {t('makeDefault')}
+                  </button>
+                  <button type="button" className="text-button" onClick={() => updatePlan({ fixed: {}, have: undefined })}>
+                    {t('unpinAll')}
+                  </button>
+                </span>
+              )}
             </div>
           )}
         </div>
@@ -171,56 +279,6 @@ export function Summary({ result, extraction }: { result: SolveResult; extractio
         </div>
       )}
     </div>
-  );
-}
-
-/**
- * Raw inputs you can retype or step right here, not only on the graph. Changing one pins it: the
- * factory is built around that amount and the targets scale to fit.
- */
-function RawInputs({ raw, targets }: { raw: SolveResult['raw']; targets: SolveResult['targets'] }) {
-  const { t, name } = useT();
-  const fixed = usePlan().fixed;
-  const setFixed = useStore((s) => s.setFixed);
-  const updatePlan = useStore((s) => s.updatePlan);
-  return (
-    <span className="raw-inputs">
-      {raw.map((r) => {
-        const it = data.items[r.item];
-        const pinned = fixed[r.item] !== undefined;
-        return (
-          <span key={r.item} className={`raw-chip ${pinned ? 'pinned' : ''}`} title={`${name(it)}: ${t('pinHint')}`}>
-            <Icon id={r.item} size={32} />
-            <RateInput
-              value={Math.round((fixed[r.item] ?? r.rate) * 100) / 100}
-              label={`${t('rawInput')}: ${name(it)}`}
-              onChange={(v) => v > 0 && setFixed(r.item, v)}
-              step
-            />
-            {pinned && (
-              <button
-                type="button"
-                className="icon-button unpin"
-                aria-label={`${t('unpin')}: ${name(it)}`}
-                onClick={() => setFixed(r.item, undefined)}
-              >
-                ×
-              </button>
-            )}
-          </span>
-        );
-      })}
-      {Object.keys(fixed).length > 0 && (
-        <span className="raw-pin-actions">
-          <button type="button" className="text-button" title={t('makeDefaultHint')} onClick={() => updatePlan(keepScaled(targets))}>
-            {t('makeDefault')}
-          </button>
-          <button type="button" className="text-button" onClick={() => updatePlan({ fixed: {}, have: undefined })}>
-            {t('unpinAll')}
-          </button>
-        </span>
-      )}
-    </span>
   );
 }
 

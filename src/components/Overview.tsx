@@ -67,7 +67,6 @@ function UnlockedRecipes() {
       enabled={enabled}
       onToggle={(id) => setUnlocked([id], !enabled.includes(id))}
       onSet={setUnlocked}
-      optionalOnly
       extra={
         <button type="button" className="text-button" disabled={!behind} onClick={applyUnlocked}>
           {t('ovApplyUnlocked')}
@@ -121,13 +120,15 @@ function Factories() {
             </span>
             {grid && totals.own > 0.5 && <span className="readout-sub">{t('ovMadeOwn', { own: num(totals.own) })}</span>}
           </div>
-          <div className="readout">
-            <span className="readout-label">{t('machines')}</span>
-            <span className="readout-value">{totals.machines}</span>
-          </div>
-          <div className="readout">
-            <span className="readout-label">{t('extractors')}</span>
-            <span className="readout-value">{totals.extractors}</span>
+          <div className="readout counts">
+            <span className="count-line">
+              <span className="count-label">{t('machines')}</span>
+              <b>{totals.machines}</b>
+            </span>
+            <span className="count-line">
+              <span className="count-label">{t('extractors')}</span>
+              <b>{totals.extractors}</b>
+            </span>
           </div>
           {o.sink > 0 && (
             <div className="readout sink">

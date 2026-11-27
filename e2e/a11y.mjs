@@ -94,7 +94,18 @@ for (const size of sizes) {
   });
   await step('new factory menu', async () => {
     await open(saved({ mode: 'factory', plans: [plan()], active: 'f1' }));
-    await page.click(size === 'phone' ? '.plan-current' : '.plan-add');
+    await page.click('.tab-add');
+    await page.waitForTimeout(400);
+  });
+  await step('new factory screen', async () => {
+    await open(saved({ mode: 'factory', plans: [plan()], active: 'f1' }));
+    await page.click('.tab-add');
+    await page.locator('.tab-add-row.new').first().click();
+    await page.waitForTimeout(400);
+  });
+  await step('tab menu', async () => {
+    await open(saved({ mode: 'factory', plans: [plan()], active: 'f1' }));
+    await page.click('.tab-plate.on', { button: 'right' });
     await page.waitForTimeout(400);
   });
   await step('factory list', () => open(saved({ mode: 'factory', plans: [plan()], active: 'f1', view: 'table' })));
@@ -139,7 +150,9 @@ for (const size of sizes) {
   });
   // On a phone the dialog opens on the list of sections; one section too, with its way back.
   await step('settings section', async () => {
-    await open(saved({ mode: 'factory', plans: [plan()], active: 'f1', seenUpdates: '0.14.7' }));
+    // The news of this version seen, so a phone opens on the list of sections.
+    const { version } = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+    await open(saved({ mode: 'factory', plans: [plan()], active: 'f1', seenUpdates: version }));
     if (phone) {
       await page.click('.menu-button');
       await page.click('.sheet-links button >> nth=0');

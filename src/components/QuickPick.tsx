@@ -114,7 +114,10 @@ export function QuickPick() {
             }}
           >
             <Glyph name="floor" size={20} />
-            {t('buildByHand')}
+            <span className="build-by-hand-text">
+              {t('buildByHand')}
+              <small>{t('newManualPlanNote')}</small>
+            </span>
           </button>
         </div>
         <input
@@ -147,10 +150,14 @@ export function QuickPick() {
           )
         ) : (
           <>
-            <h3 className="section-title">{t('projectParts')}</h3>
-            {grid(projectParts, 5)}
-            <h3 className="section-title">{t('commonParts')}</h3>
-            {grid(common, 30)}
+            <div className="quick-case">
+              <h3 className="section-title">{t('projectParts')}</h3>
+              {grid(projectParts, 5)}
+            </div>
+            <div className="quick-case">
+              <h3 className="section-title">{t('commonParts')}</h3>
+              {grid(common, 30)}
+            </div>
           </>
         )}
       </div>

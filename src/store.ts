@@ -65,6 +65,8 @@ export interface Plan {
   weights?: Record<string, number>;
   /** The Products panel is on "I have": the pinned inputs are what is on hand and the products show the most they allow. */
   have?: true;
+  /** The picture on its tab, picked by the player: an icon id, "pattern:<name>" or "own:<id>"; unset shows what it makes. */
+  icon?: string;
 }
 
 /** A carrier chosen for one input or output, and how far it goes one way, in metres. */
@@ -318,6 +320,8 @@ interface State {
   overview?: boolean;
   /** Factory tab being renamed. Not persisted. */
   renaming?: string;
+  /** Tabs taken off the top bar (factories, plants, 'codex', 'map'); they stay in the + menu. */
+  shut?: string[];
   /** Height of the panel above the factory floor, set by dragging its edge; unset uses the layout default. */
   deckHeight?: number;
   /** Width of the panel beside the floor when it sits on the left or right. */
@@ -360,6 +364,7 @@ interface State {
         | 'overviewTab'
         | 'pane'
         | 'renaming'
+        | 'shut'
         | 'deckHeight'
         | 'sideWidth'
         | 'deckClosed'
@@ -385,7 +390,7 @@ interface State {
   setFixed: (item: string, rate: number | undefined) => void;
   updatePlan: (patch: Partial<Plan> | ((p: Plan) => Partial<Plan>)) => void;
   /** A new tab: worked out from its targets, or (manual) an empty floor to build on by hand. */
-  addPlan: (name: string, manual?: boolean) => void;
+  addPlan: (name: string, manual?: boolean, icon?: string) => void;
   /** A new factory tab built by hand from a game save factory's floor, linked to that factory. */
   /** Links a factory tab to a factory in the game save, or unlinks it; a save factory is linked to one tab at most. */
   /**
@@ -400,6 +405,8 @@ interface State {
   duplicatePlan: (id: string) => void;
   removePlan: (id: string) => void;
   renamePlan: (id: string, name: string) => void;
+  /** Sets the picture on a factory's tab; undefined goes back to what it makes. */
+  setPlanIcon: (id: string, icon: string | undefined) => void;
   /** Parks the open world and opens a new one: blank, or as the New world window asked. */
   addWorld: (start?: { name?: string; tier?: number; game?: GameRules; randomNodes?: boolean }) => void;
   /** Parks the open world and opens another. */
@@ -588,6 +595,7 @@ export const persisted = (s: State): Persisted => ({
   deckClosed: s.deckClosed,
   summaryClosed: s.summaryClosed,
   graphDir: s.graphDir,
+  shut: s.shut,
 });
 
 export const useStore = create<State>()(
@@ -787,10 +795,11 @@ export const useStore = create<State>()(
             typeof patch === 'function' ? patch : () => patch,
             typeof patch === 'function' ? undefined : `plan:${Object.keys(patch).join()}`,
           ),
-        addPlan: (name, manual) => {
+        addPlan: (name, manual, icon) => {
           const p: Plan = {
             ...newPlan(name, get().unlocked, get().standardOff),
             ...(manual ? { floor: 'manual', model: emptyModel() } : {}),
+            ...(icon ? { icon } : {}),
           };
           set({ plans: [...get().plans, p], active: p.id, inspect: undefined });
         },
@@ -874,6 +883,14 @@ export const useStore = create<State>()(
           set({ plans: dropSource(plans, id), active, power, inspect: undefined });
         },
         renamePlan: (id, name) => set({ plans: get().plans.map((p) => (p.id === id ? { ...p, name } : p)) }),
+        setPlanIcon: (id, icon) =>
+          set({
+            plans: get().plans.map((p) => {
+              if (p.id !== id) return p;
+              const { icon: _, ...rest } = p;
+              return icon ? { ...rest, icon } : rest;
+            }),
+          }),
         addWorld: (start = {}) => {
           const s = get();
           if (s.worlds.length + 1 >= MAX_WORLDS) return;
@@ -1099,6 +1116,7 @@ type Persisted = Partial<
     | 'deckClosed'
     | 'summaryClosed'
     | 'graphDir'
+    | 'shut'
   >
 > & {
   /** Before version 3: the one power grid, now the first power plant tab. */
@@ -1241,6 +1259,7 @@ export function mergeState<S extends State>(persisted: unknown, current: S): S {
     deckClosed: p.deckClosed === true,
     summaryClosed: p.summaryClosed === true,
     graphDir: p.graphDir === 'LR' || p.graphDir === 'TB' ? p.graphDir : undefined,
+    shut: Array.isArray(p.shut) ? p.shut.filter((x): x is string => typeof x === 'string').slice(0, 500) : undefined,
   };
 }
 

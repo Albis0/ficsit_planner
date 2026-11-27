@@ -415,9 +415,18 @@ async function run(size) {
         await page.waitForTimeout(300);
         await check('phone menu');
       } else {
-        await page.click('.tab-menu-button');
+        await page.click('.tab-plate.on', { button: 'right' });
         await page.waitForTimeout(300);
         await check('tab menu');
+        await page.keyboard.press('Escape');
+        await page.click('.tab-add');
+        await page.waitForTimeout(300);
+        await check('+ menu');
+        await page.keyboard.press('Escape');
+        await page.click('.tab-add');
+        await page.locator('.tab-add-row.new').first().click();
+        await page.waitForTimeout(400);
+        await check('new factory screen');
         await page.keyboard.press('Escape');
         await page.click('.tier-button');
         await page.waitForTimeout(300);

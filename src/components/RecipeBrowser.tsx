@@ -3,31 +3,26 @@ import { type ReactNode, useLayoutEffect, useMemo, useRef, useState } from 'reac
 import { data, recipeLock, recipeTier, recipeUnlocked, type Recipe, type RecipeKind, type Stack } from '../lib/data';
 import { useT } from '../lib/i18n';
 import { recipeLabel, searchKey } from '../lib/text';
-import { MAX_TIER, useStore, useTier } from '../store';
+import { useStore, useTier } from '../store';
 import { Glyph } from './Glyph';
 import { Icon } from './Icon';
 import { Slot } from './Slot';
 
 type Filter = 'all' | RecipeKind;
 
-const tiers = Array.from({ length: MAX_TIER + 1 }, (_, i) => i);
-
 interface Props {
   /** The recipes that are on, in the list being edited. */
   enabled: string[];
   onToggle: (id: string) => void;
   onSet: (ids: string[], on: boolean) => void;
-  /** The All page's list: the tier is set in the top bar. */
-  optionalOnly?: boolean;
   /** More buttons at the end of the row under the kinds. */
   extra?: ReactNode;
 }
 
 /** Recipes grouped by what they make, each with a tick: the list a factory uses, or the one every new factory starts with. */
-export function RecipeBrowser({ enabled, onToggle: toggle, onSet: setRecipes, optionalOnly, extra }: Props) {
+export function RecipeBrowser({ enabled, onToggle: toggle, onSet: setRecipes, extra }: Props) {
   const { t, name, num } = useT();
   const tier = useTier();
-  const set = useStore((s) => s.set);
   const [filter, setFilter] = useState<Filter>('alternate');
   const [q, setQ] = useState('');
   const [asked, setShowLocked] = useState(false);
@@ -108,18 +103,20 @@ export function RecipeBrowser({ enabled, onToggle: toggle, onSet: setRecipes, op
       <label
         key={r.id}
         className={`recipe-row ${on.has(r.id) ? 'on' : ''} ${locked ? 'locked' : ''}`}
+        data-kind={r.kind}
         title={lock ? lockWords(lock, t) : undefined}
       >
         <input type="checkbox" checked={on.has(r.id)} disabled={locked} onChange={() => toggle(r.id)} />
         <span className="recipe-main">
           <span className="recipe-name">
             {recipeLabel(name(r), r.kind)}
-            {r.kind !== 'standard' && (
-              <span className={`kind ${r.kind}`} title={t(r.kind)}>
-                <span className="when-wide">{t(r.kind)}</span>
-                <span className="when-narrow">{r.kind === 'alternate' ? t('altShort') : t('converterShort')}</span>
+            {/* The card's head says its kind, and when it is on it lights in that kind's colour. */}
+            <span className={`kind ${r.kind}`} title={t(r.kind)}>
+              <span className="when-wide">{r.kind === 'standard' ? t('kindDefault') : t(r.kind)}</span>
+              <span className="when-narrow">
+                {r.kind === 'alternate' ? t('altShort') : r.kind === 'converter' ? t('converterShort') : t('kindDefault')}
               </span>
-            )}
+            </span>
             {(r.tier !== undefined || r.kind === 'alternate') && (
               <span className="recipe-tier" title={locked ? t('aboveTier') : undefined}>
                 T{recipeTier(r)}
@@ -161,28 +158,6 @@ export function RecipeBrowser({ enabled, onToggle: toggle, onSet: setRecipes, op
             onChange={(e) => setQ(e.target.value)}
           />
         </label>
-        {!optionalOnly && (
-          <div className="tier-picker">
-            <span className="control-label" title={t('unlockedTier')}>
-              <span className="when-wide">{t('unlockedTier')}</span>
-              <span className="when-narrow">{t('tierShort')}</span>
-            </span>
-            <div className="tier-steps" role="radiogroup" aria-label={t('unlockedTier')}>
-              {tiers.map((step) => (
-                <button
-                  key={step}
-                  type="button"
-                  role="radio"
-                  aria-checked={tier === step}
-                  className={step <= tier ? 'reached' : undefined}
-                  onClick={() => set({ tier: step })}
-                >
-                  {step}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
         <div className="segmented" role="radiogroup" aria-label={t('recipes')}>
           {kinds.map((f) => (
             <button key={f} type="button" role="radio" aria-checked={filter === f} onClick={() => setFilter(f)}>

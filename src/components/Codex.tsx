@@ -1,22 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
-import {
-  CATEGORIES,
-  type Category,
-  type CodexIndex,
-  GUIDE_ICON,
-  GUIDES,
-  type Page,
-  pageKey,
-  parsePage,
-  search,
-  useCodex,
-} from '../lib/codex';
+import { useEffect, useState } from 'react';
+import { type Category, type CodexIndex, type Page, parsePage, useCodex } from '../lib/codex';
 import { useT } from '../lib/i18n';
 import { useStore } from '../store';
 import { GuidePage } from './CodexGuides';
 import { Glyph } from './Glyph';
 import { Icon } from './Icon';
-import { CATALOGS, CATEGORY_ICON, categoryOf, countOf, Home, CategoryPage, remember } from './codex/browse';
+import { CATALOGS, CATEGORY_ICON, categoryOf, CodexHits, countOf, Home, CategoryPage, remember } from './codex/browse';
 import { ItemPage } from './codex/ItemPage';
 import { BuildingPage } from './codex/BuildingPage';
 import { CreaturePage, VehiclePage } from './codex/OtherPages';
@@ -30,22 +19,6 @@ export function CodexNav() {
   const index = useCodex();
   const page = parsePage(useStore((s) => s.codexPage));
   const [query, setQuery] = useState('');
-  const guides = useMemo(
-    () => GUIDES.map((id) => ({ page: { kind: 'guide', id } as Page, name: t(`guide_${id}`), icon: GUIDE_ICON[id] })),
-    [t],
-  );
-  const hits = useMemo(() => (index ? search(index, query, guides) : []), [index, query, guides]);
-  // Under a heading for each kind of page.
-  const groups = useMemo(() => {
-    const rank = (c: Category | 'other') => (c === 'other' ? CATEGORIES.length : CATEGORIES.indexOf(c));
-    const by = new Map<Category | 'other', typeof hits>();
-    for (const e of hits) {
-      const cat = categoryOf(e.page, index) ?? 'other';
-      by.set(cat, [...(by.get(cat) ?? []), e]);
-    }
-    // Parts and resources first, in the same order as the index; what the search ranked stays in order inside each.
-    return [...by].sort(([a], [b]) => rank(a) - rank(b));
-  }, [hits, index]);
   const current = categoryOf(page, index);
 
   return (
@@ -65,29 +38,7 @@ export function CodexNav() {
         />
       </div>
       {query.trim() ? (
-        <ul className="codex-hits">
-          {groups.map(([cat, list]) => (
-            <li key={cat} className="codex-hits-group">
-              <h3 className="codex-hits-head">{cat === 'other' ? t('codex') : t(`cat_${cat}`)}</h3>
-              <ul>
-                {list.map((e) => (
-                  <li key={pageKey(e.page)}>
-                    <CodexLink page={e.page} className="codex-hit">
-                      {e.icon ? <Icon id={e.icon} size={32} /> : <span className="codex-hit-blank" />}
-                      <span className="codex-hit-name">{e.name}</span>
-                      <span className="codex-hit-kind">
-                        {e.page.kind === 'schematic' && index?.schematic.get(e.page.id)?.type === 'shop'
-                          ? t('pageKind_shop')
-                          : t(`pageKind_${e.page.kind}` as 'pageKind_item')}
-                      </span>
-                    </CodexLink>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-          {index && hits.length === 0 && <li className="hint codex-none">{t('codexNoHits')}</li>}
-        </ul>
+        <CodexHits index={index} query={query} />
       ) : (
         <div className="codex-catalogs">
           {CATALOGS.map(([group, cats]) => (

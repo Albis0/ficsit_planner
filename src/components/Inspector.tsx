@@ -90,25 +90,36 @@ export function Inspector({ result }: { result: SolveResult }) {
         </button>
       </header>
 
-      <div className="inspector-row">
-        <span className="inspector-label">{t('machines')}</span>
-        <div className="stepper">
-          <button type="button" aria-label={t('fewerMachines')} disabled={use.built <= fewest} onClick={() => setMachines(use.built - 1)}>
-            −
-          </button>
-          <b>{use.built}</b>
-          <button type="button" aria-label={t('moreMachines')} disabled={use.built >= most} onClick={() => setMachines(use.built + 1)}>
-            +
-          </button>
-          <span className="slot-label">{t('clockSnapHint')}</span>
+      {/* Machines and Clock speed in one block: the two numbers side by side, one slider and one note under them. */}
+      <div className="inspector-row inspector-both">
+        <div className="inspector-cell">
+          <span className="inspector-label">{t('machines')}</span>
+          <div className="stepper">
+            <button type="button" aria-label={t('fewerMachines')} disabled={use.built <= fewest} onClick={() => setMachines(use.built - 1)}>
+              −
+            </button>
+            <b>{use.built}</b>
+            <button type="button" aria-label={t('moreMachines')} disabled={use.built >= most} onClick={() => setMachines(use.built + 1)}>
+              +
+            </button>
+          </div>
         </div>
-      </div>
-
-      <div className="inspector-row">
-        <label className="inspector-label" htmlFor="clock">
-          {t('clockSpeed')}
-        </label>
-        <div className="clock-control">
+        <div className="inspector-cell">
+          <label className="inspector-label" htmlFor="clock">
+            {t('clockSpeed')}
+          </label>
+          <div className="clock-control">
+            <RateInput
+              value={Math.round(clock * 10000) / 100}
+              label={t('clockSpeed')}
+              deferred
+              disabled={locked}
+              onChange={(n) => setClock(Math.min(MAX_CLOCK, n / 100))}
+            />
+            <span className="unit">%</span>
+          </div>
+        </div>
+        <div className="clock-control inspector-wide">
           <input
             id="clock"
             type="range"
@@ -122,17 +133,12 @@ export function Inspector({ result }: { result: SolveResult }) {
             onKeyUp={() => setClock(clock)}
             style={{ ['--fill' as string]: `${((clock * 100 - 1) / (MAX_CLOCK * 100 - 1)) * 100}%` }}
           />
-          <RateInput
-            value={Math.round(clock * 10000) / 100}
-            label={t('clockSpeed')}
-            deferred
-            disabled={locked}
-            onChange={(n) => setClock(Math.min(MAX_CLOCK, n / 100))}
-          />
-          <span className="unit">%</span>
         </div>
-        {locked && <span className="slot-label">{t('clocksFull')}</span>}
-        <div className="shard-slots" role="img" aria-label={`${t('shards')}: ${shards}`}>
+        <p className="inspector-wide inspector-notes">
+          {t('clockSnapHint')}
+          {locked && <span className="inspector-locked">{t('clocksFull')}</span>}
+        </p>
+        <div className="inspector-wide shard-slots" role="img" aria-label={`${t('shards')}: ${shards}`}>
           {[0, 1, 2].map((i) => (
             <span key={i} className={`shard-slot ${i < shards ? 'filled' : ''}`} />
           ))}

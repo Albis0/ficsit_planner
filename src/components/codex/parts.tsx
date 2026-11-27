@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react';
+import { type CSSProperties, Fragment, type ReactNode, useState } from 'react';
 import { type CodexIndex, nameOf, type Phase, pageOf, type Schematic } from '../../lib/codex';
 import { type Cost, data, type Recipe, recipeTier } from '../../lib/data';
 import { useT } from '../../lib/i18n';
@@ -198,6 +198,9 @@ export function RecipeCard({ recipe, index, build }: { recipe: Recipe; index: Co
   const fluid = (item: string) => data.items[item]?.form !== 'solid';
   const perMin = (list: Recipe['inputs']) =>
     list.map((x) => ({ item: x.item, amount: x.rate, unit: fluid(x.item) ? t('m3PerMin') : t('perMin') }));
+  // One grid row per item on the longer side; the shorter side sits in the middle of it.
+  const rows = Math.max(recipe.inputs.length, recipe.outputs.length, 1);
+  const start = (n: number) => 1 + Math.floor((rows - n) / 2);
   return (
     <div className={`codex-recipe ${recipe.kind}`}>
       <div className="codex-recipe-head">
@@ -216,30 +219,40 @@ export function RecipeCard({ recipe, index, build }: { recipe: Recipe; index: Co
           </button>
         )}
       </div>
-      <div className="codex-recipe-flow">
-        <div className="codex-amounts">
-          {perMin(recipe.inputs).map((x) => (
-            <Amount key={x.item} {...x} index={index} />
-          ))}
-        </div>
-        <span className="codex-arrow" aria-hidden>
-          →
-        </span>
-        <div className="codex-amounts">
-          {perMin(recipe.outputs).map((x) => (
-            <Amount key={x.item} {...x} index={index} />
-          ))}
-        </div>
+      {/* Drawn as the line runs: what goes in on the left, the machine in the middle, what comes out on the right. */}
+      <div className="codex-recipe-flow codex-diagram" style={{ '--rows': rows } as CSSProperties}>
+        {perMin(recipe.inputs).map((x, i) => (
+          <Fragment key={x.item}>
+            <span className="codex-diagram-in" style={{ gridRow: start(recipe.inputs.length) + i }}>
+              <Amount {...x} index={index} />
+            </span>
+            <span className="codex-belt in" aria-hidden style={{ gridRow: start(recipe.inputs.length) + i }} />
+          </Fragment>
+        ))}
+        <CodexLink
+          page={{ kind: 'building', id: recipe.machine }}
+          className="codex-diagram-machine"
+          title={nameOf(recipe.machine, index.data)}
+        >
+          <span className="slot">
+            <Icon id={recipe.machine} size={48} />
+          </span>
+          <span className="codex-diagram-name">{nameOf(recipe.machine, index.data)}</span>
+          <span className="codex-diagram-figures">
+            {t('secondsN', { n: num(recipe.duration) })} ·{' '}
+            {recipe.powerRange ? `${num(recipe.powerRange[0])}–${num(recipe.powerRange[1])}` : num(recipe.power)} {t('mw')}
+          </span>
+        </CodexLink>
+        {perMin(recipe.outputs).map((x, i) => (
+          <Fragment key={x.item}>
+            <span className="codex-belt out" aria-hidden style={{ gridRow: start(recipe.outputs.length) + i }} />
+            <span className="codex-diagram-out" style={{ gridRow: start(recipe.outputs.length) + i }}>
+              <Amount {...x} index={index} />
+            </span>
+          </Fragment>
+        ))}
       </div>
       <div className="codex-recipe-foot">
-        <CodexLink page={{ kind: 'building', id: recipe.machine }} className="codex-machine">
-          <Icon id={recipe.machine} size={24} />
-          {nameOf(recipe.machine, index.data)}
-        </CodexLink>
-        <span>{t('secondsN', { n: num(recipe.duration) })}</span>
-        <span>
-          {recipe.powerRange ? `${num(recipe.powerRange[0])}–${num(recipe.powerRange[1])}` : num(recipe.power)} {t('mw')}
-        </span>
         <span>{t('tierN', { tier: recipeTier(recipe) })}</span>
         {s && s.type !== 'milestone' && s.type !== 'hub' && (
           <CodexLink page={{ kind: 'schematic', id: s.id }} className="codex-unlock">
