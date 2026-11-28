@@ -30,14 +30,16 @@ Production planner for Satisfactory that runs in the browser. Enter what you wan
 recipes, counts the machines, sets their clock speeds and draws the factory with its belts and pipes. The maths is
 done by a linear programming solver ([HiGHS](https://highs.dev), compiled to WebAssembly).
 
-It also plans power plants and their fuel, has a Codex with the game's parts, buildings, milestones, research and
-alternate recipes, and a map of every resource node. It can be installed as an app (PWA) and then works offline.
+A factory is either **Auto** (the planner works it out from your products) or **Manual** (you place every machine and
+lay every belt on a floor, and the numbers follow). It also plans power plants and their fuel, has a Codex with the
+game's parts, buildings, milestones, research and alternate recipes, and a map of every resource node. It can be
+installed as an app (PWA) and then works offline.
 
 Coded with AI. What changed lately is under **Settings › Updates** in the app, and in [CHANGELOG.md](CHANGELOG.md).
 
-![The factory graph for 10 motors per minute](docs/desktop-graph.webp)
+![The factory graph for 10 motors per minute, under the row of tabs and the totals](docs/desktop-graph.webp)
 
-![The power planner: a fuel plant sized to two factories, with crude oil refined into fuel for eight generators that feed both factories and its own refineries](docs/desktop-power.webp)
+![The power planner: a fuel plant sized to two factories, with crude oil refined into fuel for the generators that feed both factories and its own refineries](docs/desktop-power.webp)
 
 ![The Codex: the Motor's page, with every way to make it and what it goes into](docs/desktop-codex.webp)
 
@@ -51,26 +53,29 @@ Coded with AI. What changed lately is under **Settings › Updates** in the app,
 
 ## Features
 
-- <img src="public/icons/Desc_ModularFrame_C.webp" width="28" height="28" align="top" alt="Modular Frame"> **Targets and tabs.** Any number of products per factory, each at its own rate. Factories are tabs you can rename, duplicate and delete. Everything is saved in the browser.
+- <img src="public/icons/Desc_ModularFrame_C.webp" width="28" height="28" align="top" alt="Modular Frame"> **Tabs.** One row of tabs on the top bar, each with its own picture: your factories and power plants, plus the Codex, the map and All factories when open. The **+** opens any of them or a new factory, which asks for a name, Auto or Manual, and a picture (an item, a building or vehicle, a foundation pattern, or one of your own, kept on this device). Right-click a tab to rename it (F2), change its picture, duplicate, copy, close or delete it; Alt+1 to 9 picks a tab. Everything is saved in the browser.
+- <img src="public/icons/Desc_ModularFrameHeavy_C.webp" width="28" height="28" align="top" alt="Heavy Modular Frame"> **Auto factory.** Any number of products per factory, each at its own rate, and the planner picks recipes, counts machines and draws the floor. **I want | I have** turns it around: say what raw resources you have and see the most the factory can make.
+- <img src="public/icons/Build_ConstructorMk1_C.webp" width="28" height="28" align="top" alt="Constructor"> **Manual factory.** A floor you build yourself: place machines from the build menu, draw belts and pipes (or route them by hand through stops), set counts and clocks, and the totals follow. Machines that can't run say why, and what a machine makes beyond what the next one takes counts as surplus. Colour areas behind the cards, Tidy up, undo and redo, copy cards between tabs. *Build by hand* on an empty Auto factory turns it into a Manual one.
 - <img src="public/icons/Desc_IronPlate_C.webp" width="28" height="28" align="top" alt="Iron Plate"> **On-hand items.** Parts that arrive from elsewhere (another factory, a train). The planner uses them instead of making them.
 - <img src="public/icons/Build_AssemblerMk1_C.webp" width="28" height="28" align="top" alt="Assembler"> **Recipes.** Standard, alternate and converter recipes, grouped by product, each one on or off, with a search at the top. Selecting a machine lists the other recipes for what it makes, to tick from there. When something can't be made, the planner says why (the tier that unlocks it, or the recipe that's off) and offers the fix.
-- <img src="public/icons/Desc_SpaceElevatorPart_2_C.webp" width="28" height="28" align="top" alt="Versatile Framework"> **Tier.** You pick the highest tier you've unlocked. Recipes, buildings, belts and miners above it are left out and hidden from the recipe list. An alternate also waits for the tier that makes its parts.
+- <img src="public/icons/Desc_SpaceElevatorPart_2_C.webp" width="28" height="28" align="top" alt="Versatile Framework"> **Tier.** The Tier button on the top bar picks the highest tier you've unlocked. Recipes, buildings, belts and miners above it are left out and hidden from the recipe list. An alternate also waits for the tier that makes its parts.
 - <img src="public/icons/Desc_OreIron_C.webp" width="28" height="28" align="top" alt="Iron Ore"> **Resource limits and what to optimize.** A per-minute cap for each raw resource; empty means the whole map's supply. The plan spares scarce resources first, or, with **All equal**, counts every resource the same (for mods that let you build nodes anywhere), or, with **Fewest buildings**, needs as few buildings as it can, miners and pumps included, without mining more kinds of raw resource than it has to.
 - <img src="public/icons/Desc_Coal_C.webp" width="28" height="28" align="top" alt="Coal"> **Pinned inputs.** Type the amount of a raw resource you actually have into the totals strip, and the targets scale to it. If that keeps a ticked alternate out of the plan, the planner names it.
 - <img src="public/icons/Desc_CrystalShard_C.webp" width="28" height="28" align="top" alt="Power Shard"> **Machines and clocks.** Select a machine to set how many there are or their clock speed. Power uses the game's formula. Overclocked lines use as few power shards as possible.
 - <img src="public/icons/Desc_WAT1_C.webp" width="28" height="28" align="top" alt="Somersloop"> **Somersloops and shards.** Set them per machine, or enter how many you own and let the planner place them (**Auto place** or **Use all**).
 - <img src="public/icons/Build_MinerMk2_C.webp" width="28" height="28" align="top" alt="Miner Mk.2"> **Extraction.** Miner mark, node purity and extractor clock decide how many miners and pumps each resource needs, and their power. Enter the nodes you actually have (say one pure and one impure) and extractors go on the best of them first.
-- <img src="public/icons/Build_ConveyorBeltMk5_C.webp" width="28" height="28" align="top" alt="Conveyor Belt Mk.5"> **Graph and list.** The graph runs left to right or top to bottom, colours belts by tier and splits a flow over more belts when one isn't enough. A line whose belts or pipes would overflow says how to build it in groups (6 + 4 blenders, say), and a line whose output goes to more than one place is drawn as a card per place, each at its own clock (3 × 81.72% for the rods, 2 × 77.42% for the plates), so there's no splitter ratio to work out; Settings can keep it as one card. **Fit to screen** shows even the biggest factory whole. The list shows every recipe and the build cost; pointing at a line lights up where its inputs come from and where its outputs go. The totals over the floor fold away to one line.
+- <img src="public/icons/Build_ConveyorBeltMk5_C.webp" width="28" height="28" align="top" alt="Conveyor Belt Mk.5"> **Graph and list.** The graph runs left to right or top to bottom, colours belts by tier and splits a flow over more belts when one isn't enough. A line whose belts or pipes would overflow says how to build it in groups (6 + 4 blenders, say), and a line whose output goes to more than one place is drawn as a card per place, each at its own clock (3 × 81.72% for the rods, 2 × 77.42% for the plates), so there's no splitter ratio to work out; Settings can keep it as one card. **Fit to screen** shows even the biggest factory whole. The list shows every recipe and the build cost; pointing at a line lights up where its inputs come from and where its outputs go. The totals (power, machines, raw input and surplus) sit as tiles on the panel and fold away.
 - <img src="public/icons/Desc_FreightWagon_C.webp" width="28" height="28" align="top" alt="Freight Car"> **Transport.** The third view lists everything a factory takes in and sends out. Pick a belt or pipe, a train, a truck, a tractor, an explorer, a fluid truck or a drone for each, type how far it goes, and see how many vehicles, stations and platforms it takes, the round trip, the power and the fuel or batteries. Trains follow the wiki's train throughput formula; trip times rest on top speeds and are marked as estimates. The same calculator is in the Codex.
 - <img src="public/icons/Build_GeneratorNuclear_C.webp" width="28" height="28" align="top" alt="Nuclear Power Plant"> **Power planner.** Power plants are tabs too and can mix generators. Size one by the fuel you have, the MW you want or the factories it runs. The fuel chain, water, nuclear waste, augmenters and Power Storage are counted.
 - <img src="public/icons/Desc_HardDrive_C.webp" width="28" height="28" align="top" alt="Hard Drive"> **Codex.** Parts, resources, buildings, vehicles, equipment, milestones, MAM research, alternate recipes and the AWESOME Shop, with the game's descriptions, plus creatures, world finds and crash sites. Every part shows its whole production line and how each of its recipes compares; every alternate is ranked against the standard recipe. Guides cover getting started, the Space Elevator, power, oil and nuclear. **Build this factory** opens a factory for any part.
-- <img src="public/icons/Build_MinerMk3_C.webp" width="28" height="28" align="top" alt="Miner Mk.3"> **World map.** All 459 resource nodes, 118 well nodes and 31 geysers on the game's map, filtered by resource and purity. Pressing a node shows what each miner or extractor gets from it. Somersloops, Mercer Spheres, power slugs, crash sites, plants and creature spawns can be turned on too.
+- <img src="public/icons/Build_MinerMk3_C.webp" width="28" height="28" align="top" alt="Miner Mk.3"> **World map.** All 459 resource nodes, 118 well nodes and 31 geysers on the game's map, filtered by resource and purity. Pressing a node shows what each miner or extractor gets from it. Somersloops, Mercer Spheres, power slugs, crash sites, plants and creature spawns can be turned on too. With random resource nodes, the map shows them where your save put them.
 - <img src="public/icons/Desc_HardDrive_C.webp" width="28" height="28" align="top" alt="Hard Drive"> **Game save.** Import your save to take its tier, milestones, alternates, Somersloops and power shards; see what you picked up and where you mine on the map; open each factory in it read only, copy it, or link a factory tab to it so what you built gets ticked; and make a power plant tab of each power circuit. See [Game save](#game-save).
 - <img src="public/icons/Desc_FreightWagon_C.webp" width="28" height="28" align="top" alt="Freight Wagon"> **Linked factories.** A factory can take an item from another factory tab, which then makes it on top of its own products.
 - <img src="public/icons/Desc_ModularFrameLightweight_C.webp" width="28" height="28" align="top" alt="Radio Control Unit"> **Share links.** The **Share** button copies a link that contains the factory (and the power plants that run it). Opening it adds a copy as a new tab. Nothing is uploaded.
-- <img src="public/icons/Desc_CircuitBoard_C.webp" width="28" height="28" align="top" alt="Circuit Board"> **Settings.** Panel position, card and text size, spacing, belt labels, colours, interface size, decimals and animations. **Game settings** take your save's part cost, power use and Space Elevator multipliers. Save all factories and settings to a file and load them back. **Help** explains the terms on screen, **Updates** lists what changed.
+- <img src="public/icons/Desc_ModularFrameFused_C.webp" width="28" height="28" align="top" alt="Fused Modular Frame"> **Worlds.** Keep more than one game apart. Each world has its own factories, power plants, tier, unlocked recipes, inventory, game settings and save, under Settings › Worlds.
+- <img src="public/icons/Desc_CircuitBoard_C.webp" width="28" height="28" align="top" alt="Circuit Board"> **Settings.** Grouped as Look (layout, factory floor, colours, interface), Game (worlds, game settings, game save) and App (your data, help, updates): panel position, card and text size, spacing, belt labels, colours, interface size, decimals and animations. **Game settings** take your save's part cost, power use and Space Elevator multipliers. Save all factories and settings to a file and load them back. **Help** explains the terms on screen, **Updates** lists what changed. A calculator opens with **C**.
 - <img src="public/icons/Desc_CrystalOscillator_C.webp" width="28" height="28" align="top" alt="Crystal Oscillator"> **Feedback.** Bug reports and ideas from inside the app, optionally with the factory on screen.
-- <img src="public/icons/BP_ItemDescriptorPortableMiner_C.webp" width="28" height="28" align="top" alt="Portable Miner"> **Phones and offline.** Installs as an app and works offline. On phones there is one pane at a time and a bottom bar.
+- <img src="public/icons/BP_ItemDescriptorPortableMiner_C.webp" width="28" height="28" align="top" alt="Portable Miner"> **Phones and offline.** Installs as an app and works offline. On phones there is one pane at a time, a bottom bar and the same tabs, as pictures.
 
 ## Install as an app
 
@@ -127,12 +132,12 @@ bun run check      # Biome lint + format check (bun run format to fix)
 bun run build      # type check + production bundle in dist/
 bun run preview    # serve dist/ with the service worker, as it will be deployed
 bun run sweep      # every screen at five window sizes, checked for layout problems (see CONTRIBUTING)
-bun run visual     # screenshots of 28 screens compared with e2e/baseline
+bun run visual     # screenshots of the main screens compared with e2e/baseline
 bun run a11y       # axe on the main screens at two sizes; what it finds and we left is in e2e/known-a11y.json
+bun run build && node e2e/modeler.mjs   # the click-through walk of the whole app in a real browser (Auto, Manual, Power, All, Codex, phone)
 ```
 
-CI (GitHub Actions) runs check, test, test:dom and build on every push, then a sample of every screen in Chromium, WebKit
-and Firefox.
+CI (GitHub Actions) runs check, test, test:dom and build on every push, then the screen sweep and the accessibility check.
 
 The build is a static site. To serve it from a sub-folder, for example GitHub Pages at `/<repo>/`, set
 `BASE_PATH`:
@@ -231,8 +236,11 @@ the belt count low. dagre lays the graph out left to right, or top to bottom on 
 | `src/lib/install.ts`, `src/components/PwaStatus.tsx` | install button and offline status |
 | `index.html`, `vite.config.ts` | page title, search and social preview tags, PWA manifest, `robots.txt` and sitemap |
 | `public/_headers`, `public/404.html`, `wrangler.jsonc` | Cloudflare Pages headers, not-found page, project config |
-| `src/store.ts` | app state (zustand), saved to `localStorage` |
-| `src/components/` | panels, graph view, table view, inspector, power panel and floor, mode switch, settings and feedback windows, phone navigation, panel splitter |
+| `src/store.ts` | app state (zustand): factories (tabs), power plants, worlds, settings, undo; saved to `localStorage` |
+| `src/components/TabBar.tsx`, `NewTabSheet.tsx`, `WorldsSection.tsx` | the row of tabs with its + menu and right-click menu, the New factory screen, Settings › Worlds |
+| `src/components/` | panels, graph view, table view, inspector, power panel and floor, summary tiles, settings and feedback windows, phone navigation, panel splitter |
+| `src/components/modeler/`, `src/lib/model/` | the Manual floor: canvas, cards, belts, panels, and its model (edits, layout, numbers in `calc/`, undo) |
+| `src/styles/` | the CSS; `console.css` is the machine-console look and loads last |
 | `src/lib/slide.ts` | the highlight gliding between picks in tabs and segmented buttons |
 | `scripts/deploy.mjs` | checks, tests and builds, then uploads to a preview address or the live site |
 | `migrations/`, `scripts/reports.mjs` | feedback database schema, and reading the reports |
@@ -242,7 +250,7 @@ the belt count low. dagre lays the graph out left to right, or top to bottom on 
 | `src/lib/world.ts`, `src/components/WorldMap.tsx`, `src/components/MapNav.tsx` | the world map: node data, the map (Leaflet), its filter |
 | `src/lib/save/` | the game save reader (header, zlib chunks, objects) in a Web Worker, and what the planner takes from it: progress, map, factories as floors, power circuits |
 | `tests/` | solver, hand-checked production lines (`golden`), random plans (`fuzz`), extraction and your own nodes, build groups, split by destination, game multipliers, auto placement, graph layout, unlock tiers, Codex insights, saved state (with a 0.12 save that every later version must still load, `fixtures/`), feedback bans and string tests |
-| `e2e/` | the screen sweep (`sweep.mjs`, `checks.js`) and the screenshot comparison (`visual.mjs`, `baseline/`) |
+| `e2e/` | the click-through walk (`modeler.mjs`), the screen sweep (`sweep.mjs`, `checks.js`), the accessibility check (`a11y.mjs`) and the screenshot comparison (`visual.mjs`, `baseline/`) |
 | `docs/manual-test.md` | a click-through checklist for testing the app by hand before a release |
 
 Saved state is versioned. After a game data refresh, recipes and items that no longer exist are dropped from
