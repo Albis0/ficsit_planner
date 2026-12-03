@@ -24,12 +24,15 @@ export function CardMenu({
   items,
   onClose,
   fixed,
+  up,
 }: {
   at: { x: number; y: number };
   items: CardMenuItem[];
   onClose: () => void;
   /** Placed on the screen rather than in the floor, for a menu opened from a card in the flow. */
   fixed?: boolean;
+  /** The list opens above where it was asked for, so it grows from its bottom edge. */
+  up?: boolean;
 }) {
   const { t } = useT();
   const root = useRef<HTMLDivElement>(null);
@@ -63,7 +66,12 @@ export function CardMenu({
           onClose();
         }
       }}
-      style={{ left: at.x, top: at.y, ...(fixed ? { position: 'fixed', zIndex: 60 } : {}) }}
+      style={{
+        left: at.x,
+        top: at.y,
+        transformOrigin: up ? 'bottom left' : 'top left',
+        ...(fixed ? { position: 'fixed', zIndex: 60 } : {}),
+      }}
     >
       {items.map((it) => (
         <button

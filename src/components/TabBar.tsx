@@ -397,7 +397,7 @@ export function TabBar() {
               title={t('closeTab')}
               onClick={() => closeTab(tab, list)}
             >
-              ×
+              <Glyph name="close" size={14} />
             </button>
           )}
         </div>

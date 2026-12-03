@@ -36,7 +36,7 @@ export function ViewMenu({ powerMode: given }: { powerMode?: boolean }) {
       >
         {labels[now]} <span aria-hidden>▾</span>
       </button>
-      {at && createPortal(<CardMenu at={at} items={items} onClose={() => setAt(undefined)} fixed />, document.body)}
+      {at && createPortal(<CardMenu at={at} items={items} onClose={() => setAt(undefined)} fixed up />, document.body)}
     </div>
   );
 }

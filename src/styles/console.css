@@ -4260,3 +4260,91 @@ button.floor-button[aria-haspopup] {
   word-break: normal;
   font-size: clamp(14px, 4vw, 17px);
 }
+
+/* ==== layer motion (0.14.10) ==== */
+/* Text: the last line of a paragraph never stands alone, and a heading breaks into even lines. */
+.app :is(p, li, dd, blockquote, figcaption, .codex-text, .codex-desc, .menu-note, .stat-note) {
+  text-wrap: pretty;
+}
+.app :is(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+}
+
+/*
+  Menus open from the place they were asked for (the + button, the pointer, the button the list hangs under) and
+  their rows follow one after another. These are transitions, so closing or re-opening in the middle turns round
+  from wherever the menu has got to instead of jumping.
+*/
+.app .tab-add-menu {
+  transform-origin: 24px 0;
+}
+.app .tab-context,
+.app .card-menu {
+  transform-origin: top left;
+}
+.app :is(.tab-add-menu, .tab-context, .card-menu) {
+  transition:
+    opacity 120ms ease-out,
+    scale 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.app :is(.tab-add-menu, .tab-context, .card-menu) > * {
+  transition:
+    opacity 150ms ease-out,
+    translate 150ms ease-out;
+  transition-delay: calc(var(--i, 0) * 24ms);
+}
+.app :is(.tab-add-menu, .tab-context, .card-menu) > :nth-child(2) {
+  --i: 1;
+}
+.app :is(.tab-add-menu, .tab-context, .card-menu) > :nth-child(3) {
+  --i: 2;
+}
+.app :is(.tab-add-menu, .tab-context, .card-menu) > :nth-child(4) {
+  --i: 3;
+}
+.app :is(.tab-add-menu, .tab-context, .card-menu) > :nth-child(5) {
+  --i: 4;
+}
+.app :is(.tab-add-menu, .tab-context, .card-menu) > :nth-child(6) {
+  --i: 5;
+}
+.app :is(.tab-add-menu, .tab-context, .card-menu) > :nth-child(7) {
+  --i: 6;
+}
+.app :is(.tab-add-menu, .tab-context, .card-menu) > :nth-child(n + 8) {
+  --i: 7;
+}
+@starting-style {
+  .app :is(.tab-add-menu, .tab-context, .card-menu) {
+    opacity: 0;
+    scale: 0.96;
+  }
+  .app :is(.tab-add-menu, .tab-context, .card-menu) > * {
+    opacity: 0;
+    translate: 0 -5px;
+  }
+}
+.app[data-motion='reduce'] :is(.tab-add-menu, .tab-context, .card-menu) > * {
+  transition-delay: 0s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app:not([data-motion='full']) :is(.tab-add-menu, .tab-context, .card-menu) > * {
+    transition-delay: 0s !important;
+  }
+}
+
+/* A picture flying from a Codex list to the page's header, and the open tab's plate sliding to the next one. */
+html[data-hero] .codex-head-icon {
+  view-transition-name: codex-hero;
+}
+::view-transition-group(codex-hero) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.topbar .tab-plate.on {
+  view-transition-name: tab-on;
+}
+::view-transition-group(tab-on) {
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}

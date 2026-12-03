@@ -2,26 +2,23 @@
 
 /* The panel for what's picked slides in from the side it sits on: the right, or the bottom on a phone. */
 .inspector {
-  animation: inspector-in 180ms ease-out;
+  transition:
+    opacity 180ms ease-out,
+    translate 180ms ease-out;
 }
 
-@keyframes inspector-in {
-  from {
+@starting-style {
+  .inspector {
     opacity: 0;
     translate: 28px 0;
   }
 }
 
 @media (max-width: 900px) {
-  .inspector {
-    animation-name: inspector-up;
-  }
-}
-
-@keyframes inspector-up {
-  from {
-    opacity: 0;
-    translate: 0 40px;
+  @starting-style {
+    .inspector {
+      translate: 0 40px;
+    }
   }
 }
 

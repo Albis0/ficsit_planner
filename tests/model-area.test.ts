@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { compile } from '../src/lib/model/calc/compile';
-import { AREA_COLOR, hexToHsv, hsvToHex } from '../src/lib/model/color';
+import { AREA_COLOR, hexToOklch, oklchToHex } from '../src/lib/model/color';
 import { clipText, copyNodes, insideArea, pasteClip, readClip } from '../src/lib/model/ops';
 import { cleanModel } from '../src/lib/model/sanitize';
 import { emptyModel, type Model } from '../src/lib/model/types';
@@ -68,10 +68,22 @@ describe('areas on the hand-built floor', () => {
 
 describe('colours', () => {
   test('hex and the wheel turn into each other', () => {
-    for (const hex of [AREA_COLOR, '#4aa3e8', '#6cc070', '#000000', '#ffffff', '#808080']) expect(hsvToHex(hexToHsv(hex))).toBe(hex);
-    expect(hexToHsv('#ff0000')).toEqual({ h: 0, s: 1, v: 1 });
-    expect(hexToHsv('#00ff00').h).toBe(120);
-    expect(hsvToHex({ h: 240, s: 1, v: 1 })).toBe('#0000ff');
+    for (const hex of [AREA_COLOR, '#4aa3e8', '#6cc070', '#000000', '#ffffff', '#808080', '#ff0000', '#00ff00', '#0000ff', '#abc123'])
+      expect(oklchToHex(hexToOklch(hex))).toBe(hex);
+    const red = hexToOklch('#ff0000');
+    expect([red.l, red.c, red.h].map((x) => Math.round(x * 100) / 100)).toEqual([0.63, 0.26, 29.23]);
+    expect(hexToOklch('#808080').c).toBeLessThan(0.001);
+  });
+
+  test('a colour too strong for a screen keeps its lightness and hue and gives up strength', () => {
+    const wanted = { l: 0.78, c: 0.3, h: 250 };
+    const got = hexToOklch(oklchToHex(wanted));
+    expect(Math.abs(got.l - wanted.l)).toBeLessThan(0.01);
+    expect(Math.abs(got.h - wanted.h)).toBeLessThan(2);
+    expect(got.c).toBeLessThan(wanted.c);
+    // The same lightness reads as equally light at every hue.
+    const lights = [0, 60, 120, 180, 240, 300].map((h) => hexToOklch(oklchToHex({ l: 0.7, c: 0.1, h })).l);
+    expect(Math.max(...lights) - Math.min(...lights)).toBeLessThan(0.01);
   });
 });
 

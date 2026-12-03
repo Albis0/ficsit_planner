@@ -827,11 +827,11 @@ function FloorControls() {
         </div>
         <div className="segmented" role="radiogroup" aria-label={t('direction')}>
           <button type="button" role="radio" aria-checked={dir === 'LR'} title={t('leftToRight')} onClick={() => set({ graphDir: 'LR' })}>
-            <span aria-hidden>→</span>
+            <Glyph name="arrowRight" size={18} />
             <span className="sr-only">{t('leftToRight')}</span>
           </button>
           <button type="button" role="radio" aria-checked={dir === 'TB'} title={t('topToBottom')} onClick={() => set({ graphDir: 'TB' })}>
-            <span aria-hidden>↓</span>
+            <Glyph name="arrowDown" size={18} />
             <span className="sr-only">{t('topToBottom')}</span>
           </button>
         </div>

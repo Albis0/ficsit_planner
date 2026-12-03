@@ -1729,10 +1729,39 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
   await page.click('.tab-add');
   await wait(300);
   ok('the + menu offers All factories with only one tab', (await page.locator('.tab-add-row', { hasText: 'All factories' }).count()) === 1);
+  // The menu grows from the + button and its rows follow one after another; it settles fully visible.
+  const addMenu = await page.locator('.tab-add-menu').evaluate((m) => {
+    const cs = getComputedStyle(m);
+    return {
+      origin: cs.transformOrigin,
+      opacity: Number(cs.opacity),
+      steps: [...m.children].map((c) => getComputedStyle(c).getPropertyValue('--i').trim()),
+    };
+  });
+  ok(
+    'the + menu opens from the + button, rows one after another',
+    addMenu.origin.startsWith('24px') && new Set(addMenu.steps).size > 1,
+    JSON.stringify(addMenu),
+  );
+  ok('and ends fully visible', addMenu.opacity === 1);
   ok(
     'a power plant with nothing in it is not in the + menu',
     (await page.locator('.tab-add-head', { hasText: 'Power plants' }).count()) === 0,
   );
+  // Nothing stands alone on a last line of a paragraph, the tab's close is a drawn cross, the direction arrows are drawn.
+  ok(
+    'paragraphs wrap pretty and headings balanced',
+    await page.evaluate(() => {
+      const h = document.createElement('h3');
+      const p = document.createElement('p');
+      document.querySelector('.app').append(h, p);
+      const r = getComputedStyle(h).textWrap === 'balance' && getComputedStyle(p).textWrap === 'pretty';
+      h.remove();
+      p.remove();
+      return r;
+    }),
+  );
+  ok('the open tab closes with a drawn cross', (await page.locator('.tab-close', { hasText: '×' }).count()) === 0);
   await page.keyboard.press('Escape');
   await wait(200);
   ok('Escape closes the + menu', (await page.locator('.tab-add-menu').count()) === 0);
@@ -3026,8 +3055,8 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
   await page.keyboard.type('iron ingot');
   await page.keyboard.press('Enter');
   await page.waitForSelector('aside.inspector');
-  const anim = await page.$eval('aside.inspector', (a) => [getComputedStyle(a).animationName, getComputedStyle(a).animationDuration]);
-  ok('the panel slides in from the right', anim[0] === 'inspector-in' && anim[1] === '0.18s', anim.join(' '));
+  const anim = await page.$eval('aside.inspector', (a) => [getComputedStyle(a).transitionProperty, getComputedStyle(a).transitionDuration]);
+  ok('the panel slides in from the right', anim[0] === 'opacity, translate' && anim[1] === '0.18s, 0.18s', anim.join(' '));
   await ctx.close();
 }
 

@@ -1,6 +1,8 @@
 import { type ReactNode, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { loadCodex, type Page, pageKey, parsePage } from '../../lib/codex';
 import { useStore } from '../../store';
+import { motionReduced } from '../ModeSwitch';
 
 export const HASH = '#codex';
 
@@ -46,6 +48,28 @@ export function useCodexRoute() {
   }, []);
 }
 
+/**
+ * Opens a page from a link that carries a picture: the picture in the list and the page's big one get the same
+ * view-transition name, so the browser flies it from one to the other while the rest cross-fades. The name goes on
+ * the new page only after the change, so two pictures never share it.
+ */
+function flyOpen(link: HTMLElement, page: Page) {
+  const picture = link.querySelector<HTMLElement>('img.icon');
+  const root = document.documentElement;
+  if (!picture || motionReduced() || typeof document.startViewTransition !== 'function') return goCodex(page);
+  picture.style.setProperty('view-transition-name', 'codex-hero');
+  const clear = () => {
+    picture.style.removeProperty('view-transition-name');
+    delete root.dataset.hero;
+  };
+  document
+    .startViewTransition(() => {
+      flushSync(() => goCodex(page));
+      root.dataset.hero = '';
+    })
+    .finished.then(clear, clear);
+}
+
 /** A link to a Codex page: a real link (so it opens in a new tab too), handled in place on a plain click. */
 export function CodexLink({ page, className, children, title }: { page: Page; className?: string; children: ReactNode; title?: string }) {
   const key = pageKey(page);
@@ -60,7 +84,7 @@ export function CodexLink({ page, className, children, title }: { page: Page; cl
       onClick={(e) => {
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        goCodex(page);
+        flyOpen(e.currentTarget, page);
       }}
     >
       {children}

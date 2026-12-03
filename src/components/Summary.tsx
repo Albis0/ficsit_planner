@@ -1,7 +1,7 @@
 import { skipKey } from '../lib/unlocks';
-import { type CSSProperties, type ReactNode, useMemo } from 'react';
+import { type CSSProperties, type ReactNode, useLayoutEffect, useMemo, useRef } from 'react';
 import { data, recipeById, sinkPerMin } from '../lib/data';
-import { fold } from '../lib/fold';
+import { fold, glide } from '../lib/fold';
 import type { ExtractionUse } from '../lib/extraction';
 import { useT } from '../lib/i18n';
 import { showInPanel } from '../lib/panel';
@@ -148,7 +148,9 @@ export function Summary({ result, extraction }: { result: SolveResult; extractio
   const { t, num, name } = useT();
   const closed = useStore((s) => s.summaryClosed);
   const set = useStore((s) => s.set);
-  const fixed = usePlan().fixed;
+  const plan = usePlan();
+  const fixed = plan.fixed;
+  const planId = plan.id;
   const setFixed = useStore((s) => s.setFixed);
   const updatePlan = useStore((s) => s.updatePlan);
   // A hand-built floor works out what it takes from its own cards: there are no pins to set on it.
@@ -156,6 +158,17 @@ export function Summary({ result, extraction }: { result: SolveResult; extractio
   const pinned = !hand && Object.keys(fixed).length > 0;
   const x = useTotals(result, extraction);
   const rows = result.raw.length > 0 || result.surplus.length > 0;
+
+  // The totals grow and shrink with what the factory takes in and leaves over, and the floor under them follows:
+  // the height glides instead of jumping. Another factory or a fold is not a glide.
+  const box = useRef<HTMLDivElement>(null);
+  const was = useRef({ key: '', height: 0 });
+  useLayoutEffect(() => {
+    const key = `${planId}:${closed}`;
+    const el = box.current;
+    if (was.current.key !== key) was.current = { key, height: el?.offsetHeight ?? 0 };
+    else was.current.height = glide(el, was.current.height);
+  });
 
   // A raw input is a number in a small screen: typing a new one pins it, and the factory is built around that amount.
   const rawField = (item: string, full: boolean) => {
@@ -185,7 +198,7 @@ export function Summary({ result, extraction }: { result: SolveResult; extractio
   };
 
   return (
-    <div className={`summary ${closed ? 'closed' : ''}`}>
+    <div ref={box} className={`summary ${closed ? 'closed' : ''}`}>
       {closed ? (
         // Folded: the three headline numbers on one line, the whole line opens it again.
         <button

@@ -2,6 +2,19 @@
 
 All notable changes to FICSIT Planner. Dates are when the version was finished.
 
+## 0.14.10 — 2026-12-03
+
+### Changed
+
+- Menus (the + menu, the right-click menu on a tab, the card menu and the lists under View and Make from it) open from the place they were asked for, and their rows follow one after another. Closing or reopening one halfway turns round from where it has got to.
+- Hide panel, Show panel and folding the totals can be clicked again halfway: they turn round from where they are instead of jumping to the end.
+- The totals strip changes height smoothly when Raw input or Surplus grows or shrinks, so the floor under it no longer jumps.
+- Codex: opening an item from a list flies its picture to the big one at the top of the page. The open tab's plate slides to the next tab when you switch.
+- The picked item's panel slides in as a transition, so a new pick during the slide turns round from where it is.
+- Paragraphs no longer leave one word alone on their last line (the Motor description in the Codex), and headings break into even lines.
+- The tab's × and the → and ↓ direction buttons are drawn on the middle of their button instead of typed, so they sit centred.
+- The colour wheel works in the eye's own colour space (OKLCH): the same lightness looks equally light at every hue, and a colour too strong for the screen keeps its hue and lightness. Colours already set keep their hex.
+
 ## 0.14.9 — 2026-11-27
 
 ### Fixed

@@ -11,6 +11,20 @@ export type UpdateNote = [UpdateKind, string];
 /** `ask` puts a question with a rating and a note under the version in Settings › Updates. */
 export const UPDATES: { version: string; date: string; title?: string; notes: UpdateNote[]; ask?: string }[] = [
   {
+    version: '0.14.10',
+    date: '2026-12-03',
+    notes: [
+      [
+        'changed',
+        'Menus open from the place you asked for them and their rows come in one after another. Hide panel, Show panel and folding the totals can be clicked again halfway, and the totals strip no longer makes the floor jump when Raw input or Surplus changes.',
+      ],
+      [
+        'changed',
+        'Codex: an item’s picture flies from the list to the top of its page. Paragraphs no longer leave a single word on their last line. The tab’s × and the → and ↓ buttons sit centred, and the colour wheel picks colours that look equally light at every hue.',
+      ],
+    ],
+  },
+  {
     version: '0.14.9',
     date: '2026-11-27',
     notes: [

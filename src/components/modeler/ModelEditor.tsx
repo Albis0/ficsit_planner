@@ -49,6 +49,7 @@ import { useStore, useTier } from '../../store';
 import { openingViewport } from '../GraphView';
 import { AreaNode, areaNodes } from './AreaNode';
 import { type BeltData, BeltLink, LayStops, PickLink } from './BeltLink';
+import { Glyph } from '../Glyph';
 import { CardMenu, type CardMenuItem } from './CardMenu';
 import { ViewMenu } from '../ViewMenu';
 import { Chooser } from './Chooser';
@@ -977,7 +978,7 @@ function Canvas({ host, calc, onArrange }: CanvasProps) {
                                     onArrange(d === 'TB' ? { ...rest, dir: 'TB' } : rest);
                                   }}
                                 >
-                                  <span aria-hidden>{d === 'LR' ? '→' : '↓'}</span>
+                                  <Glyph name={d === 'LR' ? 'arrowRight' : 'arrowDown'} size={18} />
                                   <span className="sr-only">{t(d === 'LR' ? 'leftToRight' : 'topToBottom')}</span>
                                 </button>
                               ))}

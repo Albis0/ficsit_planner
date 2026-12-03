@@ -1,7 +1,13 @@
 import { useRef, useState } from 'react';
-import { hexToHsv, type Hsv, hsvToHex } from '../../lib/model/color';
+import { hexToOklch, oklchToHex } from '../../lib/model/color';
 
 const SIZE = 148;
+/** The strength at the wheel's rim; the slider runs over the lightness the eye reads as colour, not as black or white. */
+const C_MAX = 0.2;
+const L_MIN = 0.2;
+const L_MAX = 0.95;
+const lightOf = (slider: number) => L_MIN + ((L_MAX - L_MIN) * (slider - 10)) / 90;
+const sliderOf = (l: number) => Math.round(Math.min(100, Math.max(10, 10 + ((l - L_MIN) / (L_MAX - L_MIN)) * 90)));
 
 /** '#abc123', 'abc123' or '#abc' as '#aabbcc'; anything else is not a colour yet. */
 export function typedHex(text: string): string | undefined {
@@ -31,7 +37,7 @@ export function ColorWheel({
   const [typed, setTyped] = useState<string>();
   const latest = useRef<string>(undefined);
   const hex = live ?? value;
-  const c = hexToHsv(hex);
+  const c = hexToOklch(hex);
   const show = (next: string) => {
     latest.current = next;
     setLive(next);
@@ -48,9 +54,9 @@ export function ColorWheel({
     const dy = e.clientY - (r.top + r.height / 2);
     // The wheel starts at the top and runs clockwise.
     const h = ((Math.atan2(dx, -dy) * 180) / Math.PI + 360) % 360;
-    show(hsvToHex({ h, s: Math.min(1, Math.hypot(dx, dy) / (r.width / 2)), v: c.v || 1 }));
+    show(oklchToHex({ h, c: Math.min(1, Math.hypot(dx, dy) / (r.width / 2)) * C_MAX, l: Math.min(L_MAX, Math.max(L_MIN, c.l)) }));
   };
-  const at = (c.s * SIZE) / 2;
+  const at = (Math.min(1, c.c / C_MAX) * SIZE) / 2;
   const a = (c.h * Math.PI) / 180;
   return (
     <div className="color-picker">
@@ -72,7 +78,7 @@ export function ColorWheel({
           const step = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 6 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -6 : 0;
           if (!step) return;
           e.preventDefault();
-          show(hsvToHex({ ...c, h: (c.h + step + 360) % 360, s: c.s || 1 } satisfies Hsv));
+          show(oklchToHex({ ...c, h: (c.h + step + 360) % 360, c: c.c || C_MAX }));
         }}
         onKeyUp={commit}
       >
@@ -84,9 +90,9 @@ export function ColorWheel({
         aria-label={label}
         min={10}
         max={100}
-        value={Math.round(c.v * 100)}
-        style={{ background: `linear-gradient(90deg, #000, ${hsvToHex({ ...c, v: 1 })})` }}
-        onChange={(e) => show(hsvToHex({ ...c, v: Number(e.target.value) / 100 }))}
+        value={sliderOf(c.l)}
+        style={{ background: `linear-gradient(90deg, ${oklchToHex({ ...c, l: L_MIN })}, ${oklchToHex({ ...c, l: L_MAX })})` }}
+        onChange={(e) => show(oklchToHex({ ...c, l: lightOf(Number(e.target.value)) }))}
         onPointerUp={commit}
         onKeyUp={commit}
       />

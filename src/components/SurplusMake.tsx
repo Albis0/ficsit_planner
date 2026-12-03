@@ -36,7 +36,7 @@ export function SurplusMake({ item, rate, line }: { item: string; rate: number; 
   const enabled = useStore((s) => s.plans.find((p) => p.id === s.active)?.enabled);
   const tier = useTier();
   const update = useStore((s) => s.updatePlan);
-  const [at, setAt] = useState<{ x: number; y: number }>();
+  const [at, setAt] = useState<{ x: number; y: number; up: boolean }>();
   // biome-ignore lint/correctness/useExhaustiveDependencies: skipKey() changes when the milestones bought do
   const list = useMemo(() => {
     // Recipes that pack the leftover into a part the Sink takes come first.
@@ -84,12 +84,12 @@ export function SurplusMake({ item, rate, line }: { item: string; rate: number; 
           // Under the button; above it when the list would run off the screen.
           const room = items.length * 40 + 12;
           const y = box.bottom + 4 + room > window.innerHeight ? Math.max(8, box.top - 4 - room) : box.bottom + 4;
-          setAt({ x: Math.max(8, Math.min(box.left, window.innerWidth - 340)), y });
+          setAt({ x: Math.max(8, Math.min(box.left, window.innerWidth - 340)), y, up: y < box.top });
         }}
       >
         {t('makeFromIt')} ›
       </button>
-      {at && createPortal(<CardMenu at={at} items={items} onClose={() => setAt(undefined)} fixed />, document.body)}
+      {at && createPortal(<CardMenu at={at} items={items} onClose={() => setAt(undefined)} fixed up={at.up} />, document.body)}
     </>
   );
 }

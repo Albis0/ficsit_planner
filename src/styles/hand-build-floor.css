@@ -1232,6 +1232,15 @@
   touch-action: none;
 }
 
+/* Hue round, strength out from the middle, in the eye's own colour space (the colour wheel's picking works the same way). */
+@supports (background: conic-gradient(in oklch increasing hue, red, blue)) {
+  .color-wheel {
+    background:
+      radial-gradient(circle closest-side, oklch(0.78 0 0), oklch(0.78 0 0 / 0)),
+      conic-gradient(in oklch increasing hue, oklch(0.78 0.2 0), oklch(0.78 0.2 360));
+  }
+}
+
 .color-dot {
   position: absolute;
   width: 18px;
