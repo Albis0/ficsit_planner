@@ -12,6 +12,7 @@ All notable changes to FICSIT Planner. Dates are when the version was finished.
 ### Fixed
 
 - Phone, menu: the labels in the menu sheet are readable again, the row of links wraps instead of running off the edge, and Settings opens as wide as the screen.
+- Laptop: with the panel on the left, a wide typeface (Poppins) no longer pushes the Machines and Extractors numbers out of their tile.
 
 ## 0.14.10 — 2026-12-03
 

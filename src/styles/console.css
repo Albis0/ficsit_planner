@@ -4376,3 +4376,25 @@ html[data-hero] .codex-head-icon {
     max-width: calc(100% - 440px);
   }
 }
+
+/* The counts tile is two columns wide, so on a laptop with the panel on the left it is about 140 px. A wide typeface
+   (Poppins) then left a number outside its tile: below 150 px the line gets a smaller gap and smaller type (and a little less padding on a laptop). */
+.summary .readout.counts.counts.counts {
+  container-type: inline-size;
+}
+@media (min-width: 901px) {
+  .summary .readout.counts.counts.counts {
+    padding-inline: 10px !important;
+  }
+}
+@container (max-width: 150px) {
+  .count-line {
+    gap: 6px;
+  }
+  .count-line .count-label {
+    font-size: 12px;
+  }
+  .count-line b {
+    font-size: 21px;
+  }
+}
