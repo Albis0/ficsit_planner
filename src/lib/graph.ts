@@ -1098,31 +1098,46 @@ function bestPerDirection(nodes: Node[], edges: Edge[], opts: GraphOptions): Pla
   const dirs: Direction[] = dir ? [dir] : box ? ['LR', 'TB'] : ['LR'];
   // What these are made from: the nodes (ids and sizes), the belts between them and the options that shape the layout.
   // The screen's size isn't part of it, as it only decides between the directions afterwards. Changing a number leaves all of this as it was.
-  const key = [
+  // The same without the cards' sizes: which machines and belts there are, and how they join.
+  const shape = [
     dirs.join(),
     opts.scale ?? 1,
     opts.spacing ?? 1,
     opts.text ?? 1,
-    nodes.map((n) => `${n.id}:${n.width}x${n.height}`).join(','),
+    nodes.map((n) => n.id).join(','),
     edges.map((e) => `${e.id}>${e.source}>${e.target}`).join(','),
     [...(chain ?? [])].map(([root, ids]) => `${root}=${ids.join('+')}`).join(','),
   ].join('|');
+  const key = `${shape}|${nodes.map((n) => `${n.width}x${n.height}`).join(',')}`;
   const hit = placements.get(key);
   if (hit) return hit;
-  const made = dirs.map((d) =>
-    RANKERS.map((r) => place(nodes, edges, d, r, opts, chain)).reduce((a, b) => (b.crossings < a.crossings ? b : a)),
-  );
+  // Ranking and ordering never look at sizes, so when a card only grows (a clock line more after a number changed) the
+  // ranker that won for these machines last time wins again, and the other two aren't run.
+  const known = winners.get(shape);
+  const won: Ranker[] = [];
+  const made = dirs.map((d, i) => {
+    const [ranker, placement] = (known ? [known[i]] : RANKERS)
+      .map((r) => [r, place(nodes, edges, d, r, opts, chain)] as const)
+      .reduce((a, b) => (b[1].crossings < a[1].crossings ? b : a));
+    won.push(ranker);
+    return placement;
+  });
   placements.set(key, made);
   if (placements.size > MAX_PLACEMENTS) placements.delete(placements.keys().next().value as string);
+  winners.set(shape, won);
+  if (winners.size > MAX_PLACEMENTS) winners.delete(winners.keys().next().value as string);
   return made;
 }
 
 /** Placements already made, by everything they are made from. */
 const placements = new Map<string, Placement[]>();
+/** The ranker that won in each direction, for the machines and belts alone. */
+const winners = new Map<string, Ranker[]>();
 const MAX_PLACEMENTS = 64;
 
 export function forgetPlacements() {
   placements.clear();
+  winners.clear();
 }
 
 /** Puts the nodes and belt routes where the chosen placement has them, then runs the returning and square belts round them. */

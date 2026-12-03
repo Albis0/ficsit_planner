@@ -11,6 +11,18 @@ export type UpdateNote = [UpdateKind, string];
 /** `ask` puts a question with a rating and a note under the version in Settings › Updates. */
 export const UPDATES: { version: string; date: string; title?: string; notes: UpdateNote[]; ask?: string }[] = [
   {
+    version: '0.14.11',
+    date: '2026-12-03',
+    notes: [
+      ['changed', 'New setups open with the panel on the left. A side you picked before stays.'],
+      ['changed', 'Big factories: the pause when a number changes for the first time is about a third as long.'],
+      [
+        'fixed',
+        'Phone: the menu’s labels are readable, its row of links wraps instead of running off the edge, and Settings opens as wide as the screen.',
+      ],
+    ],
+  },
+  {
     version: '0.14.10',
     date: '2026-12-03',
     notes: [

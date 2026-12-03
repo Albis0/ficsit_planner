@@ -84,7 +84,7 @@ export const DEFAULT_COLORS: Colors = {
 };
 
 export const DEFAULT_SETTINGS: Settings = {
-  panel: 'top',
+  panel: 'left',
   cardScale: 1,
   textScale: 1,
   uiScale: 1,

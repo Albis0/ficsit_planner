@@ -2,6 +2,17 @@
 
 All notable changes to FICSIT Planner. Dates are when the version was finished.
 
+## 0.14.11 — 2026-12-03
+
+### Changed
+
+- New setups open with the panel on the left. A panel side you chose before stays as it is.
+- Big factories: the first time a number changes (30 to 31 a minute, say), the floor is laid out again with the arrangement that won last time instead of trying all of them, so the pause is about a third as long.
+
+### Fixed
+
+- Phone, menu: the labels in the menu sheet are readable again, the row of links wraps instead of running off the edge, and Settings opens as wide as the screen.
+
 ## 0.14.10 — 2026-12-03
 
 ### Changed

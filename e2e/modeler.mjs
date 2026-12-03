@@ -319,12 +319,16 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
     `${squared.length} belts`,
   );
 
-  // A belt into an output card ends on the card's own end, level with it, not at the card's top.
+  // A belt into an output card ends on the card's own end, level with it, not at the card's top. The panel on top keeps
+  // the floor wide, so the floor runs left to right as this expects.
   await open(
-    factory([
-      ['Desc_IronRod_C', 10],
-      ['Desc_IronPlate_C', 10],
-    ]),
+    factory(
+      [
+        ['Desc_IronRod_C', 10],
+        ['Desc_IronPlate_C', 10],
+      ],
+      {},
+    ).replace('"settings":{', '"settings":{"panel":"top",'),
   );
   await wait(1500);
   const ends = await page.evaluate(() =>
@@ -3428,6 +3432,24 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
     tiles.length === 2 && Math.abs(tiles[0].top - tiles[1].top) < 2 && tiles[1].right <= 412 && tiles[0].left >= 0,
     JSON.stringify(tiles),
   );
+  // The phone menu: its words are light on the dark sheet, its buttons stay inside it; Settings fills the screen.
+  await page.locator('.menu-button').filter({ visible: true }).first().tap();
+  await wait(500);
+  const menu = await page.evaluate(() => {
+    const box = document.querySelector('.sheet')?.getBoundingClientRect();
+    const [r, g, b] = getComputedStyle(document.querySelector('.sheet .control-label')).color.match(/\d+/g).map(Number);
+    const links = [...document.querySelectorAll('.sheet-links > *')].map((e) => e.getBoundingClientRect());
+    return { light: (r + g + b) / 3, inside: links.every((l) => l.left >= box.left && l.right <= box.right + 0.5) };
+  });
+  ok('phone menu: the words are light, not dark on the dark sheet', menu.light > 120, `${menu.light}`);
+  ok('phone menu: Settings, Feedback and Calculator stay inside the sheet', menu.inside);
+  await page.locator('.sheet-links button').first().tap();
+  await wait(700);
+  const modal = await page.evaluate(() => ({
+    w: document.querySelector('dialog.settings-dialog[open]')?.getBoundingClientRect().width,
+    vw: innerWidth,
+  }));
+  ok('phone: Settings fills the width of the screen', Math.abs(modal.w - modal.vw) < 1, JSON.stringify(modal));
   await ctx.close();
 }
 

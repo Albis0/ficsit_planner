@@ -285,6 +285,38 @@ test('a layout made before is reused and comes out exactly as a fresh one', () =
   expect(other).toBe(fresh(33));
 });
 
+test('cards that only grew are laid out with the ranker that won before, and it is the layout a full search finds', () => {
+  const plan = (item: string, rate: number) =>
+    solve(highs, {
+      targets: [
+        { item, rate },
+        { item: 'Desc_Computer_C', rate: 10 },
+        { item: 'Desc_SpaceElevatorPart_5_C', rate: 10 },
+      ],
+      supplies: [],
+      enabledRecipes: new Set(data.recipes.filter((x) => x.kind === 'standard').map((x) => x.id)),
+      resourceCaps: {},
+      objective: 'resources',
+    });
+  const opts = { box: { width: 1366, height: 404 }, squareBelts: true, splitters: true };
+  let grew = 0;
+  for (const [item, round, odd] of [
+    ['Desc_ModularFrameHeavy_C', 30, 31],
+    ['Desc_Motor_C', 40, 43],
+    ['Desc_ModularFrame_C', 60, 67],
+  ] as const) {
+    forgetPlacements();
+    const before = buildGraph(plan(item, round), 9, opts);
+    const reused = buildGraph(plan(item, odd), 9, opts);
+    // A number such as 31 makes a part machine of each kind, and the cards get a clock line: the sizes differ, the machines don't.
+    const tall = (g: typeof before) => g.nodes.map((n) => n.height).join();
+    if (tall(reused) !== tall(before)) grew++;
+    forgetPlacements();
+    expect(JSON.stringify(reused)).toBe(JSON.stringify(buildGraph(plan(item, odd), 9, opts)));
+  }
+  expect(grew).toBeGreaterThan(0);
+});
+
 test('the Auto floor makes an area for each product built from two others, with what works only towards it', () => {
   const r = solve(highs, {
     targets: [{ item: 'Desc_Motor_C', rate: 10 }],
