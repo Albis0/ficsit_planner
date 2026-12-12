@@ -8,8 +8,7 @@ export type UpdateKind = 'added' | 'fixed' | 'changed';
 
 export type UpdateNote = [UpdateKind, string];
 
-/** `ask` puts a question with a rating and a note under the version in Settings › Updates. */
-export const UPDATES: { version: string; date: string; title?: string; notes: UpdateNote[]; ask?: string }[] = [
+export const UPDATES: { version: string; date: string; title?: string; notes: UpdateNote[] }[] = [
   {
     version: '0.14.12',
     date: '2026-12-12',
@@ -23,6 +22,7 @@ export const UPDATES: { version: string; date: string; title?: string; notes: Up
         'Two devices changing the same world at once no longer overwrite each other: what each changed is put together, and the Cloud list says when it did.',
       ],
       ['added', 'Settings › Interface › Language: Türkçe next to English.'],
+      ['changed', 'The short 1 to 5 questions are gone, with their switch in Settings › Interface.'],
       ['fixed', 'Hand-built factories: “To the pool” was lost after a reload or loading a backup.'],
     ],
   },
@@ -383,7 +383,6 @@ export const UPDATES: { version: string; date: string; title?: string; notes: Up
   {
     version: '0.13.33',
     date: '2026-10-09',
-    ask: 'How do the pipe junctions and the Sink option work for you?',
     notes: [
       [
         'added',

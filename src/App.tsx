@@ -13,7 +13,6 @@ import { Calculator } from './components/Calculator';
 import { MobileMenu, MobileNav } from './components/MobileChrome';
 import { MovedNotice } from './components/MovedNotice';
 import { SaveFailedNotice } from './components/SaveFailedNotice';
-import { PollCard } from './components/PollCard';
 import { OverviewPage } from './components/Overview';
 import { TabBar } from './components/TabBar';
 import { PlantInspector, PowerQuickStart, PowerSummary } from './components/PowerFloor';
@@ -54,7 +53,6 @@ import { useMediaQuery } from './lib/useMediaQuery';
 import { useUndoKeys } from './lib/undoKeys';
 import { startAutoBackup } from './lib/autobackup';
 import { startCloudSync } from './lib/cloud';
-import { startPolls } from './lib/polls';
 import { SaveButton, SaveFlow } from './components/SaveButton';
 import { NewWorldDialog } from './components/NewWorldDialog';
 import { AdaBar } from './components/codex/Ada';
@@ -207,7 +205,6 @@ export default function App() {
   const solverReady = useSolverReady();
   // The opening screen tells how far along things are, and goes once the solver is ready and the first answer is in.
   const answered = !!result || !!error;
-  useEffect(startPolls, []);
   useEffect(startAutoBackup, []);
   useEffect(startCloudSync, []);
   useEffect(() => {
@@ -591,7 +588,6 @@ export default function App() {
       <Notice />
       <MovedNotice />
       <SaveFailedNotice />
-      <PollCard />
       <ClosedTab />
       <PwaStatus />
       <AdaBar />
