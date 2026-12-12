@@ -97,7 +97,7 @@ export const c2: Partial<Messages> = {
   guideText_nodes:
     'Cada nó de recurso tem uma pureza. Um nó impuro dá metade, um nó normal a taxa completa e um nó puro o dobro. Antes de qualquer overclock, um Minerador Mk.1 extrai 60 por minuto de um nó normal, um Mk.2 120 e um Mk.3 240.\n\nNós de petróleo funcionam do mesmo jeito com um Extrator de Petróleo. Extratores de Água vão em qualquer água aberta e sempre bombeiam 120 m³ por minuto. Poços de recursos são campos de nós pequenos: um Pressurizador de Poço de Recursos alimenta o campo e um Extrator de Poço de Recursos fica em cada nó, cada um com a sua pureza.\n\nMineradores rápidos ultrapassam esteiras lentas, então a tabela mostra a esteira que cada taxa precisa.',
   guideText_fuel:
-    'Um gerador queima combustível num ritmo definido pela sua produção e pela energia do combustível. Um Gerador a Carvão de 75 MW usa 75 MJ por segundo, então o carvão, de 300 MJ por peça, sai a 15 por minuto. Combustível mais rico significa menos entregas, não mais energia por construção.\n\nGeradores a Carvão e Usinas Nucleares também precisam de água. As usinas nucleares deixam resíduos radioativos que não podem ser afundados: é preciso armazená-los ou processá-los no próximo combustível.\n\nFazer overclock em um gerador aumenta juntos a produção e o consumo de combustível.',
+    'Um gerador queima combustível num ritmo definido pela sua produção e pela energia do combustível. Um Gerador a Carvão de 75 MW usa 75 MJ por segundo, então o carvão, de 300 MJ por peça, sai a 15 por minuto. Combustível mais rico significa menos entregas, não mais energia por construção.\n\nGeradores a Carvão e Usinas Nucleares também precisam de água. As centrais nucleares deixam resíduos radioativos que não podem ser afundados: é preciso armazená-los ou processá-los no próximo combustível.\n\nFazer overclock em um gerador aumenta juntos a produção e o consumo de combustível.',
   guideText_transport:
     'Trens, caminhões e drones levam uma carga inteira por vez, então o quanto movem depende da distância que percorrem. Um vagão de carga leva 32 pilhas, um caminhão 48, um trator 25, um explorador 12 e um drone 9: o dobro de peças por viagem quando a pilha da peça é o dobro da altura. A calculadora descobre quantos são necessários, com as estações nas duas pontas e a energia que consomem; os tempos de viagem são estimativas, pois os ficheiros não trazem velocidades.\n\nEsteiras transportam itens sólidos a uma taxa fixa por minuto, a mesma para todo item. Um elevador de esteira move tanto quanto a esteira da mesma categoria. Uma linha só anda tão rápido quanto a sua peça mais lenta, então um elevador Mk.2 em uma linha Mk.5 a limita a 120 por minuto.\n\nTubulações transportam fluidos e gases, medidos em metros cúbicos por minuto. A taxa é um teto para tudo que está no cano, e são necessárias bombas para empurrar o fluido morro acima.',
   guideText_world:
@@ -133,12 +133,12 @@ export const c2: Partial<Messages> = {
   helpPower: 'Planejador de energia',
   helpModes: 'Fábrica, Energia, Codex e Mapa',
   helpText_modes:
-    'A chave na barra superior. Fábrica planeja o que construir para as peças que você quer. Energia planeja as usinas que alimentam suas fábricas. Codex procura qualquer coisa do jogo. Mapa mostra o mundo com cada nó de recurso.',
+    'A chave na barra superior. Fábrica planeja o que construir para as peças que você quer. Energia planeja as centrais que alimentam suas fábricas. Codex procura qualquer coisa do jogo. Mapa mostra o mundo com cada nó de recurso.',
   helpText_tier:
     'O nível de marco mais alto que você alcançou no seu save. Receitas e construções acima dele ficam de fora de todos os planos. Mude com o botão Nível na barra superior.',
   helpSaved: 'Onde seus planos ficam',
   helpText_saved:
-    'Tudo é salvo neste navegador conforme você avança, e o aplicativo funciona offline. Definições › Seus dados exporta tudo para um ficheiro, para levar a outro computador ou guardar com segurança. Seus planos nunca saem do seu dispositivo.',
+    'Tudo é guardado neste navegador conforme você avança, e a aplicação funciona offline. Definições › Seus dados exporta tudo para um ficheiro, para levar a outro computador ou guardar com segurança. Seus planos nunca saem do seu dispositivo.',
   helpText_targets: 'O que você quer da fábrica, por minuto. O planejador parte disso para chegar a cada máquina, esteira e recurso bruto.',
   helpText_supplies:
     'Peças que chegam de outro lugar, como outra fábrica ou um trem. O plano as usa antes de construir qualquer coisa para fazê-las.',
@@ -147,25 +147,25 @@ export const c2: Partial<Messages> = {
   helpText_inventory:
     'Quantos somersloops e fragmentos de energia você tem. A Colocação automática os gasta onde economizam mais máquinas ou energia.',
   helpText_take:
-    'Um item que uma aba de fábrica recebe de outra. A outra aba o produz além dos próprios produtos, e os dois pisos mostram a ligação (De… e Para…). Escolha a origem no cartão; apague a origem e o item fica simplesmente disponível.',
+    'Um item que um separador de fábrica recebe de outra. A outro separador o produz além dos próprios produtos, e os dois pisos mostram a ligação (De… e Para…). Escolha a origem no cartão; apague a origem e o item fica simplesmente disponível.',
   helpPool: 'O pool',
   helpText_pool:
-    'O que cada fábrica e usina de energia deixa sobrando, somado por item. Uma aba pode pegar dele em vez de pegar de uma aba só, e o cartão diz quem deixa sobrar. Pode faltar: se pegarem mais do que sobrou, as fábricas ou usinas que pegam avisam.',
+    'O que cada fábrica e central elétrica deixa sobrando, somado por item. Um separador pode pegar dele em vez de pegar de um separador só, e o cartão diz quem deixa sobrar. Pode faltar: se pegarem mais do que sobrou, as fábricas ou centrais que pegam avisam.',
   helpText_ownLine:
     'Produz um produto em uma linha própria, separada dos outros alvos, com as próprias máquinas e o próprio título no piso Automático.',
   helpManual: 'Fábricas Automáticas e Manuais',
   helpText_manual:
-    'Uma fábrica Automática calcula as máquinas a partir dos produtos que você define. Uma fábrica Manual é um piso que você monta: coloca máquinas, instala esteiras, define quantidades, e os números acompanham. Escolha o tipo pelo + ao lado da aba; uma engrenagem na frente do nome é uma fábrica Automática, uma grade é uma Manual. As duas nunca se alteram entre si.',
+    'Uma fábrica Automática calcula as máquinas a partir dos produtos que você define. Uma fábrica Manual é um piso que você monta: coloca máquinas, instala esteiras, define quantidades, e os números acompanham. Escolha o tipo pelo + ao lado do separador; uma engrenagem na frente do nome é uma fábrica Automática, uma grade é uma Manual. As duas nunca se alteram entre si.',
   helpUndo: 'Desfazer e refazer',
   helpText_undo:
-    'As duas setas no canto do piso, ou Ctrl+Z e Ctrl+Y, voltam e avançam pelo que você mudou no piso Automático e no planejador de energia: alvos, receitas, o que há em estoque, limites e clocks. Cada aba guarda a sua lista até a página ser recarregada. O piso Manual tem o seu próprio desfazer.',
+    'As duas setas no canto do piso, ou Ctrl+Z e Ctrl+Y, voltam e avançam pelo que você mudou no piso Automático e no planejador de energia: alvos, receitas, o que há em estoque, limites e clocks. Cada separador guarda a sua lista até a página ser recarregada. O piso Manual tem o seu próprio desfazer.',
   helpSplit: 'Divisores e juntores',
   helpText_split:
     'Onde uma esteira alimenta várias máquinas ou várias esteiras se encontram. Uma esteira que precisa de mais do que o equivalente a uma esteira aparece como essa quantidade de esteiras lado a lado, com a contagem no rótulo, como “3 × Mk.5”.',
   helpText_useAll:
     'Coloca quantos somersloops e fragmentos de energia couberem: cada espaço livre de somersloop, depois os fragmentos nas máquinas, e o resto nos mineradores e bombas para que menos deles sejam necessários. Alguns podem ficar sem uso quando não há onde ajudem.',
   helpText_share:
-    'Copia um link para a aba na ecrã: uma fábrica com as usinas que a alimentam, ou uma usina com as suas fábricas. O link guarda o plano inteiro, então nada é enviado a lugar nenhum; quem abrir recebe uma cópia como nova aba.',
+    'Copia um link para o separador no ecrã: uma fábrica com as centrais que a alimentam, ou uma central com as suas fábricas. O link guarda o plano inteiro, então nada é enviado a lugar nenhum; quem abrir recebe uma cópia como nova separador.',
   helpText_recipes:
     'As receitas padrão estão ativadas. Ligue as alternativas que você encontrou em discos rígidos, e o planejador escolhe a melhor mistura.',
   helpText_resources:
@@ -177,10 +177,10 @@ export const c2: Partial<Messages> = {
   helpText_clock:
     'Selecione uma máquina no piso para mudar a velocidade do clock, quantas há ou adicionar somersloops. O planejador refaz o resto em volta dela.',
   helpText_byHave:
-    'Liste o combustível ou os recursos brutos que você tem por minuto. A usina produz tanta energia quanto eles permitirem.',
+    'Liste o combustível ou os recursos brutos que você tem por minuto. A central produz tanta energia quanto eles permitirem.',
   helpText_byWant: 'Defina os megawatts. O planejador calcula os geradores e a cadeia de combustível por trás deles.',
   helpText_byFactories:
-    'A usina atende as fábricas que você marcar, além de outros consumidores e da capacidade sobrando. Cada fábrica conta em apenas uma usina.',
+    'A central atende as fábricas que você marcar, além de outros consumidores e da capacidade sobrando. Cada fábrica conta em apenas uma central.',
   helpText_fixCount:
     'Os geradores são dimensionados para caber por padrão. Fixe a quantidade quando já estiverem construídos, e o planejador mostra o que eles cobrem.',
   helpText_headroom:
@@ -189,12 +189,12 @@ export const c2: Partial<Messages> = {
     'Qualquer coisa na rede que não seja uma fábrica planejada: trens, portos de drones, luzes, bombas. Informe o total em MW.',
   helpOwnLoad: 'Suas próprias refinarias, mineradores e bombas',
   helpText_ownLoad:
-    'As construções que produzem o combustível da usina também consomem energia. Deixe isto ligado quando elas funcionarem na mesma rede.',
+    'As construções que produzem o combustível da central também consomem energia. Deixe isto ligado quando elas funcionarem na mesma rede.',
   helpText_covers: 'Energia que sobra depois de cobrir a carga. Verde é sobra; vermelho significa que falta.',
-  helpText_forTheGrid: 'O que a usina envia depois de alimentar a própria cadeia de combustível.',
+  helpText_forTheGrid: 'O que a central envia depois de alimentar a própria cadeia de combustível.',
   helpMakesNeeds: 'Produz, Precisa, Também produz',
   helpText_makesNeeds:
-    'O que a usina gera, os recursos brutos que ela consome e os subprodutos que deixa para trás, como Resina de Polímero ou resíduos nucleares.',
+    'O que a central gera, os recursos brutos que ela consome e os subprodutos que deixa para trás, como Resina de Polímero ou resíduos nucleares.',
   helpText_backup: 'Armazenamento de Energia para manter a carga durante um apagão, e combustível que você já obtém de outro lugar.',
   helpText_codex:
     'Cada peça, construção, veículo, marco e pesquisa do jogo, com as descrições do jogo. Pesquise, siga qualquer item até o que o fabrica e o que o usa, e pressione Construir esta fábrica para começar uma.',
