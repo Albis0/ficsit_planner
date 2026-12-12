@@ -1,4 +1,5 @@
 import raw from '../data/gamedata.json';
+import { nameNow } from './gameNames';
 import { blockedBy, type Lock, isOpen } from './unlocks';
 
 export type Form = 'solid' | 'liquid' | 'gas';
@@ -325,3 +326,14 @@ export function whyMissing(id: string, tier: number, enabled: Set<string>): Miss
   if (lock) return 'milestone' in lock ? { kind: 'milestone', id: lock.milestone.id } : { kind: 'tier', tier: lock.tier };
   return { kind: 'none' };
 }
+
+nameNow([
+  ...Object.values(data.items),
+  ...data.recipes,
+  ...Object.values(data.machines),
+  ...data.extractors,
+  ...data.generators,
+  ...data.vehicles,
+  ...data.stations,
+  data.powerStorage,
+]);

@@ -1,4 +1,5 @@
 import list from '../data/milestones.json';
+import { nameNow } from './gameNames';
 
 /** A milestone that opens something the planner uses. The ones that open nothing it uses are left out. */
 export interface Milestone {
@@ -10,6 +11,7 @@ export interface Milestone {
 }
 
 export const MILESTONES = list as Milestone[];
+nameNow(MILESTONES);
 export const milestoneById = new Map(MILESTONES.map((m) => [m.id, m]));
 
 const milestoneOf = new Map<string, Milestone>();

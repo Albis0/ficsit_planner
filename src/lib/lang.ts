@@ -1,35 +1,126 @@
 import { en } from '../locales/en';
+import { setGameNames } from './gameNames';
 
 export type Messages = typeof en;
 export type StringKey = keyof Messages;
 
 /** One language: the name as its own speakers write it, the locale numbers are written in, and where its strings live. */
-type Entry = { name: string; locale: string; load: () => Promise<Partial<Messages>> };
+type Entry = { name: string; locale: string; load: () => Promise<Partial<Messages>>; names: () => Promise<Record<string, string>> };
 
 const from = (m: Promise<{ default: Partial<Messages> }>) => m.then((x) => x.default);
 
 // Each language is its own chunk: only the one in use is fetched. A regional one (es-419, pt-PT) is the main
 // language with a few words changed, so it is a small file.
 const ENTRIES = {
-  en: { name: 'English', locale: 'en-US', load: async () => ({}) },
-  tr: { name: 'Türkçe', locale: 'tr-TR', load: () => from(import('../locales/tr')) },
-  de: { name: 'Deutsch', locale: 'de-DE', load: () => from(import('../locales/de')) },
-  fr: { name: 'Français', locale: 'fr-FR', load: () => from(import('../locales/fr')) },
-  es: { name: 'Español (España)', locale: 'es-ES', load: () => from(import('../locales/es')) },
-  'es-419': { name: 'Español (Latinoamérica)', locale: 'es-MX', load: () => from(import('../locales/es-419')) },
-  'pt-BR': { name: 'Português (Brasil)', locale: 'pt-BR', load: () => from(import('../locales/pt-BR')) },
-  'pt-PT': { name: 'Português (Portugal)', locale: 'pt-PT', load: () => from(import('../locales/pt-PT')) },
-  nl: { name: 'Nederlands', locale: 'nl-NL', load: () => from(import('../locales/nl')) },
-  it: { name: 'Italiano', locale: 'it-IT', load: () => from(import('../locales/it')) },
-  pl: { name: 'Polski', locale: 'pl-PL', load: () => from(import('../locales/pl')) },
-  cs: { name: 'Čeština', locale: 'cs-CZ', load: () => from(import('../locales/cs')) },
-  sk: { name: 'Slovenčina', locale: 'sk-SK', load: () => from(import('../locales/sk')) },
-  uk: { name: 'Українська', locale: 'uk-UA', load: () => from(import('../locales/uk')) },
-  ru: { name: 'Русский', locale: 'ru-RU', load: () => from(import('../locales/ru')) },
-  'zh-CN': { name: '简体中文', locale: 'zh-CN', load: () => from(import('../locales/zh-CN')) },
-  ja: { name: '日本語', locale: 'ja-JP', load: () => from(import('../locales/ja')) },
-  ko: { name: '한국어', locale: 'ko-KR', load: () => from(import('../locales/ko')) },
-  th: { name: 'ไทย', locale: 'th-TH', load: () => from(import('../locales/th')) },
+  en: { name: 'English', locale: 'en-US', load: async () => ({}), names: async () => ({}) },
+  tr: {
+    name: 'Türkçe',
+    locale: 'tr-TR',
+    load: () => from(import('../locales/tr')),
+    names: () => import('../data/names/tr.json').then((m) => m.default),
+  },
+  de: {
+    name: 'Deutsch',
+    locale: 'de-DE',
+    load: () => from(import('../locales/de')),
+    names: () => import('../data/names/de.json').then((m) => m.default),
+  },
+  fr: {
+    name: 'Français',
+    locale: 'fr-FR',
+    load: () => from(import('../locales/fr')),
+    names: () => import('../data/names/fr.json').then((m) => m.default),
+  },
+  es: {
+    name: 'Español (España)',
+    locale: 'es-ES',
+    load: () => from(import('../locales/es')),
+    names: () => import('../data/names/es.json').then((m) => m.default),
+  },
+  'es-419': {
+    name: 'Español (Latinoamérica)',
+    locale: 'es-MX',
+    load: () => from(import('../locales/es-419')),
+    names: () => import('../data/names/es-419.json').then((m) => m.default),
+  },
+  'pt-BR': {
+    name: 'Português (Brasil)',
+    locale: 'pt-BR',
+    load: () => from(import('../locales/pt-BR')),
+    names: () => import('../data/names/pt-BR.json').then((m) => m.default),
+  },
+  'pt-PT': {
+    name: 'Português (Portugal)',
+    locale: 'pt-PT',
+    load: () => from(import('../locales/pt-PT')),
+    names: () => import('../data/names/pt-PT.json').then((m) => m.default),
+  },
+  nl: {
+    name: 'Nederlands',
+    locale: 'nl-NL',
+    load: () => from(import('../locales/nl')),
+    names: () => import('../data/names/nl.json').then((m) => m.default),
+  },
+  it: {
+    name: 'Italiano',
+    locale: 'it-IT',
+    load: () => from(import('../locales/it')),
+    names: () => import('../data/names/it.json').then((m) => m.default),
+  },
+  pl: {
+    name: 'Polski',
+    locale: 'pl-PL',
+    load: () => from(import('../locales/pl')),
+    names: () => import('../data/names/pl.json').then((m) => m.default),
+  },
+  cs: {
+    name: 'Čeština',
+    locale: 'cs-CZ',
+    load: () => from(import('../locales/cs')),
+    names: () => import('../data/names/cs.json').then((m) => m.default),
+  },
+  sk: {
+    name: 'Slovenčina',
+    locale: 'sk-SK',
+    load: () => from(import('../locales/sk')),
+    names: () => import('../data/names/sk.json').then((m) => m.default),
+  },
+  uk: {
+    name: 'Українська',
+    locale: 'uk-UA',
+    load: () => from(import('../locales/uk')),
+    names: () => import('../data/names/uk.json').then((m) => m.default),
+  },
+  ru: {
+    name: 'Русский',
+    locale: 'ru-RU',
+    load: () => from(import('../locales/ru')),
+    names: () => import('../data/names/ru.json').then((m) => m.default),
+  },
+  'zh-CN': {
+    name: '简体中文',
+    locale: 'zh-CN',
+    load: () => from(import('../locales/zh-CN')),
+    names: () => import('../data/names/zh-CN.json').then((m) => m.default),
+  },
+  ja: {
+    name: '日本語',
+    locale: 'ja-JP',
+    load: () => from(import('../locales/ja')),
+    names: () => import('../data/names/ja.json').then((m) => m.default),
+  },
+  ko: {
+    name: '한국어',
+    locale: 'ko-KR',
+    load: () => from(import('../locales/ko')),
+    names: () => import('../data/names/ko.json').then((m) => m.default),
+  },
+  th: {
+    name: 'ไทย',
+    locale: 'th-TH',
+    load: () => from(import('../locales/th')),
+    names: () => import('../data/names/th.json').then((m) => m.default),
+  },
 } satisfies Record<string, Entry>;
 
 export type Lang = keyof typeof ENTRIES;
@@ -52,8 +143,13 @@ export const LANGS = Object.fromEntries(
   ]),
 ) as Record<Lang, { name: string; locale: string; readonly messages: Messages }>;
 
-/** Fetches a language's strings; until it has finished the app shows English. Safe to call again. */
-export function loadLang(lang: Lang): Promise<void> {
+/** Fetches a language's strings and the game's names in it; until it has finished the app shows English. Safe to call again. */
+export async function loadLang(lang: Lang): Promise<void> {
+  await loadStrings(lang);
+  setGameNames(await ENTRIES[lang].names().catch(() => ({})));
+}
+
+function loadStrings(lang: Lang): Promise<void> {
   if (loaded[lang]) return Promise.resolve();
   let p = loading.get(lang);
   if (!p) {

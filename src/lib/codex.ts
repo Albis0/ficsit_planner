@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { nameNow, namesVersion } from './gameNames';
 import type { ReactNode } from 'react';
 import { type Cost, data, generatorById, producersOf, type Recipe, recipeById, recipeTier } from './data';
 import type { Creature, FindCounts } from './finds';
 import type { Insights } from './insights';
 import mamIcons from '../data/mam-icons.json';
+import { useStore } from '../store';
 import { searchKey } from './text';
 
 /**
@@ -245,6 +247,14 @@ export function loadCodex(): Promise<CodexData> {
       phases: e.default.phases,
       stats: s.default as unknown as CodexData['stats'],
     };
+    nameNow([
+      ...Object.values(loaded.items),
+      ...Object.values(loaded.buildings),
+      ...Object.values(loaded.vehicles),
+      ...Object.values(loaded.crafts).flat(),
+      ...loaded.schematics,
+      ...loaded.creatures,
+    ]);
     return loaded;
   });
   return loading;
@@ -253,9 +263,12 @@ export function loadCodex(): Promise<CodexData> {
 /** The Codex data and its index, or undefined while the file is still on its way. */
 export function useCodex(): CodexIndex | undefined {
   const [codex, setCodex] = useState(() => (loaded ? indexOf(loaded) : undefined));
+  const lang = useStore((s) => s.lang);
   useEffect(() => {
     if (!codex) loadCodex().then((c) => setCodex(indexOf(c)));
-  }, [codex]);
+    // The language changed: the entries copied the old names, so make them again.
+    else if (codex.names !== namesVersion()) setCodex(indexOf(codex.data));
+  }, [codex, lang]);
   return codex;
 }
 
@@ -295,6 +308,8 @@ const CREATURE_WORDS = 'health hp hit points speed run sprint drop spawn damage 
 
 export interface CodexIndex {
   data: CodexData;
+  /** Which set of game names the entries were made with. */
+  names: number;
   schematic: Map<string, Schematic>;
   /** Recipes that take an item in. */
   usedIn: Map<string, Recipe[]>;
@@ -314,7 +329,7 @@ let cached: CodexIndex | undefined;
 
 /** Reverse lookups over the Codex and the planner data, built once. */
 export function indexOf(codex: CodexData): CodexIndex {
-  if (cached?.data === codex) return cached;
+  if (cached?.data === codex && cached.names === namesVersion()) return cached;
   const push = <V>(m: Map<string, V[]>, k: string, v: V) => {
     const list = m.get(k);
     if (list) list.push(v);
@@ -354,6 +369,7 @@ export function indexOf(codex: CodexData): CodexIndex {
 
   cached = {
     data: codex,
+    names: namesVersion(),
     schematic: new Map(codex.schematics.map((s) => [s.id, s])),
     usedIn,
     builtWith,
