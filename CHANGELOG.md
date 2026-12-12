@@ -2,6 +2,18 @@
 
 All notable changes to FICSIT Planner. Dates are when the version was finished.
 
+## 0.14.12 — 2026-12-12
+
+### Added
+
+- Settings › Cloud: a sealed copy of every world in a place you own: Google Drive, OneDrive, a Supabase or Firebase project, a WebDAV folder (Nextcloud, a NAS) or an S3 bucket. The copy is closed on your device with a key made from a code you write down, so the place only stores bytes nobody there can read; there is no account here, and a lost code can't be recovered. Worlds are sent a few seconds after the last change, or only when you press Send now with Send automatically off. Another device connects with the code under "I have a code" and loads a world from the cloud.
+- Two devices working on the same world at once: what each changed is put together instead of one copy winning. Each device remembers what both last agreed on; things only one side changed are taken, lists (factories, products, cards and belts on a hand-built floor, unlocked recipes) are merged item by item, and where both changed the same single value this device's stays and the note says how many clashed. Other devices' changes are looked for every minute and when you come back to the page. A device that has never seen a world's copy never writes over it: it asks to load the cloud one, send its own over it, or put both together.
+- Settings › Interface › Language: Türkçe next to English. A new visitor gets their browser's language when the app has it. Names of items and buildings stay as in the game, and the Codex's long texts stay in English for now.
+
+### Fixed
+
+- Hand-built (Manual) factories: "To the pool" was dropped when the page was reloaded or a backup was loaded, because only products of Auto factories were kept as offered.
+
 ## 0.14.11 — 2026-12-03
 
 ### Changed

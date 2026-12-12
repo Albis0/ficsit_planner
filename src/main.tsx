@@ -40,6 +40,7 @@ import './styles/crash-screen.css';
 import './styles/settings/save-bar.css';
 import './styles/codex.css';
 import './styles/settings/help.css';
+import './styles/settings/cloud.css';
 import './styles/world-map.css';
 import './styles/game-look.css';
 import './styles/machine-console.css';
@@ -57,9 +58,6 @@ import './lib/install';
 import './lib/slide';
 import { bootDone } from './lib/boot';
 import { startSolver } from './lib/solverClient';
-
-// Additions kept on this machine only, if there are any.
-import.meta.glob('./lib/*.local.ts', { eager: true });
 
 // The solver loads while the page does; the opening screen goes once the app says it is ready, or after 20 seconds.
 startSolver();

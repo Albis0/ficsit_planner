@@ -86,6 +86,8 @@ describe('offering a product to the pool', () => {
     const saved = cleanPlan({ ...base, targets: [{ item: FUEL, rate: 5 }], pooled: [FUEL, 'Desc_Gone_C', 3] }, base);
     expect(saved.pooled).toEqual([FUEL]);
     expect(cleanPlan({ ...base, pooled: [] }, base).pooled).toBeUndefined();
+    // A Manual factory has no targets: its products are the output cards on the floor, and the choice must stay.
+    expect(cleanPlan({ ...base, floor: 'manual', targets: [], pooled: [FUEL, 'Desc_Gone_C'] }, base).pooled).toEqual([FUEL]);
   });
 
   test('a liquid leftover can be packed into a part the Sink takes, a solid one needs no packing', () => {

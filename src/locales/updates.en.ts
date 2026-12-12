@@ -11,6 +11,22 @@ export type UpdateNote = [UpdateKind, string];
 /** `ask` puts a question with a rating and a note under the version in Settings › Updates. */
 export const UPDATES: { version: string; date: string; title?: string; notes: UpdateNote[]; ask?: string }[] = [
   {
+    version: '0.14.12',
+    date: '2026-12-12',
+    notes: [
+      [
+        'added',
+        'Settings › Cloud: keep a sealed copy of your worlds in your own Google Drive, OneDrive, Supabase or Firebase project, WebDAV folder or S3 bucket. A code you write down opens them on another device, and only you hold it.',
+      ],
+      [
+        'added',
+        'Two devices changing the same world at once no longer overwrite each other: what each changed is put together, and the Cloud list says when it did.',
+      ],
+      ['added', 'Settings › Interface › Language: Türkçe next to English.'],
+      ['fixed', 'Hand-built factories: “To the pool” was lost after a reload or loading a backup.'],
+    ],
+  },
+  {
     version: '0.14.11',
     date: '2026-12-03',
     notes: [

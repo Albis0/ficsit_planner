@@ -1,0 +1,162 @@
+/* Settings › Cloud: the places a copy can go, then the worlds and what is sent. Real rows, the same look as the rest. */
+.cloud-lead {
+  margin: 4px 0 10px;
+}
+
+.cloud-field {
+  width: min(300px, 100%);
+  height: 36px;
+  padding: 0 10px;
+}
+
+.cloud-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cloud-act > .ghost-button {
+  flex: none;
+  min-width: 96px;
+  width: auto;
+}
+
+.provider,
+.wrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+}
+
+.provider .setting-text,
+.wrow .setting-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.provider .setting-control,
+.wrow .setting-control {
+  flex: none;
+  width: auto;
+}
+
+.provider .ghost-button,
+.wrow .ghost-button {
+  min-width: 0;
+  flex: none;
+}
+
+.prov-ico {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+
+.provider[data-on] {
+  box-shadow: inset 0 0 0 2px var(--ficsit);
+}
+
+.wcheck {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+}
+
+.wrow[data-off] .setting-label {
+  opacity: 0.7;
+}
+
+.cloud-ask {
+  flex-wrap: wrap;
+  box-shadow: inset 0 0 0 2px var(--alert);
+}
+
+.cloud-long {
+  display: inline;
+}
+
+.cloud-text {
+  width: 100%;
+  height: auto;
+  padding: 10px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 13px;
+  resize: vertical;
+}
+
+.cloud-codebox {
+  margin-top: 24px;
+  border-top: 1px solid var(--line-2);
+}
+
+.cloud-code {
+  font-family: var(--mono, ui-monospace, monospace);
+  letter-spacing: 0.04em;
+  user-select: all;
+}
+
+/* Where a file can be dropped: the same job as the button beside it. */
+.drop-zone {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  margin-right: 8px;
+  border: 2px dashed var(--faint);
+  border-radius: 8px;
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.drop-zone[data-over] {
+  border-color: var(--ficsit);
+  color: var(--ficsit);
+}
+
+@media (pointer: coarse) {
+  .drop-zone {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .cloud-long {
+    display: none;
+  }
+
+  .wcheck {
+    width: 44px;
+  }
+
+  .provider,
+  .wrow {
+    gap: 10px;
+  }
+
+  /* Two buttons beside the name don't fit: they take a line of their own. */
+  .provider {
+    flex-wrap: wrap;
+  }
+
+  .provider .setting-control.cloud-act {
+    width: 100%;
+  }
+
+  .prov-ico {
+    width: 44px;
+    height: 44px;
+  }
+
+  .provider .ghost-button,
+  .wrow .ghost-button {
+    padding: 6px 12px;
+    font-size: 15px;
+  }
+}

@@ -2,6 +2,7 @@ import { DEFAULT_GAME, GAME_RANGE, type GameRules } from '../lib/game';
 import { PHONE, useMediaQuery } from '../lib/useMediaQuery';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { useT } from '../lib/i18n';
+import { type Lang, LANGS } from '../lib/lang';
 import {
   ACCENTS,
   clampSetting,
@@ -25,10 +26,11 @@ import { RateInput } from './RateInput';
 import { Dialog } from './Dialog';
 import { Glyph, type GlyphName } from './Glyph';
 import { Preview, SpotContext, type Spot } from './SettingsPreview';
+import { CloudSection } from './CloudSection';
 import { SaveSection } from './SaveSection';
 import { WorldsSection } from './WorldsSection';
 
-type Section = 'layout' | 'floor' | 'colors' | 'interface' | 'worlds' | 'game' | 'save' | 'data' | 'help' | 'updates';
+type Section = 'layout' | 'floor' | 'colors' | 'interface' | 'worlds' | 'game' | 'save' | 'data' | 'cloud' | 'help' | 'updates';
 
 /** The sections in three groups: how the app looks, the game being planned for, the app itself. */
 const GROUPS: { title: 'setGroupLook' | 'setGroupGame' | 'setGroupApp'; items: { id: Section; glyph: GlyphName }[] }[] = [
@@ -53,6 +55,7 @@ const GROUPS: { title: 'setGroupLook' | 'setGroupGame' | 'setGroupApp'; items: {
     title: 'setGroupApp',
     items: [
       { id: 'data', glyph: 'database' },
+      { id: 'cloud', glyph: 'cloud' },
       { id: 'help', glyph: 'help' },
       { id: 'updates', glyph: 'news' },
     ],
@@ -132,6 +135,7 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
     worlds: t('worlds'),
     game: t('setGame'),
     data: t('setData'),
+    cloud: t('setCloud'),
     save: t('saveMenu'),
     help: t('setHelp'),
     updates: t('setUpdates'),
@@ -202,6 +206,7 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
                   )}
                   {section === 'game' && <GameSection />}
                   {section === 'data' && <DataSection />}
+                  {section === 'cloud' && <CloudSection />}
                   {section === 'save' && <SaveSection />}
                   {section === 'help' && <HelpSection />}
                   {section === 'updates' && <UpdatesSection />}
@@ -842,7 +847,8 @@ function UpdatesSection() {
 }
 
 function InterfaceSection() {
-  const { t } = useT();
+  const { t, lang } = useT();
+  const setLang = useStore((s) => s.set);
   const [s, set] = useSettings();
   const asking = usePollsOn();
   return (
@@ -875,6 +881,14 @@ function InterfaceSection() {
       </Row>
       <Row label={t('showLockedSetting')} hint={t('showLockedSettingHint')}>
         <Toggle label={t('showLockedSetting')} on={s.showLocked} onChange={(v) => set({ showLocked: v })} />
+      </Row>
+      <Row label={t('language')} hint={t('languageHint')}>
+        <Choice
+          label={t('language')}
+          value={lang}
+          options={(Object.keys(LANGS) as Lang[]).map((id) => ({ id, label: LANGS[id].name }))}
+          onChange={(v) => setLang({ lang: v })}
+        />
       </Row>
       <Row label={t('decimals')} hint={t('decimalsHint', { example: (100 / 3).toFixed(s.decimals) })}>
         <Choice
@@ -917,6 +931,7 @@ function DataSection() {
   const file = useRef<HTMLInputElement>(null);
   const [note, setNote] = useState<{ ok: boolean; text: string }>();
   const [wipe, setWipe] = useState(false);
+  const [over, setOver] = useState(false);
   const [copies, setCopies] = useState<Backup[]>([]);
   useEffect(() => {
     void listBackups().then(setCopies);
@@ -942,6 +957,24 @@ function DataSection() {
         </button>
       </Row>
       <Row label={t('importPlans')} hint={t('importHint')}>
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: dropping a file is only a shortcut; the button beside it does the same. */}
+        <span
+          className="drop-zone"
+          data-over={over ? '' : undefined}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setOver(true);
+          }}
+          onDragLeave={() => setOver(false)}
+          onDrop={async (e) => {
+            e.preventDefault();
+            setOver(false);
+            const f = e.dataTransfer.files[0];
+            if (f) report(await importFile(f));
+          }}
+        >
+          {t('dropFile')}
+        </span>
         <input
           ref={file}
           type="file"

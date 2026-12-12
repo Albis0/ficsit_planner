@@ -45,8 +45,9 @@ describe('saved state', () => {
   });
 
   test('a saved language this build does not ship falls back to English', () => {
-    expect(mergeState({ lang: 'tr' }, current()).lang).toBe('en');
+    expect(mergeState({ lang: 'xx' }, current()).lang).toBe('en');
     expect(mergeState({ lang: 'en' }, current()).lang).toBe('en');
+    expect(mergeState({ lang: 'tr' }, current()).lang).toBe('tr');
   });
 
   test('equal resource weights survive a reload; saves from before it start by rarity', () => {

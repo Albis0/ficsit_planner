@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { data } from './lib/data';
-import { isLang, type Lang } from './lib/lang';
+import { guessLang, isLang, type Lang } from './lib/lang';
 import { jsonPlanStorage } from './lib/safeStorage';
 import { DEFAULT_EXTRACTION, type ExtractionSettings } from './lib/extraction';
 import type { Aim } from './lib/solution';
@@ -414,6 +414,8 @@ interface State {
   renameWorld: (id: string, name: string) => void;
   /** Never the last one; removing the open world opens another. */
   removeWorld: (id: string) => void;
+  /** Puts a world's contents (from a cloud copy) in its place; one this device doesn't have is added. The followed save stays. */
+  putWorld: (world: ParkedWorld) => boolean;
   /** Puts a factory tab (or, with `power`, a power plant tab) at a new place in the list. */
   moveTab: (id: string, to: number, power?: boolean) => void;
 
@@ -682,7 +684,7 @@ export const useStore = create<State>()(
       const parkOpen = (): ParkedWorld => ({ ...get().world, data: worldOf(get()) });
 
       return {
-        lang: 'en',
+        lang: guessLang(),
         mode: 'factory',
         codexPage: '',
         mapFilter: DEFAULT_MAP_FILTER,
@@ -926,6 +928,19 @@ export const useStore = create<State>()(
           } else if (worlds.some((w) => w.id === id)) set({ worlds: worlds.filter((w) => w.id !== id) });
           else return;
           void forgetSave(id);
+        },
+        putWorld: (next) => {
+          const s = get();
+          if (next.id === s.world.id) {
+            // enter() drops the followed save; this world keeps its own.
+            enter({ ...next, data: { ...next.data, save: s.save } }, s.worlds);
+            return true;
+          }
+          const mine = s.worlds.find((w) => w.id === next.id);
+          if (mine) set({ worlds: s.worlds.map((w) => (w === mine ? { ...next, data: { ...next.data, save: mine.data.save } } : w)) });
+          else if (s.worlds.length + 1 < MAX_WORLDS) set({ worlds: [...s.worlds, next] });
+          else return false;
+          return true;
         },
         moveTab: (id, to, power) => {
           const move = <T extends { id: string }>(list: T[]): T[] | undefined => {

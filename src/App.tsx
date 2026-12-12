@@ -53,6 +53,7 @@ import { fold } from './lib/fold';
 import { useMediaQuery } from './lib/useMediaQuery';
 import { useUndoKeys } from './lib/undoKeys';
 import { startAutoBackup } from './lib/autobackup';
+import { startCloudSync } from './lib/cloud';
 import { startPolls } from './lib/polls';
 import { SaveButton, SaveFlow } from './components/SaveButton';
 import { NewWorldDialog } from './components/NewWorldDialog';
@@ -208,6 +209,7 @@ export default function App() {
   const answered = !!result || !!error;
   useEffect(startPolls, []);
   useEffect(startAutoBackup, []);
+  useEffect(startCloudSync, []);
   useEffect(() => {
     if (!solverReady)
       return bootText(solverLoad === undefined ? t('loadingGame') : `${t('loadingSolver')} ${Math.round(solverLoad * 100)}%`);
