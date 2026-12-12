@@ -616,3 +616,18 @@
   left: 50%;
   transform: translate(-50%, -50%);
 }
+
+/* The language list: sized like the buttons beside it, so a finger can hit it. */
+.setting-control > select {
+  min-width: 170px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-2);
+  background: var(--raised);
+  color: var(--paper);
+  font: 600 16px var(--font-display);
+}
+
+.setting-control > select:hover {
+  border-color: var(--ficsit);
+}
