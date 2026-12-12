@@ -27,7 +27,7 @@ describe('languages', () => {
     });
     if (!REGIONAL.has(lang))
       test(`${lang}: how much is translated`, async () => {
-        expect(Object.keys(await own(lang)).length / Object.keys(en).length).toBeGreaterThan(0.3);
+        expect(Object.keys(await own(lang)).length / Object.keys(en).length).toBeGreaterThan(0.95);
       });
   }
 
