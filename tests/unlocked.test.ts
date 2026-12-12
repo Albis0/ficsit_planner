@@ -17,7 +17,8 @@ const rivalItem = (() => {
 
 beforeEach(() => {
   const plan = newPlan('Factory 1');
-  useStore.setState({ unlocked: [], standardOff: [], plans: [plan], active: plan.id });
+  // Another test file may leave the Power tab open, and edits then go to the plant.
+  useStore.setState({ mode: 'factory', unlocked: [], standardOff: [], plans: [plan], active: plan.id });
 });
 
 describe('unlocked recipes', () => {
