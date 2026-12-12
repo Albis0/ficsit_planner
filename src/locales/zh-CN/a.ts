@@ -2,7 +2,7 @@ import type { Messages } from '../../lib/lang';
 
 export const a: Partial<Messages> = {
   language: '语言',
-  languageHint: '应用里的文字。物品和建筑的名称保持与游戏一致。',
+  languageHint: '应用里的文字。物品和建筑的名称与游戏中该语言的叫法一致。',
   targets: '目标',
   recipes: '配方',
   resources: '资源',

@@ -2,7 +2,7 @@ import type { Messages } from '../../lib/lang';
 
 export const a: Partial<Messages> = {
   language: 'Мова',
-  languageHint: 'Слова в застосунку. Назви предметів і будівель залишаються такими, як у грі.',
+  languageHint: 'Слова в застосунку. Назви предметів і будівель такі, як у самій грі цією мовою.',
   targets: 'Цілі',
   recipes: 'Рецепти',
   resources: 'Ресурси',

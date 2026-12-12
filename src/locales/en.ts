@@ -1,7 +1,7 @@
 /** English is the source language: every other locale must fill the same keys. */
 export const en = {
   language: 'Language',
-  languageHint: 'The words in the app. Item and building names stay as they are in the game.',
+  languageHint: 'The words in the app. Item and building names follow the game’s own language.',
   targets: 'Targets',
   recipes: 'Recipes',
   resources: 'Resources',

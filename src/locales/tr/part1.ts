@@ -2,7 +2,7 @@ import type { Messages } from '../../lib/lang';
 
 export const part1: Partial<Messages> = {
   language: 'Dil',
-  languageHint: 'Uygulamadaki yazıların dili. Eşya ve bina adları oyundaki gibi kalır.',
+  languageHint: 'Uygulamadaki yazıların dili. Eşya ve bina adları oyunun kendi dilindeki gibi gösterilir.',
   targets: 'Hedefler',
   recipes: 'Tarifler',
   resources: 'Kaynaklar',

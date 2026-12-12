@@ -2,7 +2,7 @@ import type { Messages } from '../../lib/lang';
 
 export const a: Partial<Messages> = {
   language: 'Sprache',
-  languageHint: 'Die Wörter in der App. Namen von Gegenständen und Gebäuden bleiben wie im Spiel.',
+  languageHint: 'Die Wörter in der App. Namen von Gegenständen und Gebäuden stehen so da, wie das Spiel sie in dieser Sprache nennt.',
   targets: 'Ziele',
   recipes: 'Rezepte',
   resources: 'Ressourcen',

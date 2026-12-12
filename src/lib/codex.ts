@@ -264,6 +264,7 @@ export function loadCodex(): Promise<CodexData> {
 export function useCodex(): CodexIndex | undefined {
   const [codex, setCodex] = useState(() => (loaded ? indexOf(loaded) : undefined));
   const lang = useStore((s) => s.lang);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: lang is only there to run this again when the language changes
   useEffect(() => {
     if (!codex) loadCodex().then((c) => setCodex(indexOf(c)));
     // The language changed: the entries copied the old names, so make them again.

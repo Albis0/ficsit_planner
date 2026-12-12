@@ -21,7 +21,10 @@ export const UPDATES: { version: string; date: string; title?: string; notes: Up
         'added',
         'Two devices changing the same world at once no longer overwrite each other: what each changed is put together, and the Cloud list says when it did.',
       ],
-      ['added', 'Settings › Interface › Language: 19 languages, from German and French to Japanese, Korean and Thai.'],
+      [
+        'added',
+        'Settings › Interface › Language: 19 languages, from German and French to Japanese, Korean and Thai, with item and building names as the game spells them there.',
+      ],
       ['changed', 'The short 1 to 5 questions are gone, with their switch in Settings › Interface.'],
       ['fixed', 'Hand-built factories: “To the pool” was lost after a reload or loading a backup.'],
     ],

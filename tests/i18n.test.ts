@@ -1,8 +1,12 @@
-import { expect, test } from 'bun:test';
+import { afterAll, expect, test } from 'bun:test';
+import { setGameNames } from '../src/lib/gameNames';
 import fs from 'node:fs';
 import path from 'node:path';
 import { type Lang, LANGS, loadLang } from '../src/lib/lang';
 import { en } from '../src/locales/en';
+
+// Loading a language also renames items; other test files expect the English names back.
+afterAll(() => setGameNames({}));
 
 // Keys looked up through a variable instead of a literal t('...') call.
 const DYNAMIC = [

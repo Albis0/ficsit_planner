@@ -1,4 +1,5 @@
-import { describe, expect, test } from 'bun:test';
+import { afterAll, describe, expect, test } from 'bun:test';
+import { setGameNames } from '../src/lib/gameNames';
 import { guessLang, isLang, LANGS, type Lang, langOf, loadLang } from '../src/lib/lang';
 import { en } from '../src/locales/en';
 
@@ -8,6 +9,9 @@ const others = (Object.keys(LANGS) as Lang[]).filter((l) => l !== 'en');
 const REGIONAL = new Set<string>(['es-419', 'pt-PT']);
 
 const own = async (lang: Lang) => ((await import(`../src/locales/${lang}`)) as { default: Record<string, string> }).default;
+
+// Loading a language also renames items; other test files expect the English names back.
+afterAll(() => setGameNames({}));
 
 describe('languages', () => {
   for (const lang of others) {
