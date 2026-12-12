@@ -890,7 +890,15 @@ function InterfaceSection() {
           ))}
         </select>
       </Row>
-      <Row label={t('decimals')} hint={t('decimalsHint', { example: (100 / 3).toFixed(s.decimals) })}>
+      <Row
+        label={t('decimals')}
+        hint={t('decimalsHint', {
+          example: new Intl.NumberFormat(LANGS[lang].locale, {
+            minimumFractionDigits: s.decimals,
+            maximumFractionDigits: s.decimals,
+          }).format(100 / 3),
+        })}
+      >
         <Choice
           label={t('decimals')}
           value={s.decimals}
