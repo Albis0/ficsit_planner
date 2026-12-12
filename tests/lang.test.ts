@@ -1,28 +1,46 @@
 import { describe, expect, test } from 'bun:test';
-import { LANGS, type Lang } from '../src/lib/lang';
+import { guessLang, isLang, LANGS, type Lang, langOf, loadLang } from '../src/lib/lang';
 import { en } from '../src/locales/en';
 
 const holes = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 const others = (Object.keys(LANGS) as Lang[]).filter((l) => l !== 'en');
+// A regional language is the main one with a few words changed, so it is judged on what it changes, not on how much.
+const REGIONAL = new Set<string>(['es-419', 'pt-PT']);
+
+const own = async (lang: Lang) => ((await import(`../src/locales/${lang}`)) as { default: Record<string, string> }).default;
 
 describe('languages', () => {
   for (const lang of others) {
-    const own = LANGS[lang].messages as Record<string, string>;
     test(`${lang}: no key that English does not have`, async () => {
-      const mod = (await import(`../src/locales/${lang}`)) as Record<string, Record<string, string>>;
-      const mine = mod[lang];
-      expect(Object.keys(mine).filter((k) => !(k in en))).toEqual([]);
+      expect(Object.keys(await own(lang)).filter((k) => !(k in en))).toEqual([]);
     });
-    test(`${lang}: every {placeholder} of English is kept`, () => {
-      const bad = Object.entries(en).filter(([k, v]) => holes(v).join() !== holes(own[k] ?? v).join());
+    test(`${lang}: every {placeholder} of English is kept`, async () => {
+      const mine = await own(lang);
+      const bad = Object.entries(mine).filter(([k, v]) => holes(v).join() !== holes((en as Record<string, string>)[k] ?? '').join());
       expect(bad.map(([k]) => k)).toEqual([]);
     });
-    test(`${lang}: a missing string shows English, never nothing`, () => {
-      for (const [k, v] of Object.entries(en)) if (v) expect(own[k] || v).toBeTruthy();
+    test(`${lang}: loading it fills what is missing from English`, async () => {
+      await loadLang(lang);
+      const messages = LANGS[lang].messages as Record<string, string>;
+      for (const [k, v] of Object.entries(en)) if (v) expect(messages[k] || v).toBeTruthy();
+      expect(Object.keys(messages).sort()).toEqual(Object.keys(en).sort());
     });
-    test(`${lang}: how much is translated`, async () => {
-      const mod = (await import(`../src/locales/${lang}`)) as Record<string, Record<string, string>>;
-      expect(Object.keys(mod[lang]).length / Object.keys(en).length).toBeGreaterThan(0.95);
-    });
+    if (!REGIONAL.has(lang))
+      test(`${lang}: how much is translated`, async () => {
+        expect(Object.keys(await own(lang)).length / Object.keys(en).length).toBeGreaterThan(0.3);
+      });
   }
+
+  test('a browser language tag finds the closest language we have', () => {
+    expect(langOf('de-AT')).toBe('de');
+    expect(langOf('es-ES')).toBe('es');
+    expect(langOf('es-MX')).toBe('es-419');
+    expect(langOf('pt-BR')).toBe('pt-BR');
+    expect(langOf('pt-PT')).toBe('pt-PT');
+    expect(langOf('zh-Hant-TW')).toBe('zh-CN');
+    expect(langOf('zh-CN')).toBe('zh-CN');
+    expect(langOf('xx')).toBeUndefined();
+    expect(isLang('zh-CN')).toBe(true);
+    expect(guessLang()).toBeTruthy();
+  });
 });

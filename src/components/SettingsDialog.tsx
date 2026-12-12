@@ -2,7 +2,7 @@ import { DEFAULT_GAME, GAME_RANGE, type GameRules } from '../lib/game';
 import { PHONE, useMediaQuery } from '../lib/useMediaQuery';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { useT } from '../lib/i18n';
-import { type Lang, LANGS } from '../lib/lang';
+import { type Lang, LANGS, loadLang } from '../lib/lang';
 import {
   ACCENTS,
   clampSetting,
@@ -883,12 +883,20 @@ function InterfaceSection() {
         <Toggle label={t('showLockedSetting')} on={s.showLocked} onChange={(v) => set({ showLocked: v })} />
       </Row>
       <Row label={t('language')} hint={t('languageHint')}>
-        <Choice
-          label={t('language')}
+        <select
+          aria-label={t('language')}
           value={lang}
-          options={(Object.keys(LANGS) as Lang[]).map((id) => ({ id, label: LANGS[id].name }))}
-          onChange={(v) => setLang({ lang: v })}
-        />
+          onChange={(e) => {
+            const v = e.target.value as Lang;
+            void loadLang(v).then(() => setLang({ lang: v }));
+          }}
+        >
+          {(Object.keys(LANGS) as Lang[]).map((id) => (
+            <option key={id} value={id} lang={id}>
+              {LANGS[id].name}
+            </option>
+          ))}
+        </select>
       </Row>
       <Row label={t('decimals')} hint={t('decimalsHint', { example: (100 / 3).toFixed(s.decimals) })}>
         <Choice

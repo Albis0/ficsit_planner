@@ -6,4 +6,4 @@ import { part4 } from './part4';
 import { part5 } from './part5';
 
 /** Turkish. A string left out here shows in English; tests/lang.test.ts keeps keys and {placeholders} in step with English. */
-export const tr: Partial<Messages> = { ...part1, ...part2, ...part3, ...part4, ...part5 };
+export default { ...part1, ...part2, ...part3, ...part4, ...part5 } satisfies Partial<Messages>;

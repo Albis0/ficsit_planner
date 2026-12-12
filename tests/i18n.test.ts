@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import fs from 'node:fs';
 import path from 'node:path';
-import { LANGS } from '../src/lib/lang';
+import { type Lang, LANGS, loadLang } from '../src/lib/lang';
 import { en } from '../src/locales/en';
 
 // Keys looked up through a variable instead of a literal t('...') call.
@@ -80,13 +80,15 @@ test('every string is used somewhere', () => {
   expect(unused).toEqual([]);
 });
 
-test('every language fills every key', () => {
+test('every language fills every key', async () => {
+  await Promise.all((Object.keys(LANGS) as Lang[]).map(loadLang));
   for (const { messages } of Object.values(LANGS)) expect(Object.keys(messages).sort()).toEqual(Object.keys(en).sort());
 });
 
 const slots = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
-test('every language keeps the {placeholders} of the English text', () => {
+test('every language keeps the {placeholders} of the English text', async () => {
+  await Promise.all((Object.keys(LANGS) as Lang[]).map(loadLang));
   for (const [code, { messages }] of Object.entries(LANGS)) {
     for (const [key, text] of Object.entries(messages)) {
       if (typeof text === 'string') expect([code, key, slots(text)]).toEqual([code, key, slots((en as Record<string, string>)[key])]);

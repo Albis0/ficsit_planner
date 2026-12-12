@@ -57,16 +57,21 @@ import './lib/install';
 // Highlights glide between picks in a row of choices.
 import './lib/slide';
 import { bootDone } from './lib/boot';
+import { loadLang } from './lib/lang';
+import { useStore } from './store';
 import { startSolver } from './lib/solverClient';
 
 // The solver loads while the page does; the opening screen goes once the app says it is ready, or after 20 seconds.
 startSolver();
 setTimeout(bootDone, 20000);
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <ErrorBoundary>
-      <App />
-    </ErrorBoundary>
-  </StrictMode>,
+// The saved language is fetched before the first screen, so nothing shows in English and then changes.
+loadLang(useStore.getState().lang).finally(() =>
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
+    </StrictMode>,
+  ),
 );
