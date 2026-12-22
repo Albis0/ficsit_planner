@@ -38,7 +38,7 @@ export const c2: Partial<Messages> = {
   calcOutput: 'Výstup',
   calcPower: 'Energia',
   calcPowerMul: 'Spotreba energie',
-  calcShards: 'Energetické úlomky',
+  calcShards: 'Elektrický úlomok',
   calcPerPart: 'Energia na diel',
   calcOverclockNote: '{name}: {base} MW pri 100 %.',
   sloopSlotN: 'Slot pre somersloop {n}',

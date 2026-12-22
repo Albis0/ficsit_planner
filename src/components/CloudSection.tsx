@@ -99,12 +99,12 @@ const NAME = {
 
 const kb = (bytes: number) => `${Math.max(1, Math.round(bytes / 1024))} KB`;
 /** The time of day today; the date as well for anything older. */
-const when = (at: number) => {
+const when = (at: number, locale: string) => {
   const d = new Date(at);
   const today = new Date().toDateString() === d.toDateString();
   return today
-    ? d.toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit', hour12: false })
-    : d.toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' });
+    ? d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', hour12: false })
+    : d.toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' });
 };
 
 const hostOf = (p: Provider): string => {
@@ -122,7 +122,7 @@ type Ask = { id: string; name: string; kind: 'older' | 'differs'; cloud: number;
 
 /** Settings › Cloud: where the copies of the worlds are kept, which worlds go there by themselves, and the code that opens them. */
 export function CloudSection() {
-  const { t } = useT();
+  const { t, locale } = useT();
   const cv = useCloud();
   const world = useStore((s) => s.world);
   const parked = useStore((s) => s.worlds);
@@ -447,16 +447,16 @@ export function CloudSection() {
         const noted =
           note && Date.now() - note.at < 600_000
             ? note.kind === 'updated'
-              ? t('cloudUpdatedFrom', { time: when(note.at) })
+              ? t('cloudUpdatedFrom', { time: when(note.at, locale) })
               : note.clashes
-                ? t('cloudMergedClash', { time: when(note.at), n: note.clashes })
-                : t('cloudMerged', { time: when(note.at) })
+                ? t('cloudMergedClash', { time: when(note.at, locale), n: note.clashes })
+                : t('cloudMerged', { time: when(note.at, locale) })
             : '';
         const hint = sending
           ? t('cloudSending')
           : cv.fail[w.id]
             ? failText[cv.fail[w.id]]
-            : noted || (rec && rec.rev > 0 ? t('cloudSent', { time: when(rec.at), size: kb(rec.size) }) : t('cloudNotSent'));
+            : noted || (rec && rec.rev > 0 ? t('cloudSent', { time: when(rec.at, locale), size: kb(rec.size) }) : t('cloudNotSent'));
         return (
           <div className="setting wrow" key={w.id} data-off={auto ? undefined : ''}>
             <label className="wcheck">
@@ -484,7 +484,7 @@ export function CloudSection() {
           <span className="wcheck" />
           <div className="setting-text">
             <span className="setting-label world-name">{w.name}</span>
-            <span className="setting-hint">{t('cloudOnlyThere', { time: when(w.at) })}</span>
+            <span className="setting-hint">{t('cloudOnlyThere', { time: when(w.at, locale) })}</span>
           </div>
           <div className="setting-control">
             <button type="button" className="ghost-button" disabled={cv.busy.includes(id)} onClick={() => void load(id, w.name)}>
@@ -523,7 +523,7 @@ export function CloudSection() {
             <span className="setting-label">{ask.kind === 'older' ? t('cloudOlderTitle') : t('cloudDiffersTitle')}</span>
             <span className="setting-hint">
               {ask.kind === 'older'
-                ? t('cloudOlderHint', { name: ask.name, cloud: when(ask.cloud), mine: when(ask.mine) })
+                ? t('cloudOlderHint', { name: ask.name, cloud: when(ask.cloud, locale), mine: when(ask.mine, locale) })
                 : t('cloudDiffersHint', { name: ask.name })}
             </span>
           </div>

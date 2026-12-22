@@ -403,7 +403,7 @@ function NodePanel({ host, node, calc }: { host: ModelHost; node: MNode; calc?: 
                   aria-checked={x.id === node.extractor}
                   onClick={() => change({ extractor: x.id })}
                 >
-                  {minerLabel(name(x))}
+                  {minerLabel(x)}
                 </button>
               ))}
             </div>

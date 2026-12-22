@@ -609,8 +609,8 @@ function ColorsSection() {
               role="radio"
               aria-checked={s.colors.accent === a.value}
               className="swatch"
-              title={a.name}
-              aria-label={a.name}
+              title={t(a.name)}
+              aria-label={t(a.name)}
               style={{ ['--swatch' as string]: a.value }}
               onClick={() =>
                 set({
@@ -762,8 +762,8 @@ function HelpSection() {
 const KINDS: UpdateKind[] = ['added', 'changed', 'fixed'];
 /** "… Thanks to u/someone." at the end of a note: shown apart, quieter. */
 const CREDIT = /\s*Thanks to (.+?)\.?$/;
-const DAY = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', year: 'numeric' });
-const day = (iso: string) => DAY.format(new Date(`${iso}T12:00:00`));
+const day = (iso: string, locale: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
 
 /** One version's notes, under New, Improved and Fixed. */
 function UpdateNotes({ notes }: { notes: UpdateNote[] }) {
@@ -796,7 +796,7 @@ function UpdateNotes({ notes }: { notes: UpdateNote[] }) {
 
 /** The latest version in full, earlier ones folded to a line each under their 0.x heading. Opening it clears the dot on the gear. */
 function UpdatesSection() {
-  const { t } = useT();
+  const { t, locale } = useT();
   const set = useStore((s) => s.set);
   useEffect(() => {
     set({ seenUpdates: LATEST_UPDATE });
@@ -815,7 +815,7 @@ function UpdatesSection() {
       <section className="update latest">
         <header className="update-head">
           <span className="update-version">{latest.version}</span>
-          <time dateTime={latest.date}>{day(latest.date)}</time>
+          <time dateTime={latest.date}>{day(latest.date, locale)}</time>
         </header>
         {latest.title && <h4 className="update-name">{latest.title}</h4>}
         <UpdateNotes notes={latest.notes} />
@@ -827,7 +827,7 @@ function UpdatesSection() {
             <details key={u.version} className="update">
               <summary className="update-head">
                 <span className="update-version">{u.version}</span>
-                <time dateTime={u.date}>{day(u.date)}</time>
+                <time dateTime={u.date}>{day(u.date, locale)}</time>
                 <span className="update-count">{u.notes.length === 1 ? t('oneChange') : t('changeCount', { n: u.notes.length })}</span>
               </summary>
               <UpdateNotes notes={u.notes} />
@@ -843,7 +843,7 @@ function UpdatesSection() {
 }
 
 function InterfaceSection() {
-  const { t, lang } = useT();
+  const { t, lang, locale } = useT();
   const setLang = useStore((s) => s.set);
   const [s, set] = useSettings();
   return (
@@ -864,7 +864,7 @@ function InterfaceSection() {
               style={{ ['--font-display' as string]: f.display, ['--font-body' as string]: f.body }}
               onClick={() => set({ font: f.id })}
             >
-              <span className="font-sample">FICSIT 1,234.5</span>
+              <span className="font-sample">FICSIT {new Intl.NumberFormat(locale).format(1234.5)}</span>
               <span className="font-name">{f.name}</span>
             </button>
           ))}
@@ -934,7 +934,7 @@ const progressWords = (p: Progress, t: ReturnType<typeof useT>['t']) =>
     .join(' · ');
 
 function DataSection() {
-  const { t } = useT();
+  const { t, locale } = useT();
   const { settings, set, dir, setDir } = useContext(Draft)!;
   const file = useRef<HTMLInputElement>(null);
   const [note, setNote] = useState<{ ok: boolean; text: string }>();
@@ -1027,7 +1027,7 @@ function DataSection() {
           {copies.map((c) => (
             <Row
               key={c.at}
-              label={`${new Date(c.at).toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' })} · ${c.factories === 1 ? t('oneFactory') : t('nFactories', { count: c.factories })}`}
+              label={`${new Date(c.at).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' })} · ${c.factories === 1 ? t('oneFactory') : t('nFactories', { count: c.factories })}`}
             >
               <button type="button" className="ghost-button" onClick={() => report(importData(c.file))}>
                 <Glyph name="upload" size={18} />

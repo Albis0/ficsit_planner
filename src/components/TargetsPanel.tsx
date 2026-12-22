@@ -259,12 +259,10 @@ export function TargetsPanel({ result }: { result?: SolveResult }) {
 
 /** The miner, purity and clock again, folded to a line: in a narrow panel they sit here, not a tab away. */
 function MiningFold() {
-  const { t, name, num } = useT();
+  const { t, num } = useT();
   const { ex } = useExtraction();
   const miner = MINERS.find((m) => m.id === ex.miner);
-  const summary = [miner && minerLabel(name(miner)), t(ex.purity), `${num(Math.round(ex.clock * 10000) / 100)}%`]
-    .filter(Boolean)
-    .join(' · ');
+  const summary = [miner && minerLabel(miner), t(ex.purity), `${num(Math.round(ex.clock * 10000) / 100)}%`].filter(Boolean).join(' · ');
   return (
     <Fold id="mining" title={t('extraction')} summary={summary} className="mining">
       <ExtractionControls />

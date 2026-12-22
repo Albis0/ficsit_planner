@@ -17,7 +17,7 @@ export function useExtraction() {
 }
 
 export function ExtractionControls() {
-  const { t, name } = useT();
+  const { t } = useT();
   const showLocked = useStore((s) => s.settings.showLocked);
   const { ex, setEx, tier } = useExtraction();
 
@@ -35,7 +35,7 @@ export function ExtractionControls() {
             onClick={() => setEx({ miner: m.id })}
           >
             <Icon id={m.id} size={44} />
-            <span>{minerLabel(name(m))}</span>
+            <span>{minerLabel(m)}</span>
           </button>
         ))}
       </div>

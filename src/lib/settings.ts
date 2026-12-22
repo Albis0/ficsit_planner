@@ -1,4 +1,5 @@
 import { DEFAULT_GAME, type GameRules } from './game';
+import type { StringKey } from './lang';
 /** Where the panel (targets, recipes, resources) sits around the factory floor. */
 export type PanelSide = 'top' | 'left' | 'right';
 
@@ -198,11 +199,11 @@ export function settingsStyle(s: Settings): Record<string, string> {
 }
 
 /** Accent presets, each a colour already in the game's palette. */
-export const ACCENTS: { name: string; value: string }[] = [
-  { name: 'FICSIT orange', value: '#fa9549' },
-  { name: 'Hazard yellow', value: '#f2c230' },
-  { name: 'Coolant blue', value: '#4aa3df' },
-  { name: 'Biomass green', value: '#7fc25a' },
-  { name: 'Ficsonium violet', value: '#b98cf2' },
-  { name: 'Somersloop pink', value: '#f27ad2' },
+export const ACCENTS: { name: StringKey; value: string }[] = [
+  { name: 'accentOrange', value: '#fa9549' },
+  { name: 'accentYellow', value: '#f2c230' },
+  { name: 'accentBlue', value: '#4aa3df' },
+  { name: 'accentGreen', value: '#7fc25a' },
+  { name: 'accentViolet', value: '#b98cf2' },
+  { name: 'accentPink', value: '#f27ad2' },
 ];

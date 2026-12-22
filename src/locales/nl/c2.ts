@@ -38,7 +38,7 @@ export const c2: Partial<Messages> = {
   calcOutput: 'Uitvoer',
   calcPower: 'Stroom',
   calcPowerMul: 'Stroomverbruik',
-  calcShards: 'Power shards',
+  calcShards: 'Energiefragment',
   calcPerPart: 'Stroom per onderdeel',
   calcOverclockNote: '{name}: {base} MW op 100%.',
   sloopSlotN: 'Somersloop-plek {n}',

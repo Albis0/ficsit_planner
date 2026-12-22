@@ -19,13 +19,13 @@ export const part3: Partial<Messages> = {
   howToMake: 'Nasıl yapılır',
   handCraft: 'Elle yapılabilir',
   altShort: 'Alt.',
-  fromHardDrive: 'Bir sabit diskten',
+  fromHardDrive: 'Bir Harddiskten',
   fromMam: 'MAM: {tree}',
   unlockedBy: 'Şunla açılır',
   whereMilestone: 'Tier {tier} kilometre taşı',
   whereHub: 'HUB yükseltmesi',
   whereMam: 'MAM, {tree}',
-  whereHardDrive: 'Sabit disk',
+  whereHardDrive: 'Harddisk',
   whereShop: 'AWESOME Shop',
   craftedAt: 'Equipment Workshop’ta yapılır',
   burnedIn: 'Şurada yakılır',
@@ -56,7 +56,7 @@ export const part3: Partial<Messages> = {
   deliverTitle: 'HUB’a teslim et',
   hardDriveTitle: 'Nasıl elde edilir',
   hardDriveText:
-    'Bir düşme alanından aldığın sabit diski MAM’de tara. Her tarama, binalarını ve parçalarını açtığın alternatifler arasından bir seçim sunar.',
+    'Bir düşme alanından aldığın Harddiski MAM’de tara. Her tarama, binalarını ve parçalarını açtığın alternatifler arasından bir seçim sunar.',
   theRecipe: 'Tarif',
   comparedTo: 'Standart tarif',
   youGet: 'Elde edersin',
@@ -66,7 +66,7 @@ export const part3: Partial<Messages> = {
   extra_slots: '{n} envanter yuvası daha',
   extra_arm: '{n} el yuvası daha',
   extra_scan: 'Kaynak tarayıcı şunları bulur: {list}',
-  extra_overclock: 'Power shard ile hız aşırtma',
+  extra_overclock: 'Güç Parçası ile hız aşırtma',
   extra_sloops: 'Üretim binalarında somersloop güçlendirmesi',
   extra_map: 'Harita',
   extra_blueprints: 'Planlar',
@@ -78,7 +78,7 @@ export const part3: Partial<Messages> = {
   calcOutput: 'Çıktı',
   calcPower: 'Güç',
   calcPowerMul: 'Güç kullanımı',
-  calcShards: 'Power shard',
+  calcShards: 'Güç Parçası',
   calcPerPart: 'Parça başına güç',
   calcOverclockNote: '{name}: %100’de {base} MW.',
   sloopSlotN: 'Somersloop yuvası {n}',
@@ -124,15 +124,15 @@ export const part3: Partial<Messages> = {
   bestPoints: 'Parça başına en çok puan',
   pointsPerMin: 'Dakikada puan',
   pointsPerHour: 'Saatte puan',
-  guide_overclock: 'Saat hızı ve power shard’lar',
+  guide_overclock: 'Saat hızı ve Güç Parçaları',
   guide_sloops: 'Somersloop’lar',
   guide_nodes: 'Kaynak düğümleri ve madenciler',
   guide_fuel: 'Yakıt ve jeneratörler',
   guide_transport: 'Taşıma',
   guide_world: 'Dünya kaynakları',
-  guide_sink: 'AWESOME Sink puanları',
+  guide_sink: 'AVESOME Parçalayıcı puanları',
   guideText_overclock:
-    'Saat hızını değiştirmedikçe her makine %100’de çalışır. Onu %1’e kadar düşürmek yavaşlatır ve güç tasarrufu sağlar. %100’ün üstüne çıkmak power shard ister: üstüne eklenen her %50 için bir tane, yani üç shard %250’ye ulaştırır. Hız aşırtma, MAM’deki Overclock Production araştırmasıyla açılır.\n\nGüç, hızla orantılı artmaz. Saatin 1,32. kuvvetini izler; yani %250’deki bir makine 2,5 kat üretir ama yaklaşık 3,4 kat güç harcar. Tersinden, %50’deki iki makine %100’deki bir makine kadar üretir ve gücün yaklaşık %80’ini harcar. Saati düşürmek güç, yükseltmek bina ve zemin alanı kazandırır.\n\nÇıkarıcılar shard’ı aynı şekilde alır; saf bir düğümdeki Miner Mk.3 böyle dakikada 1.200 cevhere ulaşır. Jeneratörler farklıdır: çıktıları ve yakıt kullanımları saatle düz bir çizgide artar.',
+    'Saat hızını değiştirmedikçe her makine %100’de çalışır. Onu %1’e kadar düşürmek yavaşlatır ve güç tasarrufu sağlar. %100’ün üstüne çıkmak Güç Parçası ister: üstüne eklenen her %50 için bir tane, yani üç parça %250’ye ulaştırır. Hız aşırtma, MAM’deki Hız Aşırtma Üretimi araştırmasıyla açılır.\n\nGüç, hızla orantılı artmaz. Saatin 1,32. kuvvetini izler; yani %250’deki bir makine 2,5 kat üretir ama yaklaşık 3,4 kat güç harcar. Tersinden, %50’deki iki makine %100’deki bir makine kadar üretir ve gücün yaklaşık %80’ini harcar. Saati düşürmek güç, yükseltmek bina ve zemin alanı kazandırır.\n\nÇıkarıcılar parçaları aynı şekilde alır; saf bir düğümdeki Madenci V.3 böyle dakikada 1.200 cevhere ulaşır. Jeneratörler farklıdır: çıktıları ve yakıt kullanımları saatle düz bir çizgide artar.',
   guideText_sloops:
     'Somersloop’lar haritanın çevresinde bulunan uzaylı eserleridir. Bir üretim binasının yuvasına takıldıklarında onu güçlendirirler: dolu her yuva payını ekler ve tam takım, aynı girdilerle binanın ürettiğini iki katına çıkarır. Güçlendirme, MAM’deki Production Amplifier araştırmasıyla açılır.\n\nBedeli güçtür. Güç, desteğin karesiyle artar: yuvaların yarısı doluyken çıktı 1,5 kat, güç 2,25 kat olur; tam takımda çıktı iki kat, güç dört kat olur.\n\nSomersloop’lar ayrıca araştırmalar ve Alien Power Augmenter için de harcanır, bu yüzden her biri değerlidir. Planlayıcıda makine paneli ve Otomatik yerleştir, onları en çok kazandırdıkları yere koyar.',
   guideText_nodes:
@@ -144,7 +144,7 @@ export const part3: Partial<Messages> = {
   guideText_world:
     'Haritadaki her düğüm toplandı: dünyanın dakikada verebileceği her kaynağın en çoğu; her düğüm en iyi çıkarıcıyla, tam hız aşırtmada kazılıyor. Su, sınırı olmayan tek kaynaktır.\n\nBir kaynağın sınırını boş bıraktığında planlayıcı bu sınırları kullanır. Tarif seçerken kıt kaynakları da daha pahalı sayar; bu yüzden bir plan uranyum ya da SAM’den önce demire ve kireç taşına yaslanır.',
   guideText_sink:
-    'AWESOME Sink, puan değeri olan her parçayı alır ve AWESOME Shop’ta bir şeyler satın alan FICSIT Kuponları için puanları toplar. Her parçanın sabit bir değeri vardır: sade parçalar birkaç puan, karmaşık olanlar binlerce puan eder.\n\nHer kupon bir öncekinden daha çok puan ister; bu yüzden değerli parçaların düzenli akışı tek seferlik bir yığından iyidir. Nükleer atık gibi puan değeri olmayan eşyalar içeri giremez.',
+    'AVESOME Parçalayıcı, puan değeri olan her parçayı alır ve AWESOME Shop’ta bir şeyler satın alan FICSIT Kuponları için puanları toplar. Her parçanın sabit bir değeri vardır: sade parçalar birkaç puan, karmaşık olanlar binlerce puan eder.\n\nHer kupon bir öncekinden daha çok puan ister; bu yüzden değerli parçaların düzenli akışı tek seferlik bir yığından iyidir. Nükleer atık gibi puan değeri olmayan eşyalar içeri giremez.',
 
   setHelp: 'Yardım',
   setGame: 'Oyun ayarları',
@@ -156,7 +156,7 @@ export const part3: Partial<Messages> = {
     'Tariflerin aldığı miktar. Katı girdiler tam eşyaya yuvarlanır, sıvılar yuvarlanmaz; paketlenmiş sıvılı tarifler olduğu gibi kalır.',
   gamePower: 'Güç kullanımı',
   gamePowerHint: 'Makinelerin ve çıkarıcıların çektiği. Jeneratörler aynı üretir.',
-  gameElevator: 'Space Elevator maliyeti',
+  gameElevator: 'Uzay Asansörü maliyeti',
   gameElevatorHint: 'Her aşamanın Codex’te istediği.',
   setUpdates: 'Güncellemeler',
   newUpdates: 'Yeni güncellemeler',
@@ -187,7 +187,7 @@ export const part3: Partial<Messages> = {
   helpText_rawInput:
     'Planın ihtiyaç duyduğu ham kaynaklar. Birine yeni bir sayı yazarak onu sabitle; hedefler o kadarın yapabildiğine göre ölçeklenir. Bir sabitleme, o kaynaktan daha çok isteyen işaretli bir alternatifi dışarıda tutabilir; plan onu söyler.',
   helpText_inventory:
-    'Kaç somersloop ve power shard’ın olduğu. Otomatik yerleştir, onları en çok makine ya da güç kazandırdıkları yere harcar.',
+    'Kaç somersloop ve Güç Parçan olduğu. Otomatik yerleştir, onları en çok makine ya da güç kazandırdıkları yere harcar.',
   helpText_take:
     'Bir fabrika sekmesinin başka birinden aldığı eşya. Diğer sekme onu kendi ürünlerinin üstüne yapar ve iki zemin de bağlantıyı gösterir (… kaynağı ve … hedefi). Kaynağı kartta seç; kaynağı silersen eşya sadece elde olur.',
   helpPool: 'Havuz',
@@ -204,10 +204,10 @@ export const part3: Partial<Messages> = {
   helpText_split:
     'Bir bandın birkaç makineyi beslediği ya da birkaç bandın buluştuğu yer. Bir bandın taşıdığından fazlasına ihtiyaç duyan bir bant, o kadar bant yan yana görünür; sayı etiketinde yazar, örneğin “3 × Mk.5”.',
   helpText_useAll:
-    'Elinden geldiğince çok somersloop ve power shard yerleştirir: önce her boş somersloop yuvası, sonra makinelerdeki shard’lar, sonra kalanlar madencilere ve pompalara; böylece onlardan daha az gerekir. Hiçbir işe yaramayacakları yerde bazıları kullanılmadan kalabilir.',
+    'Elinden geldiğince çok somersloop ve Güç Parçası yerleştirir: önce her boş somersloop yuvası, sonra makinelerdeki parçalar, sonra kalanlar madencilere ve pompalara; böylece onlardan daha az gerekir. Hiçbir işe yaramayacakları yerde bazıları kullanılmadan kalabilir.',
   helpText_share:
     'Ekrandaki sekmenin bir bağlantısını kopyalar: onu çalıştıran enerji santralleriyle bir fabrika, ya da fabrikalarıyla bir santral. Bağlantı planın tamamını taşır, bu yüzden hiçbir şey yüklenmez; açan kişi yeni bir sekme olarak bir kopya alır.',
-  helpText_recipes: 'Standart tarifler açık. Sabit disklerde bulduğun alternatifleri aç; planlayıcı en iyi karışımı seçer.',
+  helpText_recipes: 'Standart tarifler açık. Harddisklerde bulduğun alternatifleri aç; planlayıcı en iyi karışımı seçer.',
   helpText_resources:
     'Ulaşabileceğin her ham kaynağın ne kadarı için sınırlar ve çıkarıcıları hangi madenci ve saatle sayacağı. Optimize, Nadirliğe göre kıt kaynakları önce korur; Hepsi eşit hepsini aynı sayar; En az bina bina sayısını düşük tutar.',
   helpText_surplus:
@@ -273,7 +273,7 @@ export const part3: Partial<Messages> = {
   lessBuildings: '%{n} daha az bina',
   clockTitle: 'Saat hızı',
   readOverclock: 'Saat hızı nasıl çalışır',
-  elevatorTitle: 'Space Elevator',
+  elevatorTitle: 'Uzay Asansörü',
   elevatorPhases: 'Aşamalar',
   phaseN: 'Aşama {n}',
   phaseTier: 'Tier {tier}’ı açar',

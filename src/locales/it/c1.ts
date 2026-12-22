@@ -247,7 +247,7 @@ export const c1: Partial<Messages> = {
   whereMilestone: 'Traguardo di livello {tier}',
   whereHub: 'Potenziamento HUB',
   whereMam: 'MAM, {tree}',
-  whereHardDrive: 'Hard disk',
+  whereHardDrive: 'Disco rigido',
   whereShop: 'Negozio AWESOME',
   craftedAt: 'Prodotto nell’Officina di equipaggiamento',
   burnedIn: 'Bruciato in',

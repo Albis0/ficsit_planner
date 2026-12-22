@@ -20,6 +20,6 @@ export function useT() {
     // Too small to show at this many decimals is zero, never "-0".
     const tiny = 0.5 * 10 ** -decimals;
     const num = (n: number) => (Math.abs(n) >= 1000 ? whole.format(n) : nf.format(Math.abs(n) < tiny ? 0 : n));
-    return { t, name, num, lang };
+    return { t, name, num, lang, locale };
   }, [lang, decimals]);
 }

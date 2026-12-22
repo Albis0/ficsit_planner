@@ -256,7 +256,9 @@ function GeneratorNode({ id, data: d, selected }: NodeProps) {
       <div className="machine-body">
         <Icon id={use.recipe.machine} size={60} className="machine-icon" />
         <span className="machine-info">
-          <span className="machine-type">{name(gen)}</span>
+          <span className="machine-type" title={name(gen)}>
+            {name(gen)}
+          </span>
           <RunLine clocks={use.clocks} />
           <span className="machine-mods">
             {use.shards > 0 && <span className="mod-badge shard">{use.shards} ◆</span>}
@@ -297,7 +299,9 @@ function MachineNode(props: NodeProps) {
       <div className="machine-body">
         <Icon id={recipe.machine} size={60} className="machine-icon" />
         <span className="machine-info">
-          <span className="machine-type">{name(data.machines[recipe.machine])}</span>
+          <span className="machine-type" title={name(data.machines[recipe.machine])}>
+            {name(data.machines[recipe.machine])}
+          </span>
           {/* Count and clock read as one: "3 × 83.33%" is three machines at 83.33% each. */}
           <RunLine clocks={use.clocks} />
           <span className="machine-mods">
@@ -421,7 +425,7 @@ function EndpointNode({ id, data: d }: NodeProps) {
             <span className="endpoint-extract" title={`${ex.built}× ${name(ex.extractor)}`}>
               <Icon id={ex.extractor.id} size={20} />
               {/* A miner is its mark on its own ("8× Mk.3"), so the line fits beside the amount. */}
-              {ex.built}× {minerLabel(name(ex.extractor))}
+              {ex.built}× {minerLabel(ex.extractor)}
             </span>
           )}
         </span>
@@ -469,7 +473,9 @@ function PowerNode({ id, data: d }: NodeProps) {
         <span className="consumer-kind">
           {tone === 'chain' ? t('fuelChain') : tone === 'other' ? t('otherLoad') : tone === 'out' ? t('gridOut') : t('planName')}
         </span>
-        <span className="consumer-name">{label}</span>
+        <span className="consumer-name" title={label}>
+          {label}
+        </span>
         <span className="consumer-mw">
           {num(mw)}
           <small>MW</small>

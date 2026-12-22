@@ -292,7 +292,9 @@ function Machine({ data: d, selected }: { data: PartData; selected: boolean }) {
       <div className="machine-body">
         <Icon id={recipe.machine} size={60} className="machine-icon" />
         <span className="machine-info">
-          <span className="machine-type">{name(data.machines[recipe.machine] ?? { name: recipe.machine })}</span>
+          <span className="machine-type" title={name(data.machines[recipe.machine] ?? { name: recipe.machine })}>
+            {name(data.machines[recipe.machine] ?? { name: recipe.machine })}
+          </span>
           {auto && count <= 1e-9 ? (
             <span className="machine-run">
               <span className="auto-tag">{t('autoCount')}</span>
@@ -340,7 +342,7 @@ function Endpoint({ data: d, selected }: { data: PartData; selected: boolean }) 
     const e = extractorById.get(n.extractor);
     item = n.item;
     kind = 'raw';
-    label = e ? minerLabel(name(e)) : '';
+    label = e ? minerLabel(e) : '';
     if (e?.purity) label += ` · ${t(n.purity ?? 'normal')}`;
     // On a belt, or left over where the miner has none.
     rate = (calc?.outs[0] ?? 0) + (calc?.spare?.[0] ?? 0) + (calc?.unused ?? 0);

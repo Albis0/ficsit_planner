@@ -4,6 +4,7 @@
 //   bun run sweep                      everything, every size (builds first)
 //   bun run sweep -- --quick           a sample of each part, for CI
 //   bun run sweep -- --sizes=phone --only=codex
+//   node e2e/sweep.mjs --lang=de --name=de    the same screens in another language
 //   node e2e/sweep.mjs --browser=webkit    Safari's engine (or firefox); install it first with
 //                                          node node_modules/playwright-core/cli.js install webkit firefox
 //
@@ -41,7 +42,7 @@ const sample = (list, n) => (QUICK ? list.filter((_, i) => i % Math.ceil(list.le
 // Saved state the app reads on start: straight into a factory, a plant or a setting, with no first-run question.
 const saved = (state) =>
   JSON.stringify({
-    state: { onboarded: true, tier: 9, lang: 'en', ...state, settings: state.settings },
+    state: { onboarded: true, tier: 9, lang: arg('lang', 'en'), ...state, settings: state.settings },
     version: 4,
   });
 // A Manual factory with the floor of the factory worked out for a product (10 a minute) on it.

@@ -16,7 +16,7 @@ export const c1: Partial<Messages> = {
   mapGroup_plants: 'Plantes',
   mapGroup_creatures: 'Créatures',
   layer_sloop: 'Somersloop',
-  layer_sphere: 'Sphère Mercer',
+  layer_sphere: 'Sphère de Mercer',
   layer_pod: 'Site d’écrasement',
   layer_slug1: 'Limace d’énergie bleue',
   layer_slug2: 'Limace d’énergie jaune',

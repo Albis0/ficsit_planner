@@ -4398,3 +4398,106 @@ html[data-hero] .codex-head-icon {
     font-size: 21px;
   }
 }
+
+/* ==== long words in other languages ==== */
+/* German compounds and Cyrillic labels are far longer than the English ones: they wrap, and nothing is pushed out. */
+.app .recipe-main {
+  grid-template-rows: auto auto;
+}
+.app .recipe-name {
+  min-width: 0;
+  min-height: 36px;
+  height: auto;
+  padding-block: 4px !important;
+  white-space: normal;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.app .recipe-name .kind,
+.app .recipe-name .recipe-tier {
+  flex: none;
+  white-space: nowrap;
+}
+.settings-nav button {
+  height: auto !important;
+  min-height: 44px;
+  padding-block: 4px !important;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.app[data-mode='power'] .fuel-pill {
+  height: auto !important;
+  min-height: 72px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.app .quick-item,
+.app .quick-item > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.add-button {
+  white-space: normal;
+}
+.panel-body .item-card-name {
+  min-width: 0;
+}
+.app .codex-recipe-head {
+  height: auto !important;
+  min-height: 36px;
+  flex-wrap: wrap !important;
+  padding-block: 4px !important;
+}
+.app .codex-recipe-name,
+.codex-diagram-figures {
+  min-width: 0;
+  white-space: normal;
+}
+.app .codex-stat dd {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.health {
+  flex-wrap: wrap;
+}
+/* A hand-built card's miners are never cut; its state gives way. */
+.endpoint-node.manual .endpoint-line > .endpoint-extract {
+  flex: none;
+}
+.add-button > span {
+  min-width: 0;
+  white-space: normal;
+}
+/* The unit stays beside its number when the label next to it is long. */
+.app[data-mode='power'] .power-row .item-card-rate {
+  flex: none;
+}
+.codex-color {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  .codex-stat .hearts {
+    --heart: 15px;
+  }
+}
+.endpoint-extract {
+  text-overflow: ellipsis;
+}
+.app .add-button {
+  height: auto !important;
+  min-height: 44px;
+  line-height: 1.2;
+}
+.app .codex-stat dd {
+  flex-shrink: 1;
+}
+.app .codex-stat {
+  flex-wrap: wrap;
+}
