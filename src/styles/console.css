@@ -899,10 +899,14 @@
 
 /* Fourth pass. Raw inputs by count: ≤5 full cells, 6–8 without names (the name is the picture's tooltip),
    9–16 in two rows; the whole strip grows with them so every tile keeps one height. */
+/* A cell never gets narrower than what it holds: what doesn't fit takes a new line. */
 .summary .raw-inputs {
   display: grid !important;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   row-gap: 8px !important;
+}
+.summary .raw-inputs[data-mode='compact'] {
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
 }
 .summary .raw-inputs[data-mode='compact'] .raw-name,
 .summary .raw-inputs[data-mode='two'] .raw-name {
@@ -927,10 +931,7 @@
 }
 .summary .raw-inputs .raw-cell {
   border-left: 1px solid var(--line-2);
-}
-.summary .raw-inputs .raw-cell.row-start {
-  border-left: 0;
-  padding-left: 0;
+  padding: 0 0 0 10px;
 }
 .summary .readout {
   height: auto !important;
@@ -1105,7 +1106,7 @@ button.floor-button[aria-haspopup] {
 
 /* ---- Recipes: the four filters are tabs, not a pill ---- */
 .recipe-filters,
-.panel-body .segmented[aria-label='Recipes'] {
+.panel-body .recipe-tools > .segmented {
   background: none !important;
   border: 0 !important;
   border-bottom: 1px solid rgb(255 255 255 / 0.07) !important;
@@ -1113,14 +1114,14 @@ button.floor-button[aria-haspopup] {
   padding: 0 !important;
   gap: 4px;
 }
-.panel-body .segmented[aria-label='Recipes'] button {
+.panel-body .recipe-tools > .segmented button {
   background: none !important;
   border-radius: 0 !important;
   color: var(--faint) !important;
   height: 40px;
   box-shadow: none !important;
 }
-.panel-body .segmented[aria-label='Recipes'] button[aria-checked='true'] {
+.panel-body .recipe-tools > .segmented button[aria-checked='true'] {
   color: var(--paper) !important;
   box-shadow: inset 0 -2px 0 var(--ficsit) !important;
 }
@@ -1840,7 +1841,7 @@ button.floor-button[aria-haspopup] {
 /* ---- tabs inside the app: the picked one is a lit plate standing on the line, like the machine console's open tab ---- */
 .side .tabs button[aria-selected='true'],
 .utabs button.on,
-.panel-body .segmented[aria-label='Recipes'] button[aria-checked='true'],
+.panel-body .recipe-tools > .segmented button[aria-checked='true'],
 .app[data-overview] .ov-tabs button[aria-checked='true'] {
   box-shadow: var(--g-bevel) !important;
   background: var(--g-plate) !important;
@@ -4218,29 +4219,28 @@ button.floor-button[aria-haspopup] {
   .app .summary .flow-label small {
     display: inline;
   }
+  /* two to a line, the name over its amount, so the floor under the totals keeps its room */
   .app .summary .raw-inputs {
-    grid-template-columns: minmax(0, 1fr) !important;
-    row-gap: 6px !important;
-  }
-  .app .summary .raw-inputs[data-mode='compact'] {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px 12px !important;
   }
-  .app .summary .raw-inputs .raw-cell,
-  .app .summary .raw-inputs .raw-cell.row-start {
+  .app .summary .raw-inputs .raw-cell {
     border-left: 0;
     padding: 0;
   }
   .app .summary .raw-inputs[data-mode='full'] .raw-cell {
     justify-content: flex-start;
   }
-  .app .summary .raw-inputs[data-mode='full'] .raw-text {
-    flex-direction: row;
-    align-items: center;
-    flex: 1;
-    gap: 10px;
-  }
   .app .summary .raw-inputs[data-mode='full'] .raw-name {
-    flex: 1;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    line-height: 1.15;
+  }
+  .app .summary .raw-inputs[data-mode='full'] .rate-input {
+    text-align: left !important;
+    padding: 0 !important;
   }
 }
 
@@ -4500,4 +4500,156 @@ html[data-hero] .codex-head-icon {
 }
 .app .codex-stat {
   flex-wrap: wrap;
+}
+
+/* ==== layer review (2026-12-23) ==== */
+/* Phone product card: the two switches get their own line, the amount the one under it. */
+@media (max-width: 900px) {
+  .app .panel-body.targets .item-card.has-extra:not(.flat) {
+    grid-template-columns: 36px minmax(0, 1fr) 44px !important;
+    grid-template-areas: 'slot name remove' 'extra extra extra' 'rate rate rate' !important;
+    row-gap: 8px;
+  }
+  .app .panel-body.targets .item-card:not(.flat) .item-card-name {
+    grid-area: name !important;
+  }
+  .app .panel-body.targets .item-card:not(.flat) > .icon-button {
+    grid-area: remove !important;
+  }
+  .app .panel-body.targets .item-card:not(.flat) .item-card-extra {
+    grid-area: extra !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 8px;
+  }
+  /* a long word wraps inside its switch */
+  .app .panel-body.targets .item-card:not(.flat) .item-card-extra .line-toggle {
+    flex: 1 1 0;
+    width: auto !important;
+    min-width: 0;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    line-height: 1.15;
+  }
+  .app .panel-body.targets .item-card:not(.flat) > .item-card-rate {
+    grid-area: rate !important;
+    justify-content: flex-end;
+    flex-wrap: nowrap !important;
+  }
+  .app .panel-body.targets .segmented {
+    height: auto !important;
+    padding: 3px !important;
+    align-items: stretch;
+  }
+  .app .panel-body.targets .segmented button {
+    height: 44px !important;
+    margin: 0 !important;
+  }
+}
+
+/* Tabs: a long name is cut and the others shrink, so the buttons on the right stay put. */
+@media (min-width: 901px) {
+  /* the others give way first; the open one is cut only once they can't shrink further */
+  .app .tab-plate:not(.on) {
+    flex: 0 100 54px;
+    min-width: 34px;
+  }
+  .app .tab-plate.on {
+    flex: 0 1 auto;
+    min-width: 120px;
+    max-width: 340px;
+    justify-content: flex-start;
+  }
+  .app .tab-plate.on .tab-pick {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .app .tab-plate.on .tab-close,
+  .app .tab-add,
+  .app .topbar-controls {
+    flex: none;
+  }
+  .app .tab-plate.on .tab-label {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Choices in even columns: how it's carried (picture over name on a phone), and what to spare. */
+.app .transport-wrap {
+  margin-bottom: 72px;
+}
+@media (max-width: 900px) {
+  .app .haul-pick {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .app .haul-pick button {
+    flex-direction: column;
+    justify-content: center;
+    height: auto !important;
+    min-width: 0;
+    min-height: 56px;
+    gap: 2px;
+    padding: 6px 2px !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+  }
+}
+/* Settings: the open world is framed whole, and on a phone no heading is cut. */
+.app .world-item[data-open] {
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--ficsit) !important;
+}
+@media (max-width: 900px) {
+  .app .world-list {
+    padding: 0 12px !important;
+  }
+  .app .settings-head {
+    height: auto !important;
+    min-height: 44px !important;
+    flex-wrap: wrap !important;
+    padding-block: 6px !important;
+  }
+  .app .settings-head::after {
+    display: none;
+  }
+  .app .settings-head .settings-heading {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0;
+    overflow: visible !important;
+    white-space: normal;
+    line-height: 1.2;
+  }
+}
+
+/* Unlocked recipes on a wide screen: as many cards side by side as fit. */
+.app .overview .recipe-flow {
+  column-width: 420px;
+  column-gap: 16px;
+}
+.app .overview .recipe-group,
+.app .overview .recipe-cont {
+  break-inside: auto;
+}
+.app .overview .recipe-lead,
+.app .overview .recipe-cont {
+  break-inside: avoid;
+}
+
+/* Machine panel open on a laptop: Fit goes to its picture, as on a phone, so the bar keeps to one row. */
+@media (max-width: 1500px) {
+  .app .floor-view:has(> .inspector) .floor-controls .fit-label {
+    display: none;
+  }
+  .app .floor-view:has(> .inspector) .floor-controls .fit-icon {
+    display: inline;
+  }
 }

@@ -149,7 +149,7 @@ export const c3: Partial<Messages> = {
   mapRandomNeedsSave: 'このワールドにはランダムな資源ノードがあります。見るにはセーブを読み込んでください。',
   worldDelete: 'ワールドを削除',
   worldOpen: '開く',
-  worldOpenNow: '今すぐ開く',
+  worldOpenNow: '使用中',
   setGroupLook: '見た目',
   setGroupGame: 'ゲーム',
   setGroupApp: 'アプリ',

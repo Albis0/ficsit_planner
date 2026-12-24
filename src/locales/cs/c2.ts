@@ -50,7 +50,7 @@ export const c2: Partial<Messages> = {
   fuelGuideNote: 'Na generátor při 100%.',
   beltsTitle: 'Pásy a výtahy',
   beltCol: 'Pás',
-  beltName: 'Dopravní pás {mk}',
+  beltName: 'Pásový dopravník {mk}',
   pipesTitle: 'Potrubí',
   pipeCol: 'Potrubí',
   pipeName: 'Potrubí {mk}',
@@ -90,15 +90,15 @@ export const c2: Partial<Messages> = {
   guide_world: 'Suroviny světa',
   guide_sink: 'Body v AWESOME Propadu',
   guideText_overclock:
-    'Každý stroj běží na 100%, dokud nezměníš jeho takt. Snížení, až na 1%, ho zpomalí a ušetří energii. Zvýšení nad 100% vyžaduje power shardy: jeden na každých 50% navíc, takže tři shardy dají 250%. Přetaktování odemyká výzkum Overclock Production v MAM.\n\nVýkon neroste ve stejném tempu jako rychlost. Mocnina taktu je 1,32, takže stroj na 250% vyrobí 2,5násobek za zhruba 3,4násobek výkonu. Naopak dva stroje na 50% vyrobí stejně jako jeden na 100% za zhruba 80% výkonu. Podtaktování šetří energii; přetaktování šetří budovy a plochu.\n\nTěžební stroje berou shardy stejným způsobem, díky čemu Miner Mk.3 na čistém uzlu dosáhne 1 200 rudy za minutu. Generátory jsou jiné: jejich výkon i spotřeba paliva rostou přímo úměrně s taktem.',
+    'Každý stroj běží na 100%, dokud nezměníš jeho takt. Snížení, až na 1%, ho zpomalí a ušetří energii. Zvýšení nad 100% vyžaduje power shardy: jeden na každých 50% navíc, takže tři shardy dají 250%. Přetaktování odemyká výzkum Overclock Production v MAM.\n\nVýkon neroste ve stejném tempu jako rychlost. Mocnina taktu je 1,32, takže stroj na 250% vyrobí 2,5násobek za zhruba 3,4násobek výkonu. Naopak dva stroje na 50% vyrobí stejně jako jeden na 100% za zhruba 80% výkonu. Podtaktování šetří energii; přetaktování šetří budovy a plochu.\n\nTěžební stroje berou shardy stejným způsobem, díky čemu Miner v.3 na čistém uzlu dosáhne 1 200 rudy za minutu. Generátory jsou jiné: jejich výkon i spotřeba paliva rostou přímo úměrně s taktem.',
   guideText_sloops:
     'Somersloopy jsou mimozemské artefakty rozesetá po mapě. Vložené do výrobní budovy ji zesilují: každý obsazený slot přidá svůj díl a plná sada zdvojnásobí, co budova vyrobí ze stejných vstupů. Zesílení odemyká výzkum Production Amplifier v MAM.\n\nHáček je výkon. Roste s druhou mocninou zesílení: polovina slotů dává 1,5násobek výstupu za 2,25násobek výkonu a plná sada dává dvojnásobek výstupu za čtyřnásobek výkonu.\n\nSomersloopy jsou potřeba i pro výzkum a pro Alien Power Augmenter, takže každý se počítá. V plánovači je inspektor stroje a Automatické umístění dají je tam, kde ušetří nejvíc.',
   guideText_nodes:
-    'Každý uzel surovin má čistotu. Nečistý uzel dává polovinu, normální uzel plnou rychlost a čistý dvojnásobek. Bez přetaktování vytěží Miner Mk.1 z normálního uzlu 60 za minutu, Mk.2 120 a Mk.3 240.\n\nUzly ropy fungují stejně s Těžebním strojem na ropu. Těžební stroje na vodu se dávají na volnou vodu a vždy čerpají 120 m³ za minutu. Zdrojové studny jsou pole malých uzlů: Pressurizer zdrojové studny napájí pole a na každý uzel se postaví Extraktor zdrojové studny, každý s vlastní čistotou.\n\nRychlé těžební stroje předběhnou pomalé pásy, proto tabulka ukazuje pás, který každá rychlost potřebuje.',
+    'Každý uzel surovin má čistotu. Nečistý uzel dává polovinu, normální uzel plnou rychlost a čistý dvojnásobek. Bez přetaktování vytěží Miner v.1 z normálního uzlu 60 za minutu, v.2 120 a v.3 240.\n\nUzly ropy fungují stejně s Těžebním strojem na ropu. Těžební stroje na vodu se dávají na volnou vodu a vždy čerpají 120 m³ za minutu. Zdrojové studny jsou pole malých uzlů: Pressurizer zdrojové studny napájí pole a na každý uzel se postaví Extraktor zdrojové studny, každý s vlastní čistotou.\n\nRychlé těžební stroje předběhnou pomalé pásy, proto tabulka ukazuje pás, který každá rychlost potřebuje.',
   guideText_fuel:
     'Generátor spaluje palivo tempem daným jeho výkonem a energií paliva. Generátor na uhlí 75 MW spotřebuje každou sekundu 75 MJ, takže uhlí po 300 MJ kusu jde tempem 15 za minutu. Bohatší palivo znamená méně dodávek, ne víc výkonu z budovy.\n\nGenerátory na uhlí a jaderné elektrárny potřebují i vodu. Jaderné elektrárny zanechávají radioaktivní odpad, který nejde odpadnout: musí se uskladnit nebo zpracovat na další palivo.\n\nPřetaktování generátoru zvyšuje jeho výkon i spotřebu paliva zároveň.',
   guideText_transport:
-    'Vlaky, nákladní auta a drony přepraví najednou celý náklad, takže přepravované množství závisí na vzdálenosti. Nákladní vagon pojme 32 balíků, nákladní auto 48, traktor 25, průzkumník 12 a dron 9: dvojnásobek dílů na jednu cestu, když se díl skládá dvakrát tak vysoko. Kalkulačka spočítá, kolik jich je potřeba, včetně stanic na obou koncích a jejich spotřeby; časy jízdy jsou odhad, protože soubory rychlosti neobsahují.\n\nPásy přepravují pevné předměty pevnou rychlostí za minutu, stejnou pro každý předmět. Dopravní výtah přepraví stejně jako pás stejné třídy. Linka jede jen tak rychle jako její nejpomalejší část, takže jeden výtah Mk.2 v lince Mk.5 ji zastaví na 120 za minutu.\n\nPotrubí přenáší kapaliny a plyny, měřené v krychlových metrech za minutu. Rychlost je strop pro vše v trubce a na tlačení kapaliny do kopce jsou potřeba čerpadla.',
+    'Vlaky, nákladní auta a drony přepraví najednou celý náklad, takže přepravované množství závisí na vzdálenosti. Nákladní vagon pojme 32 balíků, nákladní auto 48, traktor 25, průzkumník 12 a dron 9: dvojnásobek dílů na jednu cestu, když se díl skládá dvakrát tak vysoko. Kalkulačka spočítá, kolik jich je potřeba, včetně stanic na obou koncích a jejich spotřeby; časy jízdy jsou odhad, protože soubory rychlosti neobsahují.\n\nPásy přepravují pevné předměty pevnou rychlostí za minutu, stejnou pro každý předmět. Dopravní výtah přepraví stejně jako pás stejné třídy. Linka jede jen tak rychle jako její nejpomalejší část, takže jeden výtah v.2 v lince v.5 ji zastaví na 120 za minutu.\n\nPotrubí přenáší kapaliny a plyny, měřené v krychlových metrech za minutu. Rychlost je strop pro vše v trubce a na tlačení kapaliny do kopce jsou potřeba čerpadla.',
   guideText_world:
     'Všechny uzly na mapě sečteny: nejvíc každé suroviny, kterou svět dá za minutu, při těžbě nejlepším těžebním strojem na plný takt. Voda je jediná surovina bez limitu.\n\nPlánovač použije tyto limity, když necháš pole limitu suroviny prázdné. Při výběru receptur bere také vzácné suroviny jako dražší, takže plán dává přednost železu a vápenci před uranem nebo SAM.',
   guideText_sink:
@@ -124,6 +124,8 @@ export const c2: Partial<Messages> = {
   thanksTo: 'Díky: {who}',
   oneChange: '1 změna',
   changeCount: '{n} změn',
+  hideTools: 'Skrýt nástroje',
+  showTools: 'Zobrazit nástroje',
   hideTotals: 'Skrýt součty',
   showTotals: 'Zobrazit součty',
   helpFilter: 'Hledat v nápovědě',
@@ -159,7 +161,7 @@ export const c2: Partial<Messages> = {
     'Dvě šipky v rohu patra nebo Ctrl+Z a Ctrl+Y kroky vrací a znovu posílají tam a zpět to, co jsi změnil na automatickém patře a v plánovači energie: cíle, receptury, co je k dispozici, limity a takty. Každá karta si drží vlastní seznam, dokud se stránka znovu nenačte. Ruční patro má vlastní zpět.',
   helpSplit: 'Rozdělovače a slučovače',
   helpText_split:
-    'Místo, kde jeden pás napájí několik strojů nebo se několik pásů stýká. Pás, který potřebuje víc než kapacitu jednoho pásu, se ukáže jako tolik pásů vedle sebe, s počtem na štítku, třeba „3 × Mk.5“.',
+    'Místo, kde jeden pás napájí několik strojů nebo se několik pásů stýká. Pás, který potřebuje víc než kapacitu jednoho pásu, se ukáže jako tolik pásů vedle sebe, s počtem na štítku, třeba „3 × v.5“.',
   helpText_useAll:
     'Umístí, kolik somersloopů a power shardů jde: každý volný slot pro somersloop, pak shardy do strojů a zbytek do těžebních strojů a čerpadel, aby jich bylo potřeba méně. Některé mohou zůstat nevyužité, pokud nemají kde pomoci.',
   helpText_share:
@@ -170,7 +172,7 @@ export const c2: Partial<Messages> = {
     'Limity toho, kolik každé suroviny můžeš získat, a kterým těžebním strojem a taktem se počítají. Optimalizovat podle vzácnosti šetří nejdřív vzácné suroviny; Všechny stejně je počítá všechny stejně; Nejméně budov drží počet budov nízko.',
   helpText_surplus:
     'Vedlejší produkty, které plán vyrábí, ale nepoužívá, třeba Polymerová pryskyřice z paliva. Odpadni je, skladuj je nebo naplánuj něco, co je využije. „Vyrobit z toho něco“ na kartě přebytku vypíše receptury, které je berou; vybraná se přidá k produktům v množství, které přebytek dá, a nabídne se poolu.',
-  helpBelts: 'Označení Mk na pásech',
+  helpBelts: 'Označení verze na pásech',
   helpText_belts: 'Nejpomalejší odemčený pás nebo potrubí, které daný tok unese.',
   helpText_clock: 'Vyber stroj na patře a změň jeho takt, počet nebo přidej somersloopy. Plánovač kolem něj přepočítá zbytek.',
   helpText_byHave: 'Vypiš palivo nebo suroviny, které máš za minutu. Elektrárna vyrobí tolik energie, kolik dovolí.',

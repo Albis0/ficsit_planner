@@ -2,7 +2,7 @@ import type { Messages } from '../../lib/lang';
 
 export const c3: Partial<Messages> = {
   guideText_oil:
-    'Surová ropa pochádza z Oil Extractorov na ropných uzloch a zo zdrojových studní. Každá receptúra rafinérie, ktorá ju berie, dáva druhý výstup: plast a guma zanechávajú ťažký ropný zvyšok, palivo zanecháva polymérový živicu. Rafinéria sa zastaví, len čo jej vedľajší produkt nemá kam ísť, takže oba výstupy plánuj od začiatku.\n\nŤažký ropný zvyšok sa mení na palivo (Residual Fuel) alebo ropný koks. Polymérová živica sa mení na plast alebo gumu s vodou (Residual Plastic, Residual Rubber). Spolu z tej istej ropy dostaneš oveľa viac plastu a gumy a alternatívy Recycled Plastic, Recycled Rubber a Diluted Fuel idú ešte ďalej.\n\nRopa je kvapalina: potrubie Mk.2 prenesie až 600 m³ za minútu a čerpadlá ju tlačia do kopca.',
+    'Surová ropa pochádza z Oil Extractorov na ropných uzloch a zo zdrojových studní. Každá receptúra rafinérie, ktorá ju berie, dáva druhý výstup: plast a guma zanechávajú ťažký ropný zvyšok, palivo zanecháva polymérový živicu. Rafinéria sa zastaví, len čo jej vedľajší produkt nemá kam ísť, takže oba výstupy plánuj od začiatku.\n\nŤažký ropný zvyšok sa mení na palivo (Residual Fuel) alebo ropný koks. Polymérová živica sa mení na plast alebo gumu s vodou (Residual Plastic, Residual Rubber). Spolu z tej istej ropy dostaneš oveľa viac plastu a gumy a alternatívy Recycled Plastic, Recycled Rubber a Diluted Fuel idú ešte ďalej.\n\nRopa je kvapalina: potrubie vz. 2 prenesie až 600 m³ za minútu a čerpadlá ju tlačia do kopca.',
   oilRecipes: 'Receptúry, ktoré berú surovú ropu',
   oilIn: 'Vstup',
   oilOut: 'Výstup',
@@ -149,7 +149,7 @@ export const c3: Partial<Messages> = {
   mapRandomNeedsSave: 'Tento svet má náhodné uzly zdrojov. Naimportuj jeho uloženie, aby si ich videl.',
   worldDelete: 'Zmazať svet',
   worldOpen: 'Otvoriť',
-  worldOpenNow: 'Otvoriť teraz',
+  worldOpenNow: 'Otvorený',
   setGroupLook: 'Vzhľad',
   setGroupGame: 'Hra',
   setGroupApp: 'Aplikácia',

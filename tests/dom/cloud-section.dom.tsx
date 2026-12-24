@@ -21,9 +21,11 @@ describe('Settings › Cloud', () => {
     setup();
     fakeSupabase();
     const view = render(<CloudSection />);
-    for (const name of ['Google Drive', 'OneDrive', 'Supabase', 'Firebase', 'WebDAV', 'S3 storage']) view.getByText(name);
-    // The third place is Supabase.
-    fireEvent.click(view.getAllByRole('button', { name: 'Connect' })[2]);
+    for (const name of ['Supabase', 'Firebase', 'WebDAV', 'S3 storage']) view.getByText(name);
+    // Drive and OneDrive need this site's ids with Google and Microsoft: a build without them doesn't offer them.
+    for (const name of ['Google Drive', 'OneDrive']) expect(view.queryByText(name)).toBeNull();
+    // The first place offered here is Supabase.
+    fireEvent.click(view.getAllByRole('button', { name: 'Connect' })[0]);
     expect(view.getByText('Selected')).toBeTruthy();
     const go = () => view.container.querySelector<HTMLButtonElement>('.cloud-form .ghost-button.on')!;
     fireEvent.click(go());
@@ -58,7 +60,7 @@ describe('Settings › Cloud', () => {
       throw new TypeError('blocked');
     }) as unknown as typeof fetch;
     const view = render(<CloudSection />);
-    fireEvent.click(view.getAllByRole('button', { name: 'Connect' })[2]);
+    fireEvent.click(view.getAllByRole('button', { name: 'Connect' })[0]);
     fireEvent.change(view.getByLabelText('Project URL'), { target: { value: 'https://abc.supabase.co' } });
     fireEvent.change(view.getByLabelText('Anon key'), { target: { value: 'anon' } });
     fireEvent.click(view.container.querySelector<HTMLButtonElement>('.cloud-form .ghost-button.on')!);

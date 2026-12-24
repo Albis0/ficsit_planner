@@ -65,6 +65,8 @@ describe('saved state', () => {
   test('folded totals stay folded after a reload', () => {
     expect(mergeState({ summaryClosed: true }, current()).summaryClosed).toBe(true);
     expect(mergeState({}, current()).summaryClosed).toBe(false);
+    expect(mergeState({ floorFolded: true }, current()).floorFolded).toBe(true);
+    expect(mergeState({}, current()).floorFolded).toBe(false);
   });
 
   test('an active id that no longer exists points at the first factory', () => {

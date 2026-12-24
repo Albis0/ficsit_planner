@@ -5,7 +5,7 @@ import creatures from '../src/data/creatures.json';
 import milestones from '../src/data/milestones.json';
 import { data } from '../src/lib/data';
 import { setGameNames } from '../src/lib/gameNames';
-import { LANGS } from '../src/lib/lang';
+import { type Lang, LANGS, loadLang } from '../src/lib/lang';
 
 const dir = 'src/data/names';
 const english = new Set([
@@ -40,5 +40,25 @@ describe('the game’s own names', () => {
     expect(data.items.Desc_IronPlate_C.name).toBe('Eisenplatte');
     setGameNames({});
     expect(data.items.Desc_IronPlate_C.name).toBe('Iron Plate');
+  });
+
+  test('a belt or pipe is called what the game calls it, in every language', async () => {
+    for (const id of Object.keys(LANGS) as Lang[]) {
+      await loadLang(id);
+      const map = id === 'en' ? {} : (JSON.parse(fs.readFileSync(`${dir}/${id}.json`, 'utf8')) as Record<string, string>);
+      setGameNames(map);
+      const m = LANGS[id].messages;
+      for (const [list, kind, text] of [
+        [data.belts, 'Conveyor Belt', m.beltName],
+        [data.pipes, 'Pipeline', m.pipeName],
+      ] as const)
+        list.forEach((t, i) => {
+          const en = `${kind} Mk.${i + 1}`;
+          // Ukrainian's game writes the mark as a bare number, which says nothing on a belt's tag: it keeps "Mk.".
+          const own = id === 'uk' ? (map[en] ?? en).replace(/ (\d)$/, ' Mk.$1') : (map[en] ?? en);
+          expect(`${id}: ${text.replace('{mk}', t.name)}`).toBe(`${id}: ${own}`);
+        });
+    }
+    setGameNames({});
   });
 });

@@ -10,12 +10,13 @@ export type UpdateNote = [UpdateKind, string];
 
 export const UPDATES: { version: string; date: string; title?: string; notes: UpdateNote[] }[] = [
   {
-    version: '0.14.12',
-    date: '2026-12-12',
+    version: '0.15.0',
+    date: '2026-12-24',
+    title: 'Beta: cloud and languages',
     notes: [
       [
         'added',
-        'Settings › Cloud: keep a sealed copy of your worlds in your own Google Drive, OneDrive, Supabase or Firebase project, WebDAV folder or S3 bucket. A code you write down opens them on another device, and only you hold it.',
+        'Settings › Cloud: keep a sealed copy of your worlds in your own Supabase or Firebase project, WebDAV folder or S3 bucket. A code you write down opens them on another device, and only you hold it.',
       ],
       [
         'added',
@@ -25,34 +26,37 @@ export const UPDATES: { version: string; date: string; title?: string; notes: Up
         'added',
         'Settings › Interface › Language: 19 languages, from German and French to Japanese, Korean and Thai, with item and building names as the game spells them there.',
       ],
-      ['changed', 'The short 1 to 5 questions are gone, with their switch in Settings › Interface.'],
-      ['fixed', 'Hand-built factories: “To the pool” was lost after a reload or loading a backup.'],
-    ],
-  },
-  {
-    version: '0.14.11',
-    date: '2026-12-03',
-    notes: [
+      ['added', 'Floor: an arrow on the buttons along the bottom folds them away and leaves the view switch.'],
+      [
+        'changed',
+        'Choices, tabs, switches, number boxes and cards look the same everywhere. On a hand-built floor the buttons sit on one bar at the bottom (on a phone they stay at the top).',
+      ],
+      [
+        'changed',
+        'Recipes: cards without the black boxes, each picture beside its amount, and every card says its tier. Opened recipes stand two to a line on a wide screen.',
+      ],
+      [
+        'changed',
+        'Resources: each raw material is one box and the four Optimize choices share one line. Machine panel: Machines and Clock speed take half the width each.',
+      ],
       ['changed', 'New setups open with the panel on the left. A side you picked before stays.'],
       ['changed', 'Big factories: the pause when a number changes for the first time is about a third as long.'],
       [
+        'changed',
+        'Menus open from the place you asked for them and their rows come in one after another. Hide panel, Show panel and folding the totals can be clicked again halfway, and the totals strip no longer makes the floor jump.',
+      ],
+      [
+        'changed',
+        'Codex: an item’s picture flies from the list to the top of its page, and the colour wheel picks colours that look equally light at every hue.',
+      ],
+      ['changed', 'The short 1 to 5 questions are gone, with their switch in Settings › Interface.'],
+      ['fixed', 'Totals: a long raw input amount is no longer cut off; it gets smaller type to fit.'],
+      ['fixed', 'A long factory name no longer pushes the top buttons off the screen.'],
+      [
         'fixed',
-        'Phone: the menu’s labels are readable, its row of links wraps instead of running off the edge, and Settings opens as wide as the screen.',
+        'Phone: the menu’s labels are readable, Settings opens as wide as the screen with the world cards lined up, product card buttons stay inside their card, and raw inputs and transport choices line up in even columns.',
       ],
-    ],
-  },
-  {
-    version: '0.14.10',
-    date: '2026-12-03',
-    notes: [
-      [
-        'changed',
-        'Menus open from the place you asked for them and their rows come in one after another. Hide panel, Show panel and folding the totals can be clicked again halfway, and the totals strip no longer makes the floor jump when Raw input or Surplus changes.',
-      ],
-      [
-        'changed',
-        'Codex: an item’s picture flies from the list to the top of its page. Paragraphs no longer leave a single word on their last line. The tab’s × and the → and ↓ buttons sit centred, and the colour wheel picks colours that look equally light at every hue.',
-      ],
+      ['fixed', 'Hand-built factories: “To the pool” was lost after a reload or loading a backup.'],
     ],
   },
   {

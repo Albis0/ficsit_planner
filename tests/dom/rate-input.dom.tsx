@@ -20,6 +20,21 @@ describe('a clock field that commits when left', () => {
   });
 });
 
+describe('a number too long for its field', () => {
+  test('gets smaller type that no stylesheet rule can override', () => {
+    const proto = HTMLInputElement.prototype;
+    const context = HTMLCanvasElement.prototype.getContext;
+    Object.defineProperty(proto, 'clientWidth', { configurable: true, get: () => 100 });
+    HTMLCanvasElement.prototype.getContext = (() => ({ measureText: () => ({ width: 125 }) })) as unknown as typeof context;
+    const view = render(<RateInput value={116.25} label="Iron Ore" onChange={() => {}} />);
+    const field = view.getByLabelText('Iron Ore') as HTMLInputElement;
+    expect(field.style.getPropertyPriority('font-size')).toBe('important');
+    Reflect.deleteProperty(proto, 'clientWidth');
+    HTMLCanvasElement.prototype.getContext = context;
+    cleanup();
+  });
+});
+
 describe('a worked-out amount', () => {
   test('a disabled field takes no typing and its step buttons are off too', () => {
     const view = render(<RateInput value={6.3} label="Motor" step disabled onChange={() => {}} />);

@@ -22,7 +22,7 @@ import {
   SUPABASE_SETUP,
   subscribeCloud,
 } from '../lib/cloud';
-import { googleSignIn, microsoftSignIn, type SignInFail, warmGoogle } from '../lib/cloudAuth';
+import { GOOGLE_ID, googleSignIn, MICROSOFT_ID, microsoftSignIn, type SignInFail, warmGoogle } from '../lib/cloudAuth';
 import type { ProviderKind } from '../lib/cloudStores';
 import { useStore } from '../store';
 import { ProviderIcon } from './CloudIcons';
@@ -60,7 +60,10 @@ const rememberCode = () => {
 
 const useCloud = () => useSyncExternalStore(subscribeCloud, cloudView);
 
-const KINDS: ProviderKind[] = ['drive', 'onedrive', 'supabase', 'firebase', 'webdav', 's3'];
+// Drive and OneDrive sign in through this site's registration with Google and Microsoft: a build without its id can't.
+const KINDS = (['drive', 'onedrive', 'supabase', 'firebase', 'webdav', 's3'] as ProviderKind[]).filter(
+  (k) => (k !== 'drive' || GOOGLE_ID) && (k !== 'onedrive' || MICROSOFT_ID),
+);
 
 /** What each place asks for, in the order typed. */
 const FIELDS: Record<ProviderKind, { key: string; label: StringKey; hold: string; help?: StringKey; secret?: boolean }[]> = {

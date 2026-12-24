@@ -8,13 +8,15 @@ let current: Record<string, string> = {};
 let version = 0;
 /** Changes whenever the names do, for caches that copied some. */
 export const namesVersion = () => version;
-const named: { o: Named; en: string }[] = [];
+type Read = (en: string, map: Record<string, string>) => string;
+const own: Read = (en, map) => map[en] ?? en;
+const named: { o: Named; en: string; read: Read }[] = [];
 
 /** Starts renaming these (and names them in the current language right away). */
-export function nameNow(list: Iterable<Named>) {
+export function nameNow(list: Iterable<Named>, read = own) {
   for (const o of list) {
-    named.push({ o, en: o.name });
-    o.name = current[o.name] ?? o.name;
+    named.push({ o, en: o.name, read });
+    o.name = read(o.name, current);
   }
 }
 
@@ -22,5 +24,5 @@ export function nameNow(list: Iterable<Named>) {
 export function setGameNames(map: Record<string, string>) {
   current = map;
   version++;
-  for (const { o, en } of named) o.name = map[en] ?? en;
+  for (const { o, en, read } of named) o.name = read(en, map);
 }

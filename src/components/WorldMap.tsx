@@ -5,6 +5,7 @@ import { data } from '../lib/data';
 import { PURITIES, PURITY } from '../lib/extraction';
 import { CREATURE_RING, type Layer, LAYER_GROUPS, LAYER_ITEM, LAYER_RING, type PointLayer, useWorld } from '../lib/finds';
 import { useT } from '../lib/i18n';
+import { minerLabel } from '../lib/text';
 import { buildingOf, type PickedLayer } from '../lib/save/map';
 import { MAP_SIZE, MAX_TILE_ZOOM, type WorldNode } from '../lib/world';
 import { useStore } from '../store';
@@ -181,7 +182,7 @@ export default function WorldMap() {
       if (n.kind === 'geyser') return `${num((geothermal?.power ?? 200) * k)} MW`;
       if (n.kind === 'well') return `${num(extractor('Build_FrackingExtractor_C').rate * k)} m³${t('perMin')}`;
       if (n.item === 'Desc_LiquidOil_C') return `${num(extractor('Build_OilPump_C').rate * k)} m³${t('perMin')}`;
-      return MINERS.map((m, i) => `Mk.${i + 1} ${num(extractor(m).rate * k)}`).join(' · ') + t('perMin');
+      return MINERS.map((m) => `${minerLabel(extractor(m))} ${num(extractor(m).rate * k)}`).join(' · ') + t('perMin');
     },
     [num, t],
   );

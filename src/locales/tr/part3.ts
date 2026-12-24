@@ -92,10 +92,10 @@ export const part3: Partial<Messages> = {
   fuelGuideNote: '%100’de jeneratör başına.',
   beltsTitle: 'Bantlar ve asansörler',
   beltCol: 'Bant',
-  beltName: 'Conveyor Belt {mk}',
+  beltName: 'Taşıma Bandı {mk}',
   pipesTitle: 'Boru hatları',
   pipeCol: 'Boru hattı',
-  pipeName: 'Pipeline {mk}',
+  pipeName: 'Boru Hattı {mk}',
   setNodes: 'Düğümlerini ayarla',
   yourNodes: 'Düğümlerin',
   nodesInBoxes: 'Sahip olduğun düğümler, saflığa göre',
@@ -136,11 +136,11 @@ export const part3: Partial<Messages> = {
   guideText_sloops:
     'Somersloop’lar haritanın çevresinde bulunan uzaylı eserleridir. Bir üretim binasının yuvasına takıldıklarında onu güçlendirirler: dolu her yuva payını ekler ve tam takım, aynı girdilerle binanın ürettiğini iki katına çıkarır. Güçlendirme, MAM’deki Production Amplifier araştırmasıyla açılır.\n\nBedeli güçtür. Güç, desteğin karesiyle artar: yuvaların yarısı doluyken çıktı 1,5 kat, güç 2,25 kat olur; tam takımda çıktı iki kat, güç dört kat olur.\n\nSomersloop’lar ayrıca araştırmalar ve Alien Power Augmenter için de harcanır, bu yüzden her biri değerlidir. Planlayıcıda makine paneli ve Otomatik yerleştir, onları en çok kazandırdıkları yere koyar.',
   guideText_nodes:
-    'Her kaynak düğümünün bir saflığı vardır. Saf olmayan düğüm yarısını, normal düğüm tam hızı, saf düğüm iki katını verir. Hız aşırtma olmadan bir Miner Mk.1 normal düğümden dakikada 60, Mk.2 120, Mk.3 240 kazar.\n\nPetrol düğümleri bir Oil Extractor ile aynı şekilde çalışır. Water Extractor’lar açık suyun herhangi bir yerine konur ve her zaman dakikada 120 m³ pompalar. Kaynak kuyuları küçük düğüm alanlarıdır: bir Resource Well Pressurizer alanı çalıştırır ve her düğümün üstüne, kendi saflığıyla bir Resource Well Extractor oturur.\n\nHızlı madenciler yavaş bantları geçer; bu yüzden tablo her hızın gerektirdiği bandı gösterir.',
+    'Her kaynak düğümünün bir saflığı vardır. Saf olmayan düğüm yarısını, normal düğüm tam hızı, saf düğüm iki katını verir. Hız aşırtma olmadan bir Miner V.1 normal düğümden dakikada 60, V.2 120, V.3 240 kazar.\n\nPetrol düğümleri bir Oil Extractor ile aynı şekilde çalışır. Water Extractor’lar açık suyun herhangi bir yerine konur ve her zaman dakikada 120 m³ pompalar. Kaynak kuyuları küçük düğüm alanlarıdır: bir Resource Well Pressurizer alanı çalıştırır ve her düğümün üstüne, kendi saflığıyla bir Resource Well Extractor oturur.\n\nHızlı madenciler yavaş bantları geçer; bu yüzden tablo her hızın gerektirdiği bandı gösterir.',
   guideText_fuel:
     'Bir jeneratör yakıtı, çıktısı ve yakıtın enerjisiyle belirlenen bir hızda yakar. 75 MW’lık bir Coal-Powered Generator her saniye 75 MJ kullanır; yani parçası 300 MJ olan kömür dakikada 15 tane gider. Daha zengin yakıt, bina başına daha çok güç değil, daha az teslimat demektir.\n\nCoal-Powered Generator’lar ve Nuclear Power Plant’lar ayrıca su ister. Nükleer santraller yakılamayan radyoaktif atık bırakır: ya saklanmalı ya da bir sonraki yakıta işlenmelidir.\n\nBir jeneratörün hızını aşırtmak çıktısını ve yakıt kullanımını birlikte artırır.',
   guideText_transport:
-    'Trenler, kamyonlar ve dronlar bir seferde bir yük taşır; bu yüzden ne kadar taşıdıkları ne kadar uzağa gittiklerine bağlıdır. Bir yük vagonu 32 yığın, bir kamyon 48, bir traktör 25, bir explorer 12 ve bir dron 9 yığın alır: parça iki kat yüksek yığılıyorsa seferde iki kat çok parça. Hesap makinesi kaç tane gerektiğini, iki uçtaki istasyonları ve çektikleri gücü hesaplar; sefer süreleri tahmindir, çünkü dosyalarda hız bilgisi yoktur.\n\nBantlar katı eşyaları dakikada sabit bir hızda taşır; bu hız her eşya için aynıdır. Bir bant asansörü, aynı seviyedeki bant kadar taşır. Bir hat en yavaş parçası kadar hızlı çalışır; yani bir Mk.5 hattaki tek bir Mk.2 asansör onu dakikada 120’ye düşürür.\n\nBoru hatları sıvı ve gaz taşır, dakikada metreküp olarak ölçülür. Hız, borudaki her şey için bir tavandır ve sıvıyı yokuş yukarı itmek için pompa gerekir.',
+    'Trenler, kamyonlar ve dronlar bir seferde bir yük taşır; bu yüzden ne kadar taşıdıkları ne kadar uzağa gittiklerine bağlıdır. Bir yük vagonu 32 yığın, bir kamyon 48, bir traktör 25, bir explorer 12 ve bir dron 9 yığın alır: parça iki kat yüksek yığılıyorsa seferde iki kat çok parça. Hesap makinesi kaç tane gerektiğini, iki uçtaki istasyonları ve çektikleri gücü hesaplar; sefer süreleri tahmindir, çünkü dosyalarda hız bilgisi yoktur.\n\nBantlar katı eşyaları dakikada sabit bir hızda taşır; bu hız her eşya için aynıdır. Bir bant asansörü, aynı seviyedeki bant kadar taşır. Bir hat en yavaş parçası kadar hızlı çalışır; yani bir V.5 hattaki tek bir V.2 asansör onu dakikada 120’ye düşürür.\n\nBoru hatları sıvı ve gaz taşır, dakikada metreküp olarak ölçülür. Hız, borudaki her şey için bir tavandır ve sıvıyı yokuş yukarı itmek için pompa gerekir.',
   guideText_world:
     'Haritadaki her düğüm toplandı: dünyanın dakikada verebileceği her kaynağın en çoğu; her düğüm en iyi çıkarıcıyla, tam hız aşırtmada kazılıyor. Su, sınırı olmayan tek kaynaktır.\n\nBir kaynağın sınırını boş bıraktığında planlayıcı bu sınırları kullanır. Tarif seçerken kıt kaynakları da daha pahalı sayar; bu yüzden bir plan uranyum ya da SAM’den önce demire ve kireç taşına yaslanır.',
   guideText_sink:
@@ -167,6 +167,8 @@ export const part3: Partial<Messages> = {
   thanksTo: '{who} sağ olsun',
   oneChange: '1 değişiklik',
   changeCount: '{n} değişiklik',
+  hideTools: 'Kat düğmelerini gizle',
+  showTools: 'Kat düğmelerini göster',
   hideTotals: 'Toplamları gizle',
   showTotals: 'Toplamları göster',
   helpFilter: 'Yardımda ara',
@@ -202,7 +204,7 @@ export const part3: Partial<Messages> = {
     'Zeminin köşesindeki iki ok ya da Ctrl+Z ve Ctrl+Y; Otomatik zeminde ve güç planlayıcıda değiştirdiklerinde geri ve ileri gider: hedefler, tarifler, eldekiler, sınırlar ve saatler. Her sekme sayfa yenilenene kadar kendi listesini tutar. Elle zeminin kendi geri alması vardır.',
   helpSplit: 'Ayırıcılar ve birleştiriciler',
   helpText_split:
-    'Bir bandın birkaç makineyi beslediği ya da birkaç bandın buluştuğu yer. Bir bandın taşıdığından fazlasına ihtiyaç duyan bir bant, o kadar bant yan yana görünür; sayı etiketinde yazar, örneğin “3 × Mk.5”.',
+    'Bir bandın birkaç makineyi beslediği ya da birkaç bandın buluştuğu yer. Bir bandın taşıdığından fazlasına ihtiyaç duyan bir bant, o kadar bant yan yana görünür; sayı etiketinde yazar, örneğin “3 × V.5”.',
   helpText_useAll:
     'Elinden geldiğince çok somersloop ve Güç Parçası yerleştirir: önce her boş somersloop yuvası, sonra makinelerdeki parçalar, sonra kalanlar madencilere ve pompalara; böylece onlardan daha az gerekir. Hiçbir işe yaramayacakları yerde bazıları kullanılmadan kalabilir.',
   helpText_share:
@@ -212,7 +214,7 @@ export const part3: Partial<Messages> = {
     'Ulaşabileceğin her ham kaynağın ne kadarı için sınırlar ve çıkarıcıları hangi madenci ve saatle sayacağı. Optimize, Nadirliğe göre kıt kaynakları önce korur; Hepsi eşit hepsini aynı sayar; En az bina bina sayısını düşük tutar.',
   helpText_surplus:
     'Planın yaptığı ama kullanmadığı yan ürünler; Fuel’den çıkan Polymer Resin gibi. Onları yak, depola ya da kullanan bir şey planla. Artan bir kartın altındaki “Bundan bir şey üret” onu alan tarifleri listeler; seçtiğin, artanın yetebileceği kadar ürünlere eklenir ve havuza sunulur.',
-  helpBelts: 'Bantlardaki Mk etiketi',
+  helpBelts: 'Bantlardaki V etiketi',
   helpText_belts: 'O akışı taşıyan, açtığın en yavaş bant ya da boru.',
   helpText_clock:
     'Saat hızını, sayısını değiştirmek ya da somersloop eklemek için zeminde bir makine seç. Planlayıcı gerisini onun çevresinde yeniden yapar.',

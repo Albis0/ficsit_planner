@@ -2,7 +2,7 @@ import type { Messages } from '../../lib/lang';
 
 export const c3: Partial<Messages> = {
   guideText_oil:
-    'Surová ropa pochází z Těžebních strojů na ropu na uzlech ropy a ze zdrojových studní. Každá receptura rafinerie, která ji spotřebuje, zanechá druhý výstup: plast a guma zanechávají těžký ropný zbytek, palivo zanechává polymerovou pryskyřici. Rafinerie se zastaví, jakmile vedlejší produkt nemá kam jít, takže oba výstupy plánuj hned od začátku.\n\nTěžký ropný zbytek se mění na palivo (Residual Fuel) nebo ropný koks. Polymerová pryskyřice se mění na plast nebo gumu s vodou (Residual Plastic, Residual Rubber). Dohromady z téže ropy dostaneš mnohem víc plastu a gumy a alternativy Recycled Plastic, Recycled Rubber a Diluted Fuel jdou ještě dál.\n\nRopa je kapalina: potrubí Mk.2 přenese až 600 m³ za minutu a čerpadla ji tlačí do kopce.',
+    'Surová ropa pochází z Těžebních strojů na ropu na uzlech ropy a ze zdrojových studní. Každá receptura rafinerie, která ji spotřebuje, zanechá druhý výstup: plast a guma zanechávají těžký ropný zbytek, palivo zanechává polymerovou pryskyřici. Rafinerie se zastaví, jakmile vedlejší produkt nemá kam jít, takže oba výstupy plánuj hned od začátku.\n\nTěžký ropný zbytek se mění na palivo (Residual Fuel) nebo ropný koks. Polymerová pryskyřice se mění na plast nebo gumu s vodou (Residual Plastic, Residual Rubber). Dohromady z téže ropy dostaneš mnohem víc plastu a gumy a alternativy Recycled Plastic, Recycled Rubber a Diluted Fuel jdou ještě dál.\n\nRopa je kapalina: potrubí v.2 přenese až 600 m³ za minutu a čerpadla ji tlačí do kopce.',
   oilRecipes: 'Receptury spotřebovávající surovou ropu',
   oilIn: 'Vstup',
   oilOut: 'Výstup',
@@ -149,7 +149,7 @@ export const c3: Partial<Messages> = {
   mapRandomNeedsSave: 'Tento svět má náhodné uzly surovin. Importuj jeho uložení, abys je viděl.',
   worldDelete: 'Smazat svět',
   worldOpen: 'Otevřít',
-  worldOpenNow: 'Otevřít hned',
+  worldOpenNow: 'Otevřený',
   setGroupLook: 'Vzhled',
   setGroupGame: 'Hra',
   setGroupApp: 'Aplikace',

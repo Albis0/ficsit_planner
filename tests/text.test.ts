@@ -14,7 +14,10 @@ test('the alternate marker is dropped however a language writes it', () => {
 });
 
 test('a miner is shortened to its level in any language', () => {
-  expect(minerLabel({ id: 'Build_MinerMk2_C', name: '2级采矿机' })).toBe('Mk.2');
+  // Chinese writes it in front.
+  expect(minerLabel({ id: 'Build_MinerMk2_C', name: '2级采矿机' })).toBe('2级');
+  // Ukrainian ends in a bare number, which says nothing on its own.
+  expect(minerLabel({ id: 'Build_MinerMk2_C', name: 'Бурильник 2' })).toBe('Mk.2');
   // Where the game writes the level its own way at the end, that is kept.
   expect(minerLabel({ id: 'Build_MinerMk2_C', name: 'Madenci V.2' })).toBe('V.2');
   expect(minerLabel({ id: 'Build_MinerMk2_C', name: 'Буровая установка ур. 2' })).toBe('ур. 2');

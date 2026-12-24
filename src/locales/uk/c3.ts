@@ -149,7 +149,7 @@ export const c3: Partial<Messages> = {
   mapRandomNeedsSave: 'У цьому світі випадкові вузли ресурсів. Імпортуй його збереження, щоб їх побачити.',
   worldDelete: 'Видалити світ',
   worldOpen: 'Відкрити',
-  worldOpenNow: 'Відкрити зараз',
+  worldOpenNow: 'Відкритий',
   setGroupLook: 'Вигляд',
   setGroupGame: 'Гра',
   setGroupApp: 'Застосунок',

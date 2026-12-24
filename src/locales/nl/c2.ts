@@ -128,6 +128,8 @@ export const c2: Partial<Messages> = {
   thanksTo: 'Dank aan {who}',
   oneChange: '1 wijziging',
   changeCount: '{n} wijzigingen',
+  hideTools: 'Knoppen verbergen',
+  showTools: 'Knoppen tonen',
   hideTotals: 'Totalen verbergen',
   showTotals: 'Totalen tonen',
   helpFilter: 'Doorzoek de hulp',

@@ -149,7 +149,7 @@ export const c3: Partial<Messages> = {
   mapRandomNeedsSave: '이 월드에는 무작위 자원 노드가 있습니다. 보려면 세이브를 가져오세요.',
   worldDelete: '월드 삭제',
   worldOpen: '열기',
-  worldOpenNow: '지금 열기',
+  worldOpenNow: '사용 중',
   setGroupLook: '모양',
   setGroupGame: '게임',
   setGroupApp: '앱',

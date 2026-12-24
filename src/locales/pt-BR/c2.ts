@@ -51,7 +51,7 @@ export const c2: Partial<Messages> = {
   fuelGuideNote: 'Por gerador a 100%.',
   beltsTitle: 'Esteiras e elevadores',
   beltCol: 'Esteira',
-  beltName: 'Esteira transportadora {mk}',
+  beltName: 'Esteira de transporte {mk}',
   pipesTitle: 'Tubulações',
   pipeCol: 'Tubulação',
   pipeName: 'Tubulação {mk}',
@@ -91,15 +91,15 @@ export const c2: Partial<Messages> = {
   guide_world: 'Recursos do mundo',
   guide_sink: 'Pontos do Sumidouro AWESOME',
   guideText_overclock:
-    'Toda máquina funciona a 100% até você mudar a velocidade do clock. Diminuí-la, até 1%, a deixa mais lenta e economiza energia. Aumentá-la além de 100% gasta fragmentos de energia: um para cada 50% acima, então três fragmentos chegam a 250%. O overclock é desbloqueado pela pesquisa Overclock de Produção no MAM.\n\nA energia não cresce no mesmo ritmo que a velocidade. Ela segue o clock elevado à potência de 1,32, então uma máquina a 250% produz 2,5 vezes mais por cerca de 3,4 vezes a energia. Ao contrário, duas máquinas a 50% produzem o mesmo que uma a 100% por cerca de 80% da energia. Diminuir o clock economiza energia; aumentá-lo economiza construções e espaço.\n\nOs extratores usam fragmentos da mesma forma, e é assim que um Minerador Mk.3 em um nó puro chega a 1.200 minério por minuto. Os geradores são diferentes: a produção e o consumo de combustível sobem em linha reta com o clock.',
+    'Toda máquina funciona a 100% até você mudar a velocidade do clock. Diminuí-la, até 1%, a deixa mais lenta e economiza energia. Aumentá-la além de 100% gasta fragmentos de energia: um para cada 50% acima, então três fragmentos chegam a 250%. O overclock é desbloqueado pela pesquisa Overclock de Produção no MAM.\n\nA energia não cresce no mesmo ritmo que a velocidade. Ela segue o clock elevado à potência de 1,32, então uma máquina a 250% produz 2,5 vezes mais por cerca de 3,4 vezes a energia. Ao contrário, duas máquinas a 50% produzem o mesmo que uma a 100% por cerca de 80% da energia. Diminuir o clock economiza energia; aumentá-lo economiza construções e espaço.\n\nOs extratores usam fragmentos da mesma forma, e é assim que um Minerador v.3 em um nó puro chega a 1.200 minério por minuto. Os geradores são diferentes: a produção e o consumo de combustível sobem em linha reta com o clock.',
   guideText_sloops:
     'Os somersloops são artefatos alienígenas encontrados pelo mapa. Encaixados em uma construção de produção, eles a amplificam: cada espaço preenchido acrescenta sua parte, e um conjunto completo dobra o que a construção produz com os mesmos insumos. A amplificação é desbloqueada pela pesquisa Amplificador de Produção no MAM.\n\nO problema é a energia. Ela sobe com o quadrado do impulso: metade dos espaços preenchidos dá 1,5 vez a produção por 2,25 vezes a energia, e um conjunto completo dá o dobro da produção por quatro vezes a energia.\n\nOs somersloops também pagam pesquisas e o Potencializador de Energia Alienígena, então cada um conta. No planejador, o inspetor de máquinas e a Colocação automática os põem onde mais economizam.',
   guideText_nodes:
-    'Cada nó de recurso tem uma pureza. Um nó impuro dá metade, um nó normal a taxa completa e um nó puro o dobro. Antes de qualquer overclock, um Minerador Mk.1 extrai 60 por minuto de um nó normal, um Mk.2 120 e um Mk.3 240.\n\nNós de petróleo funcionam do mesmo jeito com um Extrator de Petróleo. Extratores de Água vão em qualquer água aberta e sempre bombeiam 120 m³ por minuto. Poços de recursos são campos de nós pequenos: um Pressurizador de Poço de Recursos alimenta o campo e um Extrator de Poço de Recursos fica em cada nó, cada um com a sua pureza.\n\nMineradores rápidos ultrapassam esteiras lentas, então a tabela mostra a esteira que cada taxa precisa.',
+    'Cada nó de recurso tem uma pureza. Um nó impuro dá metade, um nó normal a taxa completa e um nó puro o dobro. Antes de qualquer overclock, um Minerador v.1 extrai 60 por minuto de um nó normal, um v.2 120 e um v.3 240.\n\nNós de petróleo funcionam do mesmo jeito com um Extrator de Petróleo. Extratores de Água vão em qualquer água aberta e sempre bombeiam 120 m³ por minuto. Poços de recursos são campos de nós pequenos: um Pressurizador de Poço de Recursos alimenta o campo e um Extrator de Poço de Recursos fica em cada nó, cada um com a sua pureza.\n\nMineradores rápidos ultrapassam esteiras lentas, então a tabela mostra a esteira que cada taxa precisa.',
   guideText_fuel:
     'Um gerador queima combustível num ritmo definido pela sua produção e pela energia do combustível. Um Gerador a Carvão de 75 MW usa 75 MJ por segundo, então o carvão, de 300 MJ por peça, sai a 15 por minuto. Combustível mais rico significa menos entregas, não mais energia por construção.\n\nGeradores a Carvão e Usinas Nucleares também precisam de água. As usinas nucleares deixam resíduos radioativos que não podem ser afundados: é preciso armazená-los ou processá-los no próximo combustível.\n\nFazer overclock em um gerador aumenta juntos a produção e o consumo de combustível.',
   guideText_transport:
-    'Trens, caminhões e drones levam uma carga inteira por vez, então o quanto movem depende da distância que percorrem. Um vagão de carga leva 32 pilhas, um caminhão 48, um trator 25, um explorador 12 e um drone 9: o dobro de peças por viagem quando a pilha da peça é o dobro da altura. A calculadora descobre quantos são necessários, com as estações nas duas pontas e a energia que consomem; os tempos de viagem são estimativas, pois os arquivos não trazem velocidades.\n\nEsteiras transportam itens sólidos a uma taxa fixa por minuto, a mesma para todo item. Um elevador de esteira move tanto quanto a esteira da mesma categoria. Uma linha só anda tão rápido quanto a sua peça mais lenta, então um elevador Mk.2 em uma linha Mk.5 a limita a 120 por minuto.\n\nTubulações transportam fluidos e gases, medidos em metros cúbicos por minuto. A taxa é um teto para tudo que está no cano, e são necessárias bombas para empurrar o fluido morro acima.',
+    'Trens, caminhões e drones levam uma carga inteira por vez, então o quanto movem depende da distância que percorrem. Um vagão de carga leva 32 pilhas, um caminhão 48, um trator 25, um explorador 12 e um drone 9: o dobro de peças por viagem quando a pilha da peça é o dobro da altura. A calculadora descobre quantos são necessários, com as estações nas duas pontas e a energia que consomem; os tempos de viagem são estimativas, pois os arquivos não trazem velocidades.\n\nEsteiras transportam itens sólidos a uma taxa fixa por minuto, a mesma para todo item. Um elevador de esteira move tanto quanto a esteira da mesma categoria. Uma linha só anda tão rápido quanto a sua peça mais lenta, então um elevador v.2 em uma linha v.5 a limita a 120 por minuto.\n\nTubulações transportam fluidos e gases, medidos em metros cúbicos por minuto. A taxa é um teto para tudo que está no cano, e são necessárias bombas para empurrar o fluido morro acima.',
   guideText_world:
     'Todos os nós do mapa somados: o máximo de cada recurso que o mundo pode dar por minuto, com cada nó minerado pelo melhor extrator em overclock completo. A água é o único recurso sem limite.\n\nO planejador usa esses limites quando você deixa vazio o teto de um recurso. Ele também trata recursos escassos como mais caros ao escolher receitas, então um plano prioriza ferro e calcário antes de urânio ou SAM.',
   guideText_sink:
@@ -125,6 +125,8 @@ export const c2: Partial<Messages> = {
   thanksTo: 'Obrigado a {who}',
   oneChange: '1 mudança',
   changeCount: '{n} mudanças',
+  hideTools: 'Ocultar ferramentas',
+  showTools: 'Mostrar ferramentas',
   hideTotals: 'Ocultar totais',
   showTotals: 'Mostrar totais',
   helpFilter: 'Pesquisar na ajuda',
@@ -161,7 +163,7 @@ export const c2: Partial<Messages> = {
     'As duas setas no canto do piso, ou Ctrl+Z e Ctrl+Y, voltam e avançam pelo que você mudou no piso Automático e no planejador de energia: alvos, receitas, o que há em estoque, limites e clocks. Cada aba guarda a sua lista até a página ser recarregada. O piso Manual tem o seu próprio desfazer.',
   helpSplit: 'Divisores e juntores',
   helpText_split:
-    'Onde uma esteira alimenta várias máquinas ou várias esteiras se encontram. Uma esteira que precisa de mais do que o equivalente a uma esteira aparece como essa quantidade de esteiras lado a lado, com a contagem no rótulo, como “3 × Mk.5”.',
+    'Onde uma esteira alimenta várias máquinas ou várias esteiras se encontram. Uma esteira que precisa de mais do que o equivalente a uma esteira aparece como essa quantidade de esteiras lado a lado, com a contagem no rótulo, como “3 × v.5”.',
   helpText_useAll:
     'Coloca quantos somersloops e fragmentos de energia couberem: cada espaço livre de somersloop, depois os fragmentos nas máquinas, e o resto nos mineradores e bombas para que menos deles sejam necessários. Alguns podem ficar sem uso quando não há onde ajudem.',
   helpText_share:
@@ -172,7 +174,7 @@ export const c2: Partial<Messages> = {
     'Limites de quanto de cada recurso bruto você pode obter, e com qual minerador e clock contar os extratores. Otimizar por raridade poupa primeiro os recursos escassos; Todos iguais conta todos da mesma forma; Menos construções mantém baixa a contagem de construções.',
   helpText_surplus:
     'Subprodutos que o plano produz mas não usa, como a Resina de Polímero do Combustível. Afunde, armazene ou planeje algo que os use. “Fazer algo com isso” em um cartão de sobra lista as receitas que o usam; a que você escolher é adicionada aos produtos pelo que a sobra render, e oferecida ao pool.',
-  helpBelts: 'O rótulo Mk nas esteiras',
+  helpBelts: 'O rótulo de versão nas esteiras',
   helpText_belts: 'A esteira ou tubulação mais lenta que você desbloqueou que carrega aquele fluxo.',
   helpText_clock:
     'Selecione uma máquina no piso para mudar a velocidade do clock, quantas há ou adicionar somersloops. O planejador refaz o resto em volta dela.',

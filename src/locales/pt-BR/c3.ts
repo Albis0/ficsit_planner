@@ -2,7 +2,7 @@ import type { Messages } from '../../lib/lang';
 
 export const c3: Partial<Messages> = {
   guideText_oil:
-    'O petróleo bruto vem dos Extratores de Petróleo nos nós de petróleo e dos poços de recursos. Toda receita de refinaria que o usa deixa uma segunda saída: plástico e borracha deixam resíduo de óleo pesado, combustível deixa resina de polímero. A refinaria para assim que o subproduto não tem para onde ir, então planeje as duas saídas desde o início.\n\nO resíduo de óleo pesado vira combustível (Combustível Residual) ou coque de petróleo. A resina de polímero vira plástico ou borracha com água (Plástico Residual, Borracha Residual). Juntas, essas receitas tiram muito mais plástico e borracha do mesmo petróleo, e as alternativas Plástico Reciclado, Borracha Reciclada e Combustível Diluído vão ainda mais longe.\n\nO petróleo é um fluido: uma tubulação Mk.2 leva até 600 m³ por minuto, e as bombas o empurram morro acima.',
+    'O petróleo bruto vem dos Extratores de Petróleo nos nós de petróleo e dos poços de recursos. Toda receita de refinaria que o usa deixa uma segunda saída: plástico e borracha deixam resíduo de óleo pesado, combustível deixa resina de polímero. A refinaria para assim que o subproduto não tem para onde ir, então planeje as duas saídas desde o início.\n\nO resíduo de óleo pesado vira combustível (Combustível Residual) ou coque de petróleo. A resina de polímero vira plástico ou borracha com água (Plástico Residual, Borracha Residual). Juntas, essas receitas tiram muito mais plástico e borracha do mesmo petróleo, e as alternativas Plástico Reciclado, Borracha Reciclada e Combustível Diluído vão ainda mais longe.\n\nO petróleo é um fluido: uma tubulação v.2 leva até 600 m³ por minuto, e as bombas o empurram morro acima.',
   oilRecipes: 'Receitas que usam petróleo bruto',
   oilIn: 'Entra',
   oilOut: 'Sai',
@@ -149,7 +149,7 @@ export const c3: Partial<Messages> = {
   mapRandomNeedsSave: 'Este mundo tem nós de recursos aleatórios. Importe o save dele para vê-los.',
   worldDelete: 'Excluir mundo',
   worldOpen: 'Abrir',
-  worldOpenNow: 'Abrir agora',
+  worldOpenNow: 'Aberto',
   setGroupLook: 'Aparência',
   setGroupGame: 'Jogo',
   setGroupApp: 'App',

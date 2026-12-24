@@ -2418,8 +2418,11 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
   await page.keyboard.press('Escape');
   // Undo and redo side by side, arrows, no words.
   const [u, r] = await Promise.all(['Undo', 'Redo'].map((n) => page.locator(`.tool-button[aria-label="${n}"]`).boundingBox()));
-  ok('undo and redo side by side', u && r && Math.abs(r.x - (u.x + u.width)) <= 2 && Math.abs(r.y - u.y) <= 1, JSON.stringify({ u, r }));
-  ok('the toolbar has no words on its buttons', !(await page.locator('.model-toolbar .tool-button').allInnerTexts()).some((x) => x.trim()));
+  ok('undo and redo side by side', u && r && Math.abs(r.x - (u.x + u.width)) <= 6 && Math.abs(r.y - u.y) <= 1, JSON.stringify({ u, r }));
+  ok(
+    'the toolbar has no words on its buttons',
+    !(await page.locator('.floor-controls .tool-button').allInnerTexts()).some((x) => x.trim()),
+  );
   const handle = await page.locator('.summary-handle').boundingBox();
   ok('the totals fold tab is easy to hit', handle && handle.width >= 76 && handle.height >= 24, JSON.stringify(handle));
   await shot('p-toolbar');
@@ -2563,8 +2566,8 @@ const clash = (a, b) => a && b && a.x < b.x + b.width && b.x < a.x + a.width && 
   const tip = await page.locator('.tip').boundingBox();
   const undoBox = await page.locator('.tool-button[aria-label="Undo"]').boundingBox();
   ok(
-    'resting on a button shows its tip under it, the key in a box',
-    tip && tip.y > undoBox.y + undoBox.height && (await page.locator('.tip kbd').innerText()) === 'Ctrl+Z',
+    'resting on a button shows its tip clear of it, the key in a box',
+    tip && tip.y + tip.height <= undoBox.y && (await page.locator('.tip kbd').innerText()) === 'Ctrl+Z',
     (
       await page
         .locator('.tip')

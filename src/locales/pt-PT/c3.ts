@@ -149,7 +149,7 @@ export const c3: Partial<Messages> = {
   mapRandomNeedsSave: 'Este mundo tem nós de recursos aleatórios. Importe o save dele para vê-los.',
   worldDelete: 'Excluir mundo',
   worldOpen: 'Abrir',
-  worldOpenNow: 'Abrir agora',
+  worldOpenNow: 'Aberto',
   setGroupLook: 'Aparência',
   setGroupGame: 'Jogo',
   setGroupApp: 'App',

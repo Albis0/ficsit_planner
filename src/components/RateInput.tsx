@@ -51,12 +51,14 @@ function fitText(el: HTMLInputElement) {
   }
   const [type, line] = el.dataset.type.split('|');
   const size = Number.parseFloat(type);
-  const room = el.clientWidth - Number.parseFloat(cs.paddingLeft) - Number.parseFloat(cs.paddingRight);
+  const room = el.clientWidth - (Number.parseFloat(cs.paddingLeft) || 0) - (Number.parseFloat(cs.paddingRight) || 0);
   // Firefox leaves the `font` shorthand empty in computed styles, so it's put together by hand.
   ruler.font = `${cs.fontStyle} ${cs.fontWeight} ${type} ${cs.fontFamily}`;
   const width = el.value ? ruler.measureText(el.value).width : 0;
   const fits = room <= 0 || width <= room;
-  el.style.fontSize = fits ? '' : `${Math.max(MIN_TYPE, room / width) * size}px`;
+  // Important, since the stylesheets give some fields their size with !important.
+  if (fits) el.style.removeProperty('font-size');
+  else el.style.setProperty('font-size', `${Math.max(MIN_TYPE, room / width) * size}px`, 'important');
   el.style.lineHeight = fits ? '' : line;
 }
 

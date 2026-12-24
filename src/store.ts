@@ -330,6 +330,8 @@ interface State {
   deckClosed?: boolean;
   /** The totals strip over the factory folded down to one line. */
   summaryClosed?: boolean;
+  /** The buttons along the floor's bottom folded away, all but the view switch. */
+  floorFolded?: boolean;
   /** Graph direction picked by the player; unset lets the layout choose what fits the screen. */
   graphDir?: 'LR' | 'TB';
   /** A short message at the foot of the screen (a shared link opened, or couldn't be read). Not persisted. */
@@ -369,6 +371,7 @@ interface State {
         | 'sideWidth'
         | 'deckClosed'
         | 'summaryClosed'
+        | 'floorFolded'
         | 'graphDir'
         | 'notice'
         | 'closed'
@@ -596,6 +599,7 @@ export const persisted = (s: State): Persisted => ({
   deckHeight: s.deckHeight,
   deckClosed: s.deckClosed,
   summaryClosed: s.summaryClosed,
+  floorFolded: s.floorFolded,
   graphDir: s.graphDir,
   shut: s.shut,
 });
@@ -1130,6 +1134,7 @@ type Persisted = Partial<
     | 'sideWidth'
     | 'deckClosed'
     | 'summaryClosed'
+    | 'floorFolded'
     | 'graphDir'
     | 'shut'
   >
@@ -1273,6 +1278,7 @@ export function mergeState<S extends State>(persisted: unknown, current: S): S {
     sideWidth: typeof p.sideWidth === 'number' ? cleanNumber(p.sideWidth, 200, 4000, 460) : undefined,
     deckClosed: p.deckClosed === true,
     summaryClosed: p.summaryClosed === true,
+    floorFolded: p.floorFolded === true,
     graphDir: p.graphDir === 'LR' || p.graphDir === 'TB' ? p.graphDir : undefined,
     shut: Array.isArray(p.shut) ? p.shut.filter((x): x is string => typeof x === 'string').slice(0, 500) : undefined,
   };

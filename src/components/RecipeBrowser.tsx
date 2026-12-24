@@ -117,11 +117,9 @@ export function RecipeBrowser({ enabled, onToggle: toggle, onSet: setRecipes, ex
                 {r.kind === 'alternate' ? t('altShort') : r.kind === 'converter' ? t('converterShort') : t('kindDefault')}
               </span>
             </span>
-            {(r.tier !== undefined || r.kind === 'alternate') && (
-              <span className="recipe-tier" title={locked ? t('aboveTier') : undefined}>
-                T{recipeTier(r)}
-              </span>
-            )}
+            <span className="recipe-tier" title={locked ? t('aboveTier') : undefined}>
+              T{recipeTier(r)}
+            </span>
           </span>
           <span className="recipe-io">
             <span className="io-in">{stacks(r.inputs)}</span>

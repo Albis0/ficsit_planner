@@ -10,7 +10,7 @@ describe('Settings › Worlds', () => {
     one();
     const view = render(<WorldsSection onSwitched={() => {}} />);
     expect(view.getByText('World 1')).toBeTruthy();
-    expect(view.getByText('Open now')).toBeTruthy();
+    expect(view.getByText('Current')).toBeTruthy();
     expect(view.queryByRole('button', { name: /^Delete world/ })).toBeNull();
     expect(view.getByRole('button', { name: 'Rename: World 1' })).toBeTruthy();
     cleanup();

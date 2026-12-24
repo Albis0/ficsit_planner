@@ -1,0 +1,408 @@
+/*
+  One look for each kind of control, on every screen. Loaded last. A new control takes one of these classes (or is
+  added to the list here) instead of getting a look of its own.
+  1 value choice · 2 view tabs · 3 picture choice · 4 on/off chip · 5 field and stepper · 6 cards
+*/
+
+:root {
+  --well: #0e0f11;
+  --well-line: 1px solid rgb(255 255 255 / 0.07);
+  --tile: #212226;
+  --tile-line: 1px solid rgb(255 255 255 / 0.09);
+  --picked-tint: color-mix(in srgb, var(--ficsit) 14%, #212226);
+  --hit: 36px;
+}
+@media (max-width: 900px) {
+  :root {
+    --hit: 44px;
+  }
+}
+
+/* ---- 1. Value choice: a sunk well, equal columns, the picked one orange. Long words wrap in their own column. ---- */
+.app .segmented:not(.view-menu, .floor-dir, .ov-tabs, .recipe-tools > .segmented, .floor-bar .segmented),
+.app .sheet-seg,
+.app .size-modes {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 4px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 3px !important;
+  background: var(--well) !important;
+  border: var(--well-line) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+.app .segmented:not(.view-menu, .floor-dir, .ov-tabs, .recipe-tools > .segmented, .floor-bar .segmented) > button,
+.app .sheet-seg > button,
+.app .size-modes > button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: auto !important;
+  min-width: var(--hit);
+  height: auto !important;
+  min-height: var(--hit) !important;
+  margin: 0 !important;
+  padding: 4px 8px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: var(--dim) !important;
+  box-shadow: none !important;
+  font: 600 15px / 1.15 var(--font-body) !important;
+  text-align: center;
+  white-space: normal;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.app .segmented:not(.view-menu, .floor-dir, .ov-tabs, .recipe-tools > .segmented, .floor-bar .segmented) > button[aria-checked='true'],
+.app .sheet-seg > button[aria-checked='true'],
+.app .size-modes > button[aria-checked='true'] {
+  background: var(--ficsit) !important;
+  color: var(--ficsit-ink, #111) !important;
+  box-shadow: var(--g-bevel) !important;
+}
+/* the glide's own layer must not take a column of the grid */
+.app .segmented > .slide-ghost {
+  grid-area: auto;
+}
+/* four in a row in a narrow panel: the words stay whole */
+.app .segmented.wide:has(> button:nth-child(4)) > button {
+  padding-inline: 2px !important;
+  font-size: 13px !important;
+  hyphens: manual;
+}
+/* in a title row the choice sits at the right and is as wide as its words */
+.app .section-title > .segmented {
+  width: auto;
+  flex: 0 1 auto;
+}
+
+/* ---- 2. View tabs: the picked one is a lit plate standing on the line. ---- */
+.app .panel-body .recipe-tools > .segmented {
+  display: flex !important;
+  flex-wrap: nowrap;
+}
+/* every word stays whole: a narrow panel makes the type a little smaller instead of breaking it */
+.app .panel-body .recipe-tools {
+  container-type: inline-size;
+}
+.app .panel-body .recipe-tools > .segmented > button {
+  flex: 1 1 auto;
+  padding: 0 1px !important;
+  font-size: clamp(12px, 4cqi, 15px) !important;
+  white-space: nowrap;
+}
+/* the count has its own line there, so no action is left alone on a second one */
+@container (max-width: 420px) {
+  .app .bulk-count {
+    flex: 1 0 100%;
+  }
+  .app .bulk {
+    column-gap: 8px;
+    justify-content: space-between;
+  }
+  .app .bulk .text-button {
+    padding-inline: 0 !important;
+    font-size: 13px !important;
+  }
+}
+/* the add window's tabs are the same plate, not an orange underline */
+.app .chooser-tabs button[aria-selected='true'] {
+  background: var(--g-plate) !important;
+  box-shadow: var(--g-bevel) !important;
+  color: var(--paper) !important;
+}
+/* The phone's bottom bar is tabs too: a lit plate, no orange stripe down one side. */
+.app .mobile-nav button[aria-current='page'] {
+  background: var(--g-plate) !important;
+  box-shadow: var(--g-bevel) !important;
+  color: var(--paper) !important;
+}
+.app .mobile-nav button[aria-current='page']::before {
+  display: none;
+}
+
+/* ---- 3. Picture choice: a graphite tile; the picked one has an orange frame. ---- */
+.app .miner-picker button,
+.app .fuel-pill,
+.app .haul-pick button,
+.app .font-choice,
+.app .panel-side {
+  background: var(--tile) !important;
+  border: var(--tile-line) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.app .miner-picker button[aria-checked='true'],
+.app .fuel-pill[aria-checked='true'],
+.app .haul-pick button[aria-checked='true'],
+.app .font-choice[aria-checked='true'],
+.app .panel-side[aria-checked='true'] {
+  background: var(--picked-tint) !important;
+  border-color: var(--ficsit) !important;
+  box-shadow: inset 0 0 0 1px var(--ficsit) !important;
+}
+@media (min-width: 901px) {
+  .app .settings-controls .font-choices {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---- 4. On/off chip: outlined; on, an orange frame. ---- */
+.app .line-toggle,
+.app .chip-button {
+  min-height: var(--hit);
+  border: 1px solid var(--line-2) !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.app .line-toggle[aria-pressed='true'],
+.app .chip-button[aria-checked='true'] {
+  border-color: var(--ficsit) !important;
+  background: var(--picked-tint) !important;
+  color: var(--paper) !important;
+}
+
+/* ---- 5. Field and stepper. ---- */
+.app input.rate-input,
+.app .modal input.text-field,
+.app .modal textarea.text-field,
+.app .sheet-input,
+.app .setting-control select,
+.app .recipe-tools .search,
+.app .help .search {
+  background: var(--well) !important;
+  border: 1px solid #34363c !important;
+  border-radius: 8px !important;
+}
+.app input.rate-input:focus,
+.app .recipe-tools .search:focus,
+.app .help .search:focus {
+  border-color: var(--ficsit) !important;
+}
+/* the totals' numbers sit in their own screen, which has the frame */
+.app .summary .raw-amount input.rate-input {
+  border: 0 !important;
+  background: none !important;
+}
+/* − value + stays one line, the same in both factory kinds */
+.app .inspector .stepper {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.app .inspector .stepper button {
+  flex: none;
+}
+.app .inspector .stepper .rate-input {
+  height: 44px;
+  width: 72px;
+  text-align: center;
+}
+/* the chooser's close button is as tall as its search field; the top bar's buttons are one height */
+.app .chooser-head .icon-button {
+  width: 44px;
+  height: 44px;
+}
+.app .topbar-controls .chrome-button,
+.app .topbar-controls .tier-button {
+  height: 40px !important;
+  min-height: 40px !important;
+}
+
+/* ---- 6a. Machine panel: the two numbers side by side, each in the middle of its half. ---- */
+.app .inspector .inspector-row.inspector-both {
+  column-gap: 0;
+}
+.app .inspector-both .inspector-cell {
+  align-items: center;
+  text-align: center;
+  padding: 0 6px;
+}
+.app .inspector-both .inspector-cell + .inspector-cell {
+  border-left: 1px solid var(--line-2);
+}
+.app .inspector-both .stepper b {
+  min-width: 36px;
+}
+/* the line under the numbers already says "1 × 33.33%" unless clocks differ */
+.app .inspector-stats > .one-clock {
+  display: none;
+}
+
+/* ---- 6b. Recipe card: no boxes inside the card. Picture and number side by side, a thin line between two. ---- */
+.app .recipe-io .slot {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  width: auto !important;
+  height: 32px !important;
+  padding: 0 10px !important;
+  margin: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.app .recipe-io .slot img {
+  position: static;
+  width: 28px;
+  height: 28px;
+}
+.app .recipe-io .slot-count {
+  position: static;
+  color: var(--paper);
+  text-shadow: none;
+  font: 700 14px var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.app .recipe-io .slot + .slot {
+  border-left: 1px solid var(--line-2) !important;
+}
+.app .recipe-io,
+.app .recipe-io > .io-in,
+.app .recipe-io > .io-out {
+  gap: 0 !important;
+  align-items: center;
+}
+.app .recipe-io {
+  padding: 10px 2px !important;
+}
+.app .recipe-machine {
+  background: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  border-left: 1px solid var(--line-2);
+}
+/* A card too narrow for one row (a side panel, a phone) is two rows on one measure: what goes in, then what comes
+   out beside the machine. It goes by the card's own width, so it is the same card wherever it is. */
+.app .recipe-row {
+  container-type: inline-size;
+}
+@container (max-width: 520px) {
+  .app .recipe-main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: minmax(36px, auto) var(--hit) minmax(var(--hit), auto) !important;
+  }
+  .app .recipe-io {
+    display: contents !important;
+  }
+  .app .recipe-io > .io-in,
+  .app .recipe-io > .io-out {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    height: var(--hit);
+  }
+  .app .recipe-io > .io-in {
+    grid-area: 2 / 1 / 3 / -1;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .app .recipe-io > .io-out {
+    grid-area: 3 / 1;
+  }
+  .app .recipe-io .slot {
+    justify-content: center;
+    min-width: 0;
+    padding: 0 !important;
+    height: 24px !important;
+    align-self: center;
+  }
+  .app .recipe-io .slot img {
+    width: 24px;
+    height: 24px;
+  }
+  .app .recipe-io > .io-arrow {
+    grid-area: 2 / 1 / 3 / 2;
+    align-self: end;
+    justify-self: center;
+    z-index: 1;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(50%) rotate(90deg);
+    background: #26272b;
+  }
+  .app .recipe-machine {
+    grid-area: 3 / 2 !important;
+    justify-self: stretch;
+    align-self: center;
+    min-height: 24px;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0 !important;
+    min-width: 0;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .app .recipe-machine img {
+    display: none;
+  }
+  .app .recipe-machine .recipe-duration {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-size: 12px;
+    color: var(--dim);
+  }
+  .app .recipe-machine .recipe-duration::before {
+    display: none !important;
+  }
+  .app .recipe-name {
+    height: auto !important;
+    min-height: 36px;
+    white-space: normal !important;
+    line-height: 1.15;
+  }
+}
+
+/* ---- 6c. Resource card: one box; the field, the bar and the extractors sit straight in it. ---- */
+.app .resource-card {
+  background: #1b1c20 !important;
+  border: 1px solid #2c2e33 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  padding: 8px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.app .resource-card > .item-card,
+.app .resource-card > .extract-row {
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.app .resource-card > .extract-row {
+  border-top: 1px solid var(--line-2) !important;
+  padding-top: 8px !important;
+}
+
+/* a one-word building name in the Codex guides is still wide enough for a finger */
+@media (max-width: 900px) {
+  .app a.codex-machine {
+    min-width: 44px;
+  }
+}
+
+/* a resource limit has room for its grey word ("unbegrenzt", "без ограничений") in every language */
+.app .resource-card .item-card-rate input.rate-input {
+  width: 140px !important;
+}

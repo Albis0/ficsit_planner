@@ -378,9 +378,8 @@
 /* Over the hand-built floor's top edge: how it's worked out, open outputs, undo, start again. */
 .model-toolbar {
   position: absolute;
-  /* Below the totals' fold tab, which hangs over the middle of the floor's top edge. */
-  top: 34px;
-  left: 18px;
+  top: 12px;
+  left: 12px;
   right: 440px;
   z-index: 6;
   display: flex;
@@ -399,13 +398,9 @@
   background: #1a1a1a;
 }
 
-/* Square icon buttons joined in a row, in the floor buttons' metal: undo with redo, tidy up with rebuild. */
+/* Square icon buttons side by side in the floor's bar: undo with redo, tidy up with the numbers. */
 .tool-group {
   display: flex;
-  border: 1px solid var(--button-edge);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
 }
 
 .tool-button {
@@ -529,9 +524,7 @@
 }
 
 .tool-label {
-  font: 600 12px var(--font-display);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 600 13px var(--font-display);
   color: var(--faint);
   white-space: nowrap;
   text-shadow: 0 1px 2px rgb(0 0 0 / 80%);

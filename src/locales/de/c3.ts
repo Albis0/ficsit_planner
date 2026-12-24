@@ -150,7 +150,7 @@ export const c3: Partial<Messages> = {
   mapRandomNeedsSave: 'Diese Welt hat zufällige Ressourcenvorkommen. Importiere ihren Spielstand, um sie zu sehen.',
   worldDelete: 'Welt löschen',
   worldOpen: 'Öffnen',
-  worldOpenNow: 'Jetzt öffnen',
+  worldOpenNow: 'Geöffnet',
   setGroupLook: 'Aussehen',
   setGroupGame: 'Spiel',
   setGroupApp: 'App',

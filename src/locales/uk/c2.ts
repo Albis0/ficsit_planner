@@ -126,6 +126,8 @@ export const c2: Partial<Messages> = {
   thanksTo: 'Дякуємо: {who}',
   oneChange: '1 зміна',
   changeCount: '{n} змін',
+  hideTools: 'Сховати інструменти',
+  showTools: 'Показати інструменти',
   hideTotals: 'Сховати підсумки',
   showTotals: 'Показати підсумки',
   helpFilter: 'Пошук у довідці',

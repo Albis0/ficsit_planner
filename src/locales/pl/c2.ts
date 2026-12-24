@@ -51,7 +51,7 @@ export const c2: Partial<Messages> = {
   fuelGuideNote: 'Na generator przy 100%.',
   beltsTitle: 'Taśmy i windy',
   beltCol: 'Taśma',
-  beltName: 'Taśma transportowa {mk}',
+  beltName: 'Taśmociąg {mk}',
   pipesTitle: 'Rurociągi',
   pipeCol: 'Rurociąg',
   pipeName: 'Rurociąg {mk}',
@@ -91,15 +91,15 @@ export const c2: Partial<Messages> = {
   guide_world: 'Zasoby świata',
   guide_sink: 'Punkty w Zlewie AWESOME',
   guideText_overclock:
-    'Każda maszyna pracuje na 100%, dopóki nie zmienisz jej taktowania. Obniżenie go, nawet do 1%, spowalnia ją i oszczędza moc. Podkręcenie powyżej 100% wymaga power shardów: jeden na każde 50% ponad normę, więc trzy shardy dają 250%. Przetaktowanie odblokowuje badanie Overclock Production w MAM.\n\nMoc nie rośnie w takim samym tempie jak prędkość. Idzie za taktowaniem w potędze 1,32, więc maszyna na 250% produkuje 2,5 raza więcej za około 3,4 raza więcej mocy. Odwrotnie: dwie maszyny na 50% dają tyle co jedna na 100%, za około 80% mocy. Zmniejszanie taktowania oszczędza moc; przetaktowanie oszczędza budynki i powierzchnię.\n\nWydobywacze pobierają shardy w ten sam sposób, dzięki czemu Miner Mk.3 na czystym złożu osiąga 1200 rudy na minutę. Generatory są inne: ich moc i zużycie paliwa rosną liniowo wraz z taktowaniem.',
+    'Każda maszyna pracuje na 100%, dopóki nie zmienisz jej taktowania. Obniżenie go, nawet do 1%, spowalnia ją i oszczędza moc. Podkręcenie powyżej 100% wymaga power shardów: jeden na każde 50% ponad normę, więc trzy shardy dają 250%. Przetaktowanie odblokowuje badanie Overclock Production w MAM.\n\nMoc nie rośnie w takim samym tempie jak prędkość. Idzie za taktowaniem w potędze 1,32, więc maszyna na 250% produkuje 2,5 raza więcej za około 3,4 raza więcej mocy. Odwrotnie: dwie maszyny na 50% dają tyle co jedna na 100%, za około 80% mocy. Zmniejszanie taktowania oszczędza moc; przetaktowanie oszczędza budynki i powierzchnię.\n\nWydobywacze pobierają shardy w ten sam sposób, dzięki czemu Miner kl. 3 na czystym złożu osiąga 1200 rudy na minutę. Generatory są inne: ich moc i zużycie paliwa rosną liniowo wraz z taktowaniem.',
   guideText_sloops:
     'Somersloopy to obce artefakty rozrzucone po mapie. Włożone do budynku produkcyjnego wzmacniają go: każde zajęte miejsce dodaje swój udział, a pełny zestaw podwaja to, co budynek wytwarza z tych samych składników. Wzmocnienie odblokowuje badanie Production Amplifier w MAM.\n\nHaczyk to moc. Rośnie z kwadratem wzmocnienia: połowa miejsc zajęta daje 1,5 raza więcej produkcji za 2,25 raza więcej mocy, a pełny zestaw daje dwukrotność produkcji za czterokrotność mocy.\n\nSomersloopy są też potrzebne do badań i do Alien Power Augmenter, więc każdy się liczy. W planerze inspektor maszyny i Automatyczne stawianie ustawiają je tam, gdzie oszczędzają najwięcej.',
   guideText_nodes:
-    'Każde złoże zasobów ma czystość. Złoże zanieczyszczone daje połowę, zwykłe pełną wydajność, a czyste dwukrotność. Przed przetaktowaniem Miner Mk.1 wydobywa 60 na minutę ze zwykłego złoża, Mk.2 120, a Mk.3 240.\n\nZłoża ropy działają tak samo z Ekstraktorem ropy. Ekstraktory wody stawia się na otwartej wodzie i zawsze pompują 120 m³ na minutę. Studnie zasobów to pola małych złóż: Pressurizer studni zasobów zasila pole, a Ekstraktor studni zasobów stoi na każdym złożu, każdy z własną czystością.\n\nSzybkie wydobywacze przerastają wolne taśmy, dlatego tabela pokazuje taśmę potrzebną dla każdej wydajności.',
+    'Każde złoże zasobów ma czystość. Złoże zanieczyszczone daje połowę, zwykłe pełną wydajność, a czyste dwukrotność. Przed przetaktowaniem Miner kl. 1 wydobywa 60 na minutę ze zwykłego złoża, kl. 2 120, a kl. 3 240.\n\nZłoża ropy działają tak samo z Ekstraktorem ropy. Ekstraktory wody stawia się na otwartej wodzie i zawsze pompują 120 m³ na minutę. Studnie zasobów to pola małych złóż: Pressurizer studni zasobów zasila pole, a Ekstraktor studni zasobów stoi na każdym złożu, każdy z własną czystością.\n\nSzybkie wydobywacze przerastają wolne taśmy, dlatego tabela pokazuje taśmę potrzebną dla każdej wydajności.',
   guideText_fuel:
     'Generator spala paliwo w tempie zależnym od jego mocy i energii paliwa. Generator zasilany węglem 75 MW zużywa 75 MJ na sekundę, więc węgiel, po 300 MJ za sztukę, idzie w tempie 15 na minutę. Bogatsze paliwo oznacza mniej dostaw, a nie więcej mocy z budynku.\n\nGeneratory zasilane węglem i elektrownie jądrowe też potrzebują wody. Elektrownie jądrowe zostawiają radioaktywne odpady, których nie da się zatopić: trzeba je przechować albo przetworzyć na następne paliwo.\n\nPrzetaktowanie generatora podnosi jednocześnie jego moc i zużycie paliwa.',
   guideText_transport:
-    'Pociągi, ciężarówki i drony przewożą cały ładunek naraz, więc ilość zależy od odległości. Wagon towarowy mieści 32 stosy, ciężarówka 48, traktor 25, eksplorator 12, a dron 9: dwa razy więcej części na kurs, gdy stos części jest dwa razy wyższy. Kalkulator liczy, ile ich potrzeba, wraz ze stacjami na obu końcach i poborem mocy; czasy przejazdu są szacunkowe, bo pliki nie zawierają prędkości.\n\nTaśmy przenoszą stałe przedmioty w stałym tempie na minutę, takim samym dla każdego przedmiotu. Winda taśmowa przenosi tyle samo co taśma tej samej klasy. Linia działa tak szybko, jak jej najwolniejszy element, więc jedna winda Mk.2 w linii Mk.5 ogranicza ją do 120 na minutę.\n\nRurociągi przenoszą płyny i gazy, mierzone w metrach sześciennych na minutę. Ta wartość to górny limit dla wszystkiego w rurze, a żeby pchnąć płyn pod górę, potrzebne są pompy.',
+    'Pociągi, ciężarówki i drony przewożą cały ładunek naraz, więc ilość zależy od odległości. Wagon towarowy mieści 32 stosy, ciężarówka 48, traktor 25, eksplorator 12, a dron 9: dwa razy więcej części na kurs, gdy stos części jest dwa razy wyższy. Kalkulator liczy, ile ich potrzeba, wraz ze stacjami na obu końcach i poborem mocy; czasy przejazdu są szacunkowe, bo pliki nie zawierają prędkości.\n\nTaśmy przenoszą stałe przedmioty w stałym tempie na minutę, takim samym dla każdego przedmiotu. Winda taśmowa przenosi tyle samo co taśma tej samej klasy. Linia działa tak szybko, jak jej najwolniejszy element, więc jedna winda kl. 2 w linii kl. 5 ogranicza ją do 120 na minutę.\n\nRurociągi przenoszą płyny i gazy, mierzone w metrach sześciennych na minutę. Ta wartość to górny limit dla wszystkiego w rurze, a żeby pchnąć płyn pod górę, potrzebne są pompy.',
   guideText_world:
     'Wszystkie złoża na mapie zsumowane: maksimum każdego zasobu, jakie świat może dać na minutę, przy wydobyciu najlepszym ekstraktorem na pełnym przetaktowaniu. Woda to jedyny zasób bez limitu.\n\nPlaner używa tych limitów, gdy zostawisz pole limitu zasobu puste. Traktuje też rzadkie zasoby jako droższe przy wyborze receptur, więc plan wykorzystuje żelazo i wapień przed uranem czy SAM.',
   guideText_sink:
@@ -125,6 +125,8 @@ export const c2: Partial<Messages> = {
   thanksTo: 'Podziękowania dla {who}',
   oneChange: '1 zmiana',
   changeCount: '{n} zmian',
+  hideTools: 'Ukryj narzędzia',
+  showTools: 'Pokaż narzędzia',
   hideTotals: 'Ukryj sumy',
   showTotals: 'Pokaż sumy',
   helpFilter: 'Szukaj w pomocy',
@@ -161,7 +163,7 @@ export const c2: Partial<Messages> = {
     'Dwie strzałki w rogu hali albo Ctrl+Z i Ctrl+Y cofają i ponawiają to, co zmieniłeś na hali Automatycznej i w planerze energii: cele, receptury, co masz na stanie, limity i taktowanie. Każda karta ma własną listę, aż strona zostanie przeładowana. Hala Ręczna ma własne cofanie.',
   helpSplit: 'Rozdzielacze i łączniki',
   helpText_split:
-    'Miejsce, gdzie jedna taśma zasila kilka maszyn albo kilka taśm się spotyka. Taśma, która potrzebuje więcej niż jednej taśmy, pokazuje się jako tyle taśm obok siebie, z liczbą na etykiecie, np. „3 × Mk.5”.',
+    'Miejsce, gdzie jedna taśma zasila kilka maszyn albo kilka taśm się spotyka. Taśma, która potrzebuje więcej niż jednej taśmy, pokazuje się jako tyle taśm obok siebie, z liczbą na etykiecie, np. „3 × kl. 5”.',
   helpText_useAll:
     'Stawia tyle somersloopów i power shardów, ile się da: każde wolne miejsce na somersloop, potem shardy w maszynach, a resztę w wydobywaczach i pompach, by potrzebować ich mniej. Część może zostać nieużyta, gdy nie ma gdzie pomóc.',
   helpText_share:
@@ -172,7 +174,7 @@ export const c2: Partial<Messages> = {
     'Limity tego, ile każdego surowca możesz uzyskać, i którym wydobywaczem oraz jakim taktowaniem liczyć ekstraktory. Optymalizuj wg rzadkości oszczędza najpierw rzadkie surowce; Wszystkie równe liczy je jednakowo; Najmniej budynków utrzymuje małą liczbę budynków.',
   helpText_surplus:
     'Produkty uboczne, które plan wytwarza, ale nie używa, jak żywica polimerowa z paliwa. Zlej je, przechowaj albo zaplanuj coś, co je wykorzysta. „Wytwórz coś z tego” na karcie nadwyżki wymienia receptury, które je pobierają; wybrana zostaje dodana do produktów w ilości, jaką daje nadwyżka, i oferowana puli.',
-  helpBelts: 'Oznaczenie Mk na taśmach',
+  helpBelts: 'Oznaczenie klasy na taśmach',
   helpText_belts: 'Najwolniejsza odblokowana taśma lub rura, która przenosi dany przepływ.',
   helpText_clock: 'Wybierz maszynę na hali, by zmienić jej taktowanie, liczbę albo dodać somersloopy. Planer przelicza resztę wokół niej.',
   helpText_byHave: 'Wypisz paliwo lub surowce, które masz na minutę. Elektrownia wytworzy tyle mocy, ile one pozwolą.',

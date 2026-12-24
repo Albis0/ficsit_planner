@@ -58,7 +58,7 @@ export const part4: Partial<Messages> = {
   powerCompareNote:
     '%100’de bir jeneratör, yakıtı standart tariflerle ya da standart tarifi olmayanlar için alternatifle yapılmış (turbofuel, compacted coal). Ham başına MW suyu saymaz. Son sütun, yakıtı yapan binaların kendi çektiği güçtür.',
   guideText_oil:
-    'Ham petrol, petrol düğümlerindeki Oil Extractor’lardan ve kaynak kuyularından gelir. Onu alan her rafineri tarifi ikinci bir çıktı bırakır: plastik ve kauçuk heavy oil residue, yakıt polymer resin bırakır. Bir rafineri, yan ürününün gidecek yeri kalmayınca durur; bu yüzden iki çıktıyı da baştan planla.\n\nHeavy oil residue yakıta (Residual Fuel) ya da petrol koka dönüşür. Polymer resin suyla plastiğe ya da kauçuğa dönüşür (Residual Plastic, Residual Rubber). Birlikte bunlar aynı petrolden çok daha fazla plastik ve kauçuk çıkarır; Recycled Plastic, Recycled Rubber ve Diluted Fuel alternatifleri daha da ileri gider.\n\nPetrol bir sıvıdır: bir Mk.2 boru hattı dakikada 600 m³’e kadar taşır ve pompalar onu yokuş yukarı iter.',
+    'Ham petrol, petrol düğümlerindeki Oil Extractor’lardan ve kaynak kuyularından gelir. Onu alan her rafineri tarifi ikinci bir çıktı bırakır: plastik ve kauçuk heavy oil residue, yakıt polymer resin bırakır. Bir rafineri, yan ürününün gidecek yeri kalmayınca durur; bu yüzden iki çıktıyı da baştan planla.\n\nHeavy oil residue yakıta (Residual Fuel) ya da petrol koka dönüşür. Polymer resin suyla plastiğe ya da kauçuğa dönüşür (Residual Plastic, Residual Rubber). Birlikte bunlar aynı petrolden çok daha fazla plastik ve kauçuk çıkarır; Recycled Plastic, Recycled Rubber ve Diluted Fuel alternatifleri daha da ileri gider.\n\nPetrol bir sıvıdır: bir V.2 boru hattı dakikada 600 m³’e kadar taşır ve pompalar onu yokuş yukarı iter.',
   oilRecipes: 'Ham petrol alan tarifler',
   oilIn: 'Giriş',
   oilOut: 'Çıkış',
@@ -205,7 +205,7 @@ export const part4: Partial<Messages> = {
   mapRandomNeedsSave: 'Bu dünyada rastgele kaynak düğümleri var. Görmek için kaydını içe aktar.',
   worldDelete: 'Dünyayı sil',
   worldOpen: 'Aç',
-  worldOpenNow: 'Şimdi aç',
+  worldOpenNow: 'Açık',
   setGroupLook: 'Görünüm',
   setGroupGame: 'Oyun',
   setGroupApp: 'Uygulama',

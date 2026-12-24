@@ -34,7 +34,7 @@ export const part1: Partial<Messages> = {
   balancerManifold:
     'Her makinenin başında bir ayırıcı (gereken ayırıcı: {n}); bandın ucu başa dönerek bağlanır, böylece hiçbir şey tıkanmaz.',
   balancerNearest: '{near} makineyle eşit bölünürdü.',
-  thenWord: 'sonra',
+  thenWord: '×',
   capByNodes: 'Düğümlerimle planla',
   capByNodesHint: 'Yukarıdaki saat hızında, belirlediğin düğümlerin verdiğinden fazla kaynak kullanılmaz',
   customCost: 'Özel',

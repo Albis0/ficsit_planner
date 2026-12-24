@@ -2,7 +2,7 @@ import type { Messages } from '../../lib/lang';
 
 export const c3: Partial<Messages> = {
   guideText_oil:
-    'Ropa surowa pochodzi z Ekstraktorów ropy na złożach ropy i ze studni zasobów. Każda receptura rafinerii, która ją pobiera, zostawia drugi produkt: plastik i guma zostawiają ciężką pozostałość ropy, paliwo zostawia żywicę polimerową. Rafineria zatrzymuje się, gdy jej produkt uboczny nie ma dokąd trafić, więc planuj oba wyjścia od początku.\n\nCiężka pozostałość ropy staje się paliwem (Residual Fuel) albo koksem naftowym. Żywica polimerowa staje się plastikiem lub gumą z wodą (Residual Plastic, Residual Rubber). Razem dają znacznie więcej plastiku i gumy z tej samej ropy, a alternatywy Recycled Plastic, Recycled Rubber i Diluted Fuel idą jeszcze dalej.\n\nRopa to płyn: rurociąg Mk.2 przenosi do 600 m³ na minutę, a pompy pchają ją pod górę.',
+    'Ropa surowa pochodzi z Ekstraktorów ropy na złożach ropy i ze studni zasobów. Każda receptura rafinerii, która ją pobiera, zostawia drugi produkt: plastik i guma zostawiają ciężką pozostałość ropy, paliwo zostawia żywicę polimerową. Rafineria zatrzymuje się, gdy jej produkt uboczny nie ma dokąd trafić, więc planuj oba wyjścia od początku.\n\nCiężka pozostałość ropy staje się paliwem (Residual Fuel) albo koksem naftowym. Żywica polimerowa staje się plastikiem lub gumą z wodą (Residual Plastic, Residual Rubber). Razem dają znacznie więcej plastiku i gumy z tej samej ropy, a alternatywy Recycled Plastic, Recycled Rubber i Diluted Fuel idą jeszcze dalej.\n\nRopa to płyn: rurociąg kl. 2 przenosi do 600 m³ na minutę, a pompy pchają ją pod górę.',
   oilRecipes: 'Receptury pobierające ropę surową',
   oilIn: 'Wejście',
   oilOut: 'Wyjście',
@@ -149,7 +149,7 @@ export const c3: Partial<Messages> = {
   mapRandomNeedsSave: 'Ten świat ma losowe złoża zasobów. Zaimportuj jego zapis, by je zobaczyć.',
   worldDelete: 'Usuń świat',
   worldOpen: 'Otwórz',
-  worldOpenNow: 'Otwórz teraz',
+  worldOpenNow: 'Otwarty',
   setGroupLook: 'Wygląd',
   setGroupGame: 'Gra',
   setGroupApp: 'Aplikacja',

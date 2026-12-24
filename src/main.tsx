@@ -49,6 +49,7 @@ import './styles/hand-build-floor.css';
 import './styles/game-save.css';
 import './styles/calculator.css';
 import './styles/console.css';
+import './styles/controls.css';
 
 import App from './App';
 import { ErrorBoundary } from './components/ErrorBoundary';

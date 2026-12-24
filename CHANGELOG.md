@@ -2,6 +2,25 @@
 
 All notable changes to FICSIT Planner. Dates are when the version was finished.
 
+## 0.15.0 — 2026-12-24 (beta)
+
+The first version to go live after 0.14.9, as a beta; it holds 0.14.10, 0.14.11 and 0.14.12 below, and these. Google Drive and OneDrive are offered only by a build that has this site's client ids (`VITE_GOOGLE_CLIENT_ID`, `VITE_MICROSOFT_CLIENT_ID`), so they are not on the live site yet.
+
+### Added
+
+- Floor: an arrow folds the buttons along the bottom away, leaving the view switch; remembered.
+
+### Changed
+
+- One look for each kind of control (value choice, view tab, picture choice, on/off, number field, card), in one stylesheet loaded last.
+- Hand-built floor: one toolbar at the bottom on a laptop. Recipe cards without black boxes, every card with its tier. Resource cards as one box, Optimize in one row. Machine panel: Machines and Clock speed in two halves.
+- Belt and pipe marks are written as the game writes them in each language; the current world's badge says Current.
+- Item, building, schematic and creature names come from the game's own translation tables; long words wrap instead of spilling.
+
+### Fixed
+
+- Raw input amounts and the resource limit placeholder were cut off; the recipe filter ran off a phone in long languages; a long factory name pushed the top buttons off the screen; phone product card buttons spilled out of their card; Turkish search did not treat ı and i as the same letter.
+
 ## 0.14.12 — 2026-12-12
 
 ### Added

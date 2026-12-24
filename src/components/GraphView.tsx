@@ -57,6 +57,7 @@ import type { SolveResult } from '../lib/solver';
 import { activePowerPlan, toggleBuilt, usePlan, useStore, useTier } from '../store';
 import { beltStroke } from './floor/BeltStroke';
 import { keepBetween, longestRunMid, squarePath, turnFor } from './floor/squarePath';
+import { FloorBar } from './floor/FloorBar';
 import { Glyph } from './Glyph';
 import { Icon } from './Icon';
 import { autoAreas } from '../lib/autoAreas';
@@ -66,7 +67,6 @@ import { EditCard } from './modeler/PartNode';
 import { useAreaDraw } from './modeler/useAreaDraw';
 import { PoolToggle } from './PoolToggle';
 import { Slot } from './Slot';
-import { ViewMenu } from './ViewMenu';
 import { SurplusMake } from './SurplusMake';
 import { SplitBadge, SplitTo } from './SplitText';
 
@@ -792,7 +792,7 @@ function LogisticNode({ id, data: d }: NodeProps) {
 const nodeTypes = { machine: MachineNode, endpoint: EndpointNode, power: PowerNode, line: LineTag, logistic: LogisticNode, area: AreaNode };
 const edgeTypes = { flow: FlowEdge, power: PowerEdge };
 
-/** The direction switch (left to right or top to bottom) and fit to screen. */
+/** Undo and redo, the direction switch (left to right or top to bottom) and fit to screen. */
 function FloorControls() {
   const { t } = useT();
   const flow = useReactFlow();
@@ -804,10 +804,7 @@ function FloorControls() {
   // Read so the buttons follow each edit: what's on the undo list changes with the plan.
   useStore((s) => (s.mode === 'power' ? activePowerPlan(s) : s.plans.find((p) => p.id === s.active)));
   return (
-    <div className="floor-controls">
-      <div className="floor-group">
-        <ViewMenu />
-      </div>
+    <FloorBar>
       <div className="floor-group">
         <div className="tool-group floor-undo">
           <button
@@ -855,7 +852,7 @@ function FloorControls() {
           <span className="fit-label">{t('fit')}</span>
         </button>
       </div>
-    </div>
+    </FloorBar>
   );
 }
 

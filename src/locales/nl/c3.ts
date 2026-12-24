@@ -149,7 +149,7 @@ export const c3: Partial<Messages> = {
   mapRandomNeedsSave: 'Deze wereld heeft willekeurige grondstofbronnen. Importeer de opslag om ze te zien.',
   worldDelete: 'Wereld verwijderen',
   worldOpen: 'Openen',
-  worldOpenNow: 'Nu openen',
+  worldOpenNow: 'Geopend',
   setGroupLook: 'Uiterlijk',
   setGroupGame: 'Spel',
   setGroupApp: 'App',

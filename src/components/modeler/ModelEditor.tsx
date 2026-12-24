@@ -44,16 +44,17 @@ import {
 } from '../../lib/model/ops';
 import { portsOf } from '../../lib/model/ports';
 import { type Model, isPart } from '../../lib/model/types';
-import { COARSE, useMediaQuery } from '../../lib/useMediaQuery';
+import { COARSE, PHONE, useMediaQuery } from '../../lib/useMediaQuery';
 import { useStore, useTier } from '../../store';
+import { FloorBar } from '../floor/FloorBar';
 import { openingViewport } from '../GraphView';
 import { AreaNode, areaNodes } from './AreaNode';
 import { type BeltData, BeltLink, LayStops, PickLink } from './BeltLink';
 import { Glyph } from '../Glyph';
 import { CardMenu, type CardMenuItem } from './CardMenu';
-import { ViewMenu } from '../ViewMenu';
 import { Chooser } from './Chooser';
 import { FloorStrip } from './FloorStrip';
+import { ModelTools } from './Toolbar';
 import { CalcNodes, CardFlags, EditCard, FloorDir, type PartData, PartNode, RemoveCard } from './PartNode';
 
 /**
@@ -204,6 +205,7 @@ function Canvas({ host, calc, onArrange }: CanvasProps) {
   const gridLines = useStore((s) => s.settings.gridLines);
   const addWith = useStore((s) => s.settings.addWith);
   const coarse = useMediaQuery(COARSE);
+  const narrow = useMediaQuery(PHONE);
   const flow = useReactFlow();
   const flowStore = useStoreApi();
   const clickStart = useFlowStore(clickStartSelector);
@@ -956,10 +958,8 @@ function Canvas({ host, calc, onArrange }: CanvasProps) {
                         {clickStart.type === 'source' ? t('tapInput') : t('tapOutput')}
                       </FloorStrip>
                     )}
-                    <div className="floor-controls">
-                      <div className="floor-group">
-                        <ViewMenu />
-                      </div>
+                    <FloorBar>
+                      {!narrow && <ModelTools host={host} onTidy={() => onArrange?.(model)} />}
                       {((onArrange && model.nodes.some(isPart)) || open.length > 0) && (
                         <div className="floor-group">
                           {onArrange && model.nodes.some(isPart) && (
@@ -1019,7 +1019,7 @@ function Canvas({ host, calc, onArrange }: CanvasProps) {
                           <span className="fit-label">{t('fit')}</span>
                         </button>
                       </div>
-                    </div>
+                    </FloorBar>
                     {menu && (
                       <CardMenu
                         at={menu.at}

@@ -1,5 +1,6 @@
 import raw from '../data/gamedata.json';
 import { nameNow } from './gameNames';
+import { markIn } from './text';
 import { blockedBy, type Lock, isOpen } from './unlocks';
 
 export type Form = 'solid' | 'liquid' | 'gas';
@@ -337,3 +338,6 @@ nameNow([
   ...data.stations,
   data.powerStorage,
 ]);
+// A belt or pipe goes by its mark alone, taken from the game's full name for it.
+nameNow(data.belts, (en, map) => markIn(map[`Conveyor Belt ${en}`] ?? '') ?? en);
+nameNow(data.pipes, (en, map) => markIn(map[`Pipeline ${en}`] ?? '') ?? en);

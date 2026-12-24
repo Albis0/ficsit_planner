@@ -125,6 +125,8 @@ export const c2: Partial<Messages> = {
   thanksTo: '{who}님께 감사드립니다',
   oneChange: '변경 1건',
   changeCount: '변경 {n}건',
+  hideTools: '도구 숨기기',
+  showTools: '도구 표시',
   hideTotals: '합계 숨기기',
   showTotals: '합계 보기',
   helpFilter: '도움말 검색',

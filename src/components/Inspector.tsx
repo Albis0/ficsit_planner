@@ -173,7 +173,7 @@ export function Inspector({ result }: { result: SolveResult }) {
       </div>
 
       <dl className="inspector-stats">
-        <div>
+        <div className={groupClocks(use.clocks).length > 1 ? undefined : 'one-clock'}>
           <dt>{t('machines')}</dt>
           <dd>
             {groupClocks(use.clocks)

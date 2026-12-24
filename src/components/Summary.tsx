@@ -1,5 +1,5 @@
 import { skipKey } from '../lib/unlocks';
-import { type CSSProperties, type ReactNode, useLayoutEffect, useMemo, useRef } from 'react';
+import { type ReactNode, useLayoutEffect, useMemo, useRef } from 'react';
 import { data, recipeById, sinkPerMin } from '../lib/data';
 import { fold, glide } from '../lib/fold';
 import type { ExtractionUse } from '../lib/extraction';
@@ -99,8 +99,7 @@ export function TotalTiles({ result, extraction }: { result: SolveResult; extrac
   );
 }
 
-/** Up to five items show picture, name and amount; more show picture and amount, six to a line, the name on hover.
-    Six, not seven: at seven a typed amount like 779.35 no longer fits its cell. */
+/** Up to five items show picture, name and amount; more show picture and amount, as many to a line as fit, the name on hover. */
 function FlowRow({
   label,
   list,
@@ -114,7 +113,6 @@ function FlowRow({
 }) {
   const { t, name, num } = useT();
   const full = list.length <= 5;
-  const cols = full ? list.length : Math.min(list.length, 6);
   return (
     <div className="flow-row">
       <span className="flow-label">
@@ -122,9 +120,9 @@ function FlowRow({
         {!full && <small>{t('perMinute')}</small>}
         {extra}
       </span>
-      <div className="raw-inputs" data-mode={full ? 'full' : 'compact'} style={{ '--cols': cols } as CSSProperties}>
-        {list.map((r, i) => (
-          <span key={r.item} className={`raw-cell${i % cols === 0 ? ' row-start' : ''}`} title={name(data.items[r.item])}>
+      <div className="raw-inputs" data-mode={full ? 'full' : 'compact'}>
+        {list.map((r) => (
+          <span key={r.item} className="raw-cell" title={name(data.items[r.item])}>
             <Icon id={r.item} size={34} />
             <span className="raw-text">
               {full && <span className="raw-name">{name(data.items[r.item])}</span>}
