@@ -2,6 +2,19 @@
 
 All notable changes to FICSIT Planner. Dates are when the version was finished.
 
+## 0.15.1 — 2026-12-24
+
+The app itself is as in 0.15.0; this is about finding it.
+
+### Added
+
+- Plain web pages that need no script, so search engines and AI assistants can read them: one for each item (recipes, ratios, the full production line, alternates compared), a list of all items, belt, pipe and miner rates, generator fuel and water, and About. Written after the build by `scripts/pages.mjs` from the game data and the planner's own solver results.
+- A sitemap that lists them, the site's name for search results, links to the pages from the loading screen, and the live deploy tells IndexNow (Bing among others) about the addresses.
+
+### Changed
+
+- The page title says "Satisfactory calculator and factory planner".
+
 ## 0.15.0 — 2026-12-24 (beta)
 
 The first version to go live after 0.14.9, as a beta; it holds 0.14.10, 0.14.11 and 0.14.12 below, and these. Google Drive and OneDrive are offered only by a build that has this site's client ids (`VITE_GOOGLE_CLIENT_ID`, `VITE_MICROSOFT_CLIENT_ID`), so they are not on the live site yet.

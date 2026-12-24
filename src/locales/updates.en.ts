@@ -10,6 +10,17 @@ export type UpdateNote = [UpdateKind, string];
 
 export const UPDATES: { version: string; date: string; title?: string; notes: UpdateNote[] }[] = [
   {
+    version: '0.15.1',
+    date: '2026-12-24',
+    title: 'Recipe pages',
+    notes: [
+      [
+        'added',
+        'Web: every item has its own page with its recipes, the full production line and its alternates compared, at ficsitplanner.app/items, with pages for belt and miner speeds and generator fuel.',
+      ],
+    ],
+  },
+  {
     version: '0.15.0',
     date: '2026-12-24',
     title: 'Beta: cloud and languages',

@@ -1,7 +1,7 @@
 {
   "name": "ficsit-planner",
   "private": true,
-  "version": "0.15.0",
+  "version": "0.15.1",
   "description": "Offline production planner for Satisfactory, as an installable web app",
   "license": "GPL-3.0-or-later",
   "homepage": "https://ficsitplanner.app",
@@ -13,7 +13,7 @@
   "scripts": {
     "dev": "vite",
     "dev:lan": "vite --host",
-    "build": "tsc -p . && vite build",
+    "build": "tsc -p . && vite build && bun scripts/pages.mjs",
     "extract": "bun scripts/extract.mjs",
     "extract:codex": "bun scripts/extract-codex.mjs",
     "extract:milestones": "bun scripts/extract-milestones.mjs",

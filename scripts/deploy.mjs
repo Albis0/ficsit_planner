@@ -77,6 +77,8 @@ run(
     : [wrangler, 'd1', 'migrations', 'apply', 'ficsit-reports', '--remote'],
 );
 run('upload', 'node', [wrangler, 'pages', 'deploy', '--branch', preview ? 'preview' : 'main', ...(preview ? ['--commit-dirty=true'] : [])]);
+// The live addresses are told to the search engines that take IndexNow, so new pages don't wait to be found.
+if (!preview) run('search engines', 'bun', ['scripts/indexnow.mjs']);
 console.log(
   preview
     ? '\nPreview: https://preview.ficsit-planner.pages.dev'

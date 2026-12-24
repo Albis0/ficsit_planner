@@ -35,6 +35,8 @@ lay every belt on a floor, and the numbers follow). It also plans power plants a
 game's parts, buildings, milestones, research and alternate recipes, and a map of every resource node. It can be
 installed as an app (PWA) and then works offline.
 
+Recipes and ratios for every item are also plain web pages: [items](https://ficsitplanner.app/items/), [belts and miners](https://ficsitplanner.app/belts-miners/), [power](https://ficsitplanner.app/power/).
+
 Coded with AI. What changed lately is under **Settings › Updates** in the app, and in [CHANGELOG.md](CHANGELOG.md).
 
 ![The factory graph for 10 motors per minute, under the row of tabs and the totals](docs/desktop-graph.webp)
@@ -74,6 +76,8 @@ Coded with AI. What changed lately is under **Settings › Updates** in the app,
 - <img src="public/icons/Desc_ModularFrameLightweight_C.webp" width="28" height="28" align="top" alt="Radio Control Unit"> **Share links.** The **Share** button copies a link that contains the factory (and the power plants that run it). Opening it adds a copy as a new tab. Nothing is uploaded.
 - <img src="public/icons/Desc_ModularFrameFused_C.webp" width="28" height="28" align="top" alt="Fused Modular Frame"> **Worlds.** Keep more than one game apart. Each world has its own factories, power plants, tier, unlocked recipes, inventory, game settings and save, under Settings › Worlds.
 - <img src="public/icons/Desc_CircuitBoard_C.webp" width="28" height="28" align="top" alt="Circuit Board"> **Settings.** Grouped as Look (layout, factory floor, colours, interface), Game (worlds, game settings, game save) and App (your data, help, updates): panel position, card and text size, spacing, belt labels, colours, interface size, decimals and animations. **Game settings** take your save's part cost, power use and Space Elevator multipliers. Save all factories and settings to a file and load them back. **Help** explains the terms on screen, **Updates** lists what changed. A calculator opens with **C**.
+- <img src="public/icons/Desc_HighSpeedConnector_C.webp" width="28" height="28" align="top" alt="High-Speed Connector"> **Cloud copy.** Keep a sealed copy of your worlds in your own Supabase or Firebase project, WebDAV folder or S3 bucket, and pick them up on another device with a code. Settings › Cloud.
+- <img src="public/icons/Desc_Computer_C.webp" width="28" height="28" align="top" alt="Computer"> **19 languages.** The interface, with item and building names from the game's own translations where it has them.
 - <img src="public/icons/Desc_CrystalOscillator_C.webp" width="28" height="28" align="top" alt="Crystal Oscillator"> **Feedback.** Bug reports and ideas from inside the app, optionally with the factory on screen.
 - <img src="public/icons/BP_ItemDescriptorPortableMiner_C.webp" width="28" height="28" align="top" alt="Portable Miner"> **Phones and offline.** Installs as an app and works offline. On phones there is one pane at a time, a bottom bar and the same tabs, as pictures.
 

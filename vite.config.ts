@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
 
-// Public address of the site, for the canonical link, social previews, robots.txt and the sitemap.
+// Public address of the site, for the canonical link, social previews and robots.txt.
 // Include the sub-folder when BASE_PATH is set, e.g. https://you.github.io/ficsit_planner.
 const SITE_URL = (process.env.SITE_URL ?? 'https://ficsitplanner.app').replace(/\/$/, '');
 
@@ -11,8 +11,8 @@ function seo(): Plugin {
   return {
     name: 'seo',
     transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', SITE_URL),
+    // The sitemap is written with the pages it lists, by scripts/pages.mjs after the build.
     generateBundle() {
-      const today = new Date().toISOString().slice(0, 10);
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
@@ -20,15 +20,6 @@ function seo(): Plugin {
 Allow: /
 
 Sitemap: ${SITE_URL}/sitemap.xml
-`,
-      });
-      this.emitFile({
-        type: 'asset',
-        fileName: 'sitemap.xml',
-        source: `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${SITE_URL}/</loc><lastmod>${today}</lastmod></url>
-</urlset>
 `,
       });
     },
@@ -71,8 +62,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,wasm,webp,woff2,png,ico}'],
         // The map's close-up tiles (5 MB) are kept as they're looked at instead; the overview works offline from the start.
         globIgnores: ['404.html', 'oauth.html', 'oauth.js', 'map/4/**', 'map/5/**'],
-        // Addresses under /api/ are the server's, not pages of the app.
-        navigateFallbackDenylist: [/^\/api\//, /^\/oauth\.html/],
+        // Addresses under /api/ are the server's, and the written pages (scripts/pages.mjs) are their own, not the app.
+        navigateFallbackDenylist: [/^\/api\//, /^\/oauth\.html/, /^\/(items|belts-miners|power|about)(\/|$)/],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         runtimeCaching: [
           {

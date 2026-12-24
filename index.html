@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>FICSIT Planner: Satisfactory production calculator</title>
+    <title>FICSIT Planner: Satisfactory calculator and factory planner</title>
     <meta
       name="description"
       content="Satisfactory production calculator. Machines, recipes, belts and power for a factory, power plants and their fuel, a searchable Codex of the game data and a map of resource nodes. Free and open source."
@@ -18,7 +18,7 @@
     <meta property="og:site_name" content="FICSIT Planner" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="%SITE_URL%/" />
-    <meta property="og:title" content="FICSIT Planner: Satisfactory production calculator" />
+    <meta property="og:title" content="FICSIT Planner: Satisfactory calculator and factory planner" />
     <meta
       property="og:description"
       content="Machines, recipes, belts and power for a factory, power plants and their fuel, a Codex of the game data and a map of resource nodes. Free and open source."
@@ -29,7 +29,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="FICSIT Planner showing the factory for 10 motors a minute" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="FICSIT Planner: Satisfactory production calculator" />
+    <meta name="twitter:title" content="FICSIT Planner: Satisfactory calculator and factory planner" />
     <meta
       name="twitter:description"
       content="Machines, recipes, belts and power for a factory, power plants and their fuel, a Codex of the game data and a map of resource nodes. Free and open source."
@@ -44,6 +44,16 @@
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
 
+    <!-- The name search engines show for the site. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "FICSIT Planner",
+        "alternateName": "ficsitplanner.app",
+        "url": "%SITE_URL%/"
+      }
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -105,6 +115,16 @@
       .boot p {
         margin: 0;
         max-width: 34em;
+      }
+      .boot nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 18px;
+        font-size: 14px;
+      }
+      .boot nav a {
+        color: inherit;
       }
       .boot-load {
         display: grid;
@@ -177,6 +197,12 @@
         <span class="boot-bar"><i></i></span>
       </div>
       <p class="boot-slow">Slow connection, still loading.</p>
+      <nav>
+        <a href="%BASE_URL%items/">Items and recipes</a>
+        <a href="%BASE_URL%belts-miners/">Belts and miners</a>
+        <a href="%BASE_URL%power/">Power</a>
+        <a href="%BASE_URL%about/">About</a>
+      </nav>
       <noscript><p>FICSIT Planner needs JavaScript. Turn it on and reload the page.</p></noscript>
     </main>
     <script type="module" src="/src/main.tsx"></script>
